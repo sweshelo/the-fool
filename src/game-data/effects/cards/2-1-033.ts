@@ -8,8 +8,8 @@ export const effects: CardEffects = {
   // 対戦相手のユニットがフィールドに出た時、全てのユニットのレベルを1にする。
   checkDrive: (stack: StackWithCard) => {
     return (
-      (stack.processing.owner.id !== stack.source.id && stack.processing.owner.field.length > 0) ||
-      stack.processing.owner.opponent.field.length > 0
+      stack.processing.owner.id !== stack.source.id &&
+      (stack.processing.owner.field.length > 0 || stack.processing.owner.opponent.field.length > 0)
     );
   },
   onDrive: async (stack: StackWithCard) => {

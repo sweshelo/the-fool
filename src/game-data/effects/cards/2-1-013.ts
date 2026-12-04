@@ -27,7 +27,7 @@ export const effects: CardEffects = {
     const [target] = await EffectHelper.selectCard(
       stack,
       stack.processing.owner,
-      stack.processing.owner.deck,
+      stack.processing.owner.trash,
       '手札に加えるカードを選択して下さい'
     );
     Effect.move(stack, stack.processing, target, 'hand');

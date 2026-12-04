@@ -1,4 +1,4 @@
-import { Unit } from '@/package/core/class/card';
+import { Evolve, Unit } from '@/package/core/class/card';
 import { Color } from '@/submodule/suit/constant/color';
 import { Effect, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
@@ -12,7 +12,8 @@ export const effects: CardEffects = {
       stack.target instanceof Unit &&
       stack.target.owner.id === owner.id &&
       (owner.purple ?? 0) >= 3 &&
-      owner.field.some(unit => unit.catalog.color !== Color.PURPLE)
+      owner.field.some(unit => unit.catalog.color !== Color.PURPLE) &&
+      owner.deck.some(card => card instanceof Evolve)
     );
   },
 

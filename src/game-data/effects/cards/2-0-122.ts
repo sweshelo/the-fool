@@ -9,12 +9,12 @@ export const effects: CardEffects = {
   // ■グラビティーウェーブ
   // <span class="font_p">［▲1］</span>このユニットがフィールドに出た時、あなたの紫ゲージ以下のコストの対戦相手のユニットを1体選ぶ。それの行動権を消費する。あなたの紫ゲージを-1する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
+    const purple = stack.processing.owner.purple ?? 0;
     const filter = (unit: Unit) =>
-      unit.owner.id !== stack.processing.owner.id &&
-      (stack.processing.owner.purple ?? 0) >= unit.catalog.cost &&
-      unit.active;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, stack.processing.owner)) return;
-    await System.show(stack, 'ウェイト', '行動権を消費');
+      unit.owner.id !== stack.processing.owner.id && purple >= unit.catalog.cost && unit.active;
+    if (purple >= 1 && !EffectHelper.isUnitSelectable(stack.core, filter, stack.processing.owner))
+      return;
+    await System.show(stack, 'グラビティーウェーブ', '行動権を消費');
     const [target] = await EffectHelper.pickUnit(
       stack,
       stack.processing.owner,
