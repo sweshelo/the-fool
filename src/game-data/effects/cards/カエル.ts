@@ -9,7 +9,9 @@ export const effects: CardEffects = {
   onPlayerAttackSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
     const self = stack.processing;
     const owner = self.owner;
-    const candidates = owner.trash.filter((card): card is Unit => card instanceof Unit);
+    const candidates = owner.trash.filter(
+      (card): card is Unit => card instanceof Unit && card.catalog.type === 'unit'
+    );
     if (owner.field.length > 4 || candidates.length === 0) return;
 
     await System.show(stack, 'メタモルフォシス解除', '捨札から【特殊召喚】\n自身を破壊');

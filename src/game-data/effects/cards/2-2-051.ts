@@ -26,7 +26,7 @@ export const effects: CardEffects = {
     const filter = (unit: Unit) => unit.owner.id === opponent.id && unit.lv >= 2;
 
     const choice = await EffectHelper.choice(stack, owner, '選略・腐食する大地', [
-      { id: '1', description: '手札を1枚捨てさせる', condition: opponent.hand.length > 0 },
+      { id: '1', description: '手札を1枚破壊', condition: opponent.hand.length > 0 },
       {
         id: '2',
         description: 'レベル2以上のユニットを破壊',
@@ -36,7 +36,7 @@ export const effects: CardEffects = {
 
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・腐食する大地', '手札を1枚捨てさせる');
+        await System.show(stack, '選略・腐食する大地', '手札を1枚破壊');
         const [card] = await EffectHelper.selectCard(
           stack,
           opponent,

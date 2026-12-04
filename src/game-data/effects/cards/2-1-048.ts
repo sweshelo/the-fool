@@ -1,4 +1,4 @@
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -12,17 +12,34 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard): Promise<void> => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '時間の歪', '味方を破壊\n敵を破壊');
-    const [ownUnit] = await EffectHelper.pickUnit(stack, owner, 'owns', '破壊するユニットを選択');
-    Effect.break(stack, self, ownUnit);
-
-    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
-    const [opponentUnit] = await EffectHelper.pickUnit(
-      stack,
-      owner,
-      'opponents',
-      '破壊するユニットを選択'
-    );
-    Effect.break(stack, self, opponentUnit);
+    await EffectHelper.combine(stack, [
+      {
+        title: '時間の歪',
+        description: '味方ユニットを1体破壊',
+        effect: async () => {
+          const [ownUnit] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'owns',
+            '破壊するユニットを選択'
+          );
+          Effect.break(stack, self, ownUnit);
+        },
+      },
+      {
+        title: '時間の歪',
+        description: '相手ユニットを1体破壊',
+        effect: async () => {
+          const [opponentUnit] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'opponents',
+            '破壊するユニットを選択'
+          );
+          Effect.break(stack, self, opponentUnit);
+        },
+        condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
+      },
+    ]);
   },
 };
