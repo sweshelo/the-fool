@@ -7,7 +7,8 @@
     "preinstall": "git submodule update --init --recursive",
     "dev": "bun --hot run src/index.ts",
     "prepare": "lefthook install",
-    "lint": "bunx oxlint && bunx eslint --fix"
+    "lint": "bunx oxlint && bunx eslint --fix",
+    "create-card": "bun run scripts/create-card.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

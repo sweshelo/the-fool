@@ -8,6 +8,8 @@ export interface ComboCheckCondition {
   type?: Catalog['type'][];
   cost?: number;
   color?: Catalog['color'][];
+  /** true の場合、self 自身の履歴も判定対象に含める (既定: false) */
+  includeSelf?: boolean;
 }
 
 export const GREEN_COMBO = (cost: number): ComboCheckCondition => ({
@@ -20,7 +22,7 @@ export const GREEN_COMBO = (cost: number): ComboCheckCondition => ({
 export const helperCombo = (core: Core, self: Unit, condition: ComboCheckCondition) => {
   return core.histories.some(history => {
     return (
-      history.card.id !== self.id &&
+      (condition.includeSelf || history.card.id !== self.id) &&
       history.card.owner.id === self.owner.id &&
       (condition.action ? condition.action === history.action : true) &&
       (condition.cost !== undefined ? condition.cost <= history.card.catalog.cost : true) &&
