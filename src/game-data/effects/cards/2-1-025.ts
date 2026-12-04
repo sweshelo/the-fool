@@ -17,6 +17,7 @@ export const effects: CardEffects = {
         !EffectHelper.combo(stack.core, stack.processing, {
           action: 'drive',
           type: ['unit', 'advanced_unit'],
+          includeSelf: true,
         }),
       effectCode: '紫玉の飛沫',
     });
