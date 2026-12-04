@@ -17,18 +17,22 @@ export const effects: CardEffects = {
 
   // トリガー: あなたの【ドラゴン】ユニットが戦闘した時
   checkBattle: (stack: StackWithCard<Card>): boolean => {
-    return (
-      stack.target instanceof Unit &&
-      stack.target.owner.id === stack.processing.owner.id &&
-      (stack.target.catalog.species?.includes('ドラゴン') ?? false)
+    const target = [stack.target, stack.source].find(
+      (object): object is Unit =>
+        object instanceof Unit && object.owner.id === stack.processing.owner.id
     );
+    return target?.catalog.species?.includes('ドラゴン') ?? false;
   },
 
   onBattle: async (stack: StackWithCard<Card>): Promise<void> => {
-    if (!(stack.target instanceof Unit)) return;
+    const target = [stack.target, stack.source].find(
+      (object): object is Unit =>
+        object instanceof Unit && object.owner.id === stack.processing.owner.id
+    );
+    if (!target) return;
 
     await System.show(stack, '巨竜の島', 'BP+5000');
-    Effect.modifyBP(stack, stack.processing, stack.target, 5000, {
+    Effect.modifyBP(stack, stack.processing, target, 5000, {
       event: 'turnEnd',
       count: 1,
     });

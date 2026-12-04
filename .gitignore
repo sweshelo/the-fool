@@ -39,3 +39,4 @@ bundle/
 
 # Claude Code
 .claude
+.agents
