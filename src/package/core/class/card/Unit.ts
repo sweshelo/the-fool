@@ -131,8 +131,8 @@ export class Unit extends Card implements IUnit {
     return unit;
   }
 
-  reset() {
-    super.reset();
+  reset(forceReset: boolean = false) {
+    super.reset(forceReset);
     this.bp = 0;
     this.active = false;
     this.overclocked = undefined;

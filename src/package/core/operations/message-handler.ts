@@ -92,7 +92,7 @@ export async function handleMessage(core: Core, message: Message) {
         player.hand = player?.hand.filter(card => card.id !== target.card?.id);
         parent.card.lv++;
 
-        target.card.reset();
+        target.card.reset(true);
         player.trash.push(target.card);
         [...Array(core.room.rule.system.draw.override)].forEach(() => {
           if (player.hand.length < core.room.rule.player.max.hand) {
@@ -282,7 +282,7 @@ export async function handleMessage(core: Core, message: Message) {
       if (target && player) {
         player.field = player.field.filter(u => u.id !== target.id);
         if (!target.isCopy) player.trash.push(target);
-        target.reset();
+        target.reset(true);
 
         // フィールド効果呼び出し
         const stack = new Stack({
