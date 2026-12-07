@@ -18,6 +18,27 @@ import catalog from '@/game-data/catalog';
 import { isGameEvent } from '@/game-data/effects/schema/events';
 
 /**
+ * シリアライズされたカードから、同一性と状態（ID・世代・公開状態・ユニットの状態）を復元する。
+ * ID を保持しておくと、復元した盤面上で選んだカードを元のサーバの ID のまま指定できる。
+ * ユニットはフィールド以外（手札・トラッシュなど）にあっても BP 等が直列化されているため、それも復元する。
+ */
+function restoreIdentity(card: Card, data: IAtom | ICard): void {
+  card.id = data.id;
+  if ('generation' in data && typeof data.generation === 'number') {
+    card.generation = data.generation;
+  }
+  if (card instanceof Intercept && 'revealed' in data && typeof data.revealed === 'boolean') {
+    card.revealed = data.revealed;
+  }
+  if (card instanceof Unit) {
+    if ('bp' in data && typeof data.bp === 'number') card.bp = data.bp;
+    if ('active' in data && typeof data.active === 'boolean') card.active = data.active;
+    if ('isCopy' in data && typeof data.isCopy === 'boolean') card.isCopy = data.isCopy;
+    if ('isBooted' in data && typeof data.isBooted === 'boolean') card.isBooted = data.isBooted;
+  }
+}
+
+/**
  * IAtomまたはICard型のデータからカードオブジェクトを復元する
  * catalogIdが存在する場合は実際のカードを、存在しない場合はダミーカードを生成
  * DummyCard は Card を継承しているため、戻り値は Card 型として統一される
@@ -45,8 +66,8 @@ function restoreCard(owner: Player, data: IAtom | ICard): Card {
           return new DummyCard(owner, data);
       }
 
-      // ID と Lv を復元
-      // Note: idは新規生成されるため、元のIDを保持したい場合は別途対応が必要
+      // ID・世代・公開状態と Lv を復元
+      restoreIdentity(card, data);
       if ('lv' in data) {
         card.lv = data.lv;
       }
@@ -91,6 +112,7 @@ function restoreUnit(owner: Player, data: IUnit): Unit {
       master.type === 'unit' ? new Unit(owner, data.catalogId) : new Evolve(owner, data.catalogId);
 
     // プロパティを復元
+    restoreIdentity(unit, data);
     unit.lv = data.lv;
     unit.bp = data.bp;
     unit.active = data.active;
@@ -180,6 +202,12 @@ export function loadState(core: Core, syncBody: SyncPayload['body']): void {
     });
   }
 
+  // 先攻プレイヤーを復元（getTurnPlayer() が先攻と turn から手番を求めるため）
+  const firstPlayerIndex = core.players.findIndex(p => p.id === game.firstPlayer);
+  if (firstPlayerIndex >= 0) {
+    core.firstPlayerIndex = firstPlayerIndex;
+  }
+
   // sync を実行して状態を同期
   core.room.sync(true);
 }
@@ -219,6 +247,7 @@ function restorePlayerState(player: Player, data: IPlayer): void {
   if (data.joker.card && data.joker.card.length > 0) {
     player.joker.card = data.joker.card.map(jokerData => {
       const joker = new Joker(player, jokerData.catalogId);
+      restoreIdentity(joker, jokerData);
       joker.lv = jokerData.lv;
       return joker;
     });
