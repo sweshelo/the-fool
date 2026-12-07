@@ -548,11 +548,14 @@ export class Stack implements IStack {
 
         // 発動したインターセプトカードを捨札に送る
         if (card.remain <= 0) {
-          card.reset();
           // called 領域からカードが無くなっていない場合
           if (player.called.some(c => c.id === card.id)) {
             player.called = player.called.filter(c => c.id !== card.id);
+            // 捨札に送るカードには Delta を残さない
+            card.reset(true);
             player.trash.push(card);
+          } else {
+            card.reset();
           }
         }
         core.room.sync();
@@ -675,7 +678,7 @@ export class Stack implements IStack {
 
           // 発動したトリガーカードを捨札に送る
           const lv = card.lv;
-          card.lv = 1;
+          card.reset(true);
           owner.called = owner.called.filter(c => c.id !== card.id);
           owner.trash.push(card);
 

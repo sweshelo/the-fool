@@ -32,7 +32,7 @@ export async function drive(
 
     if (!source.isCopy) {
       player.trash.push(source);
-      source.reset();
+      source.reset(true);
     }
   } else {
     card.active = true;
