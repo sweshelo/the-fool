@@ -18,9 +18,8 @@ import catalog from '@/game-data/catalog';
 import { isGameEvent } from '@/game-data/effects/schema/events';
 
 /**
- * シリアライズされたカードから、同一性と状態（ID・世代・公開状態・ユニットの状態）を復元する。
+ * シリアライズされたカードから、同一性に関わる情報（ID・世代・公開状態）を復元する。
  * ID を保持しておくと、復元した盤面上で選んだカードを元のサーバの ID のまま指定できる。
- * ユニットはフィールド以外（手札・トラッシュなど）にあっても BP 等が直列化されているため、それも復元する。
  */
 function restoreIdentity(card: Card, data: IAtom | ICard): void {
   card.id = data.id;
@@ -29,12 +28,6 @@ function restoreIdentity(card: Card, data: IAtom | ICard): void {
   }
   if (card instanceof Intercept && 'revealed' in data && typeof data.revealed === 'boolean') {
     card.revealed = data.revealed;
-  }
-  if (card instanceof Unit) {
-    if ('bp' in data && typeof data.bp === 'number') card.bp = data.bp;
-    if ('active' in data && typeof data.active === 'boolean') card.active = data.active;
-    if ('isCopy' in data && typeof data.isCopy === 'boolean') card.isCopy = data.isCopy;
-    if ('isBooted' in data && typeof data.isBooted === 'boolean') card.isBooted = data.isBooted;
   }
 }
 
