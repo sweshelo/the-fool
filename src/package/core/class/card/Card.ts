@@ -4,6 +4,8 @@ import type { Player } from '../Player';
 import type { Delta } from '../delta';
 import type { CatalogWithHandler } from '@/game-data/factory';
 
+let catalogMaster: Map<string, CatalogWithHandler> | undefined;
+
 export abstract class Card extends Atom implements ICard {
   catalogId: string;
   lv: number = 1;
@@ -17,14 +19,10 @@ export abstract class Card extends Atom implements ICard {
   }
 
   get catalog(): CatalogWithHandler {
-    // 遅延ロードを使用して循環依存を回避
-    // Lazy load to avoid circular dependency
-    const getCatalog = () => {
-      const { default: master } = require('@/game-data/catalog');
-      return master;
-    };
-
-    const c: CatalogWithHandler = getCatalog().get(this.catalogId);
+    // 遅延ロードを使用して循環依存を回避（require は呼ぶたびに解決の手間がかかるので、最初の 1 回だけ）
+    // Lazy load to avoid circular dependency; cache it, since require() is costly on every access
+    catalogMaster ??= require('@/game-data/catalog').default;
+    const c: CatalogWithHandler | undefined = catalogMaster?.get(this.catalogId);
     if (!c) throw new Error('カタログに存在しないカードが指定されました');
 
     return c;
