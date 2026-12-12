@@ -1,3 +1,4 @@
+import { random } from '@/package/core/rng';
 import { Unit } from '@/package/core/class/card';
 import { Effect } from '../engine/effect';
 import { System } from '../engine/system';
@@ -40,7 +41,7 @@ export const effects: CardEffects = {
     // アクティブな相手ユニットをランダムに1体選んで8000ダメージ
     const activeUnits = opponent.field.filter(unit => unit.active);
     if (activeUnits.length > 0) {
-      const target = activeUnits[Math.floor(Math.random() * activeUnits.length)];
+      const target = activeUnits[Math.floor(random() * activeUnits.length)];
       if (target) {
         await System.show(stack, 'ペイン・オブ・デッド', '8000ダメージ');
         Effect.damage(stack, self, target, 8000);

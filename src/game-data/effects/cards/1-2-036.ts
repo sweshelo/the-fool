@@ -1,3 +1,4 @@
+import { random } from '@/package/core/rng';
 import { Unit } from '@/package/core/class/card';
 import { Effect } from '../engine/effect';
 import type { CardEffects, StackWithCard } from '../schema/types';
@@ -37,7 +38,7 @@ export const effects: CardEffects = {
     await System.show(stack, '水の守護精霊', '捨札から手札に加える');
 
     // 捨札からランダムで1枚選ぶ
-    const randomIndex = Math.floor(Math.random() * owner.trash.length);
+    const randomIndex = Math.floor(random() * owner.trash.length);
     const target = owner.trash[randomIndex];
 
     if (target) {

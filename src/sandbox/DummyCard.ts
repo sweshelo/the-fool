@@ -39,7 +39,7 @@ export const DUMMY_CATALOG: CatalogWithHandler = {
 export class DummyCard extends Card {
   constructor(owner: Player, atom: IAtom, catalogId?: string) {
     super(owner, catalogId ?? 'DUMMY');
-    // Atom の自動生成 UUID を上書きして元の ID を保持する
+    // Atom の自動生成 ID を上書きして元の ID を保持する
     this.id = atom.id;
   }
 
@@ -48,7 +48,7 @@ export class DummyCard extends Card {
   }
 
   override clone(owner: Player): DummyCard {
-    return new DummyCard(owner, { id: crypto.randomUUID() }, this.catalogId);
+    return new DummyCard(owner, { id: owner.core.nextCardId() }, this.catalogId);
   }
 }
 
@@ -64,7 +64,7 @@ export class DummyCard extends Card {
 export class DummyUnit extends Unit {
   constructor(owner: Player, unit: IUnit) {
     super(owner, unit.catalogId);
-    // Atom の自動生成 UUID を上書きして元の ID を保持する
+    // Atom の自動生成 ID を上書きして元の ID を保持する
     this.id = unit.id;
     // Unit コンストラクタで設定された値を IUnit データで上書き
     this.lv = unit.lv;

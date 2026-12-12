@@ -8,6 +8,7 @@ import { Intercept } from './card/Intercept';
 import { Trigger } from './card/Trigger';
 import { Joker } from './card/Joker';
 import type { Core } from '../index';
+import { helperShuffle } from '@/game-data/effects/engine/helper/shuffle';
 import { JOKER_GAUGE_AMOUNT } from '@/submodule/suit/constant/joker';
 
 export interface PlayerAction {
@@ -99,7 +100,11 @@ export class Player implements IPlayer {
   }
 
   initDeck() {
-    return this.library
+    // 先にシャッフルしてからカードを作る。ID は作った順の連番なので、
+    // デッキリストの順に作ると ID からカードの中身が分かってしまう
+    // Player は Core.entry の前に作られるので、試合の乱数の文脈を明示する
+    return this.#core
+      .run(() => helperShuffle(this.library))
       .map(id => {
         const catalog = master.get(id);
         if (!catalog) throw new Error('不正なカードがデッキに含まれています');
@@ -116,8 +121,7 @@ export class Player implements IPlayer {
           default:
             throw new Error('未知のタイプが指定されました');
         }
-      })
-      .sort(() => Math.random() - 0.5);
+      });
   }
 
   // プレイヤー領域からカードを探す

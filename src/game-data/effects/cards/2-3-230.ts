@@ -1,3 +1,4 @@
+import { random } from '@/package/core/rng';
 import { Card, type Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
@@ -52,7 +53,7 @@ export const effects: CardEffects = {
   },
 
   onTurnEnd: async (stack: StackWithCard): Promise<void> => {
-    const trigger = Math.random() < 0.3;
+    const trigger = random() < 0.3;
     if (trigger) {
       await System.show(stack, '運否天賦', 'カードを3枚引く\n1ライフダメージ');
       [...Array(3)].forEach(() => EffectTemplate.draw(stack.core.getTurnPlayer(), stack.core));

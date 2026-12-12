@@ -45,6 +45,10 @@ export class SandboxCore extends Core {
    * マリガンをスキップし、即座にゲームを開始する
    */
   async startSandbox() {
+    return this.run(() => this.#startSandbox());
+  }
+
+  async #startSandbox() {
     console.log('[Sandbox] Starting sandbox game...');
 
     // ターンプレイヤーを解凍
