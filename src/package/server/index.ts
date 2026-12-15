@@ -18,11 +18,10 @@ import type {
 import { ErrorCode } from '@/submodule/suit/constant/error';
 import type { ServerWebSocket } from 'bun';
 import { MessageHelper } from '../core/helpers/message';
-import { MatchingManager, getModeConfig } from './matching';
+import { MatchingManager, MatchingModeRepository } from './matching';
 import { PlayCreditService } from '@/package/server/credits';
-import type { MatchingMode, QueuedPlayer, MatchResult } from './matching';
-import { config } from '@/config';
-import type { Rule } from '@/submodule/suit/types';
+import type { MatchingMode, MatchingModeDefinition, QueuedPlayer, MatchResult } from './matching';
+import { findUnimplementedRuleModifiers } from '../core/rule-modifiers';
 import { Terminate } from '@/package/core/class/terminate';
 
 class ServerError extends Error {
@@ -43,6 +42,7 @@ export class Server {
   private clientRooms: Map<ServerWebSocket, string> = new Map();
   private clients: Map<ServerWebSocket, User> = new Map();
   private matchingManager: MatchingManager = new MatchingManager();
+  private modeRepository = new MatchingModeRepository();
   private creditService = new PlayCreditService();
   private cleanupInterval: ReturnType<typeof setInterval> | null = null;
 
@@ -114,6 +114,29 @@ export class Server {
     this.cleanupInterval = setInterval(() => {
       this.cleanupEmptyRooms();
     }, 60_000);
+
+    // マッチングモード定義を読み込む（DB を定期的に読み直し、変更があればキューを整理して配信する）
+    const unimplemented = findUnimplementedRuleModifiers();
+    if (unimplemented.length > 0) {
+      console.warn('[MatchingMode] 実装のない特殊ルールがあります: %s', unimplemented.join(', '));
+    }
+    this.modeRepository.onChange(modes => this.handleModesChanged(modes));
+    this.modeRepository
+      .start()
+      .catch(e => console.error('[MatchingMode] Failed to start mode repository:', e));
+  }
+
+  /**
+   * マッチングモード定義が変わったとき、受け付けなくなったモードや条件を満たさなくなった
+   * デッキで待っているプレイヤーをキューから外して通知し、最新の状況を配信する
+   */
+  private handleModesChanged(modes: MatchingModeDefinition[]) {
+    const evicted = this.matchingManager.syncModes(modes);
+    for (const { player, mode, message } of evicted) {
+      console.log(`[Matching] Player ${player.player.name} removed from queue ${mode}: ${message}`);
+      this.sendError(player.socket, ErrorCode.MATCHING_CANCELLED, message, { mode });
+    }
+    this.broadcastMatchingStatus();
   }
 
   private onOpen(ws: ServerWebSocket) {
@@ -445,8 +468,23 @@ export class Server {
       return;
     }
 
+    // モードの確認（削除・無効化されたモードは受け付けない）
+    const mode = this.modeRepository.getAvailableById(payload.mode);
+    if (!mode) {
+      this.sendError(
+        client,
+        ErrorCode.MATCHING_INVALID_CRITERIA,
+        '選択したモードは現在利用できません'
+      );
+      this.sendMatchingStatusTo(client);
+      return;
+    }
+
     // プレイ可否チェック（キュー参加前）
-    const eligibility = await this.creditService.checkEligibility(payload.player.id, payload.mode);
+    const eligibility = await this.creditService.checkEligibility(
+      payload.player.id,
+      mode.consumesCredit
+    );
     if (!eligibility.canPlay) {
       this.sendError(
         client,
@@ -463,7 +501,7 @@ export class Server {
       queuedAt: Date.now(),
     };
 
-    const result = this.matchingManager.join(payload.mode, queuedPlayer);
+    const result = this.matchingManager.join(mode, queuedPlayer);
 
     if (!result.success) {
       // エラーレスポンス
@@ -477,7 +515,7 @@ export class Server {
       this.sendError(
         client,
         ErrorCode.MATCHING_INVALID_DECK,
-        errorMessages[result.error] ?? 'マッチングに失敗しました',
+        result.message ?? errorMessages[result.error] ?? 'マッチングに失敗しました',
         result.invalidCards ? { invalidCards: result.invalidCards } : undefined
       );
       return;
@@ -485,7 +523,7 @@ export class Server {
 
     if (result.matched) {
       // マッチング成立 - ルーム作成
-      this.createRoomForMatch(payload.mode, result.matchResult);
+      this.createRoomForMatch(mode, result.matchResult);
       // マッチング成立後、キューが変更されたので配信
       this.broadcastMatchingStatus();
     } else {
@@ -545,23 +583,17 @@ export class Server {
    * マッチング成立時にルームを作成し、両プレイヤーに通知する
    * 実際の参加処理はクライアントからの PlayerEntry を待つ
    */
-  private createRoomForMatch(mode: MatchingMode, matchResult: MatchResult) {
+  private createRoomForMatch(modeDefinition: MatchingModeDefinition, matchResult: MatchResult) {
     const { player1, player2 } = matchResult;
-    const modeConfig = getModeConfig(mode);
+    const mode = modeDefinition.id;
 
-    // ルールを作成（デフォルトルール + モードのオーバーライド）
-    const rule: Rule = {
-      ...config.game,
-      ...modeConfig.ruleOverrides,
-      joker: {
-        ...config.game.joker,
-        ...modeConfig.ruleOverrides.joker,
-      },
-    };
-
-    // ルーム作成
-    const room = new Room(`Matching: ${mode}`, rule);
+    // ルーム作成（モード定義はこの時点の内容で固定する。対戦中に管理画面で編集されても影響しない）
+    const snapshot = structuredClone(modeDefinition);
+    const room = new Room(`Matching: ${snapshot.displayName}`, snapshot.rule);
     room.matchingMode = mode;
+    room.matchingModeSnapshot = snapshot;
+    room.consumesCredit = snapshot.consumesCredit;
+    room.ruleModifiers = snapshot.ruleModifiers;
     room.reservedPlayers = new Map([
       [player1.player.id, player1.player],
       [player2.player.id, player2.player],
@@ -700,18 +732,24 @@ export class Server {
   }
 
   /**
+   * マッチング待機状況のペイロードを作る
+   */
+  private createMatchingStatusPayload(): MatchingStatusPayload {
+    const modes = this.modeRepository.getAvailable();
+    return {
+      type: 'MatchingStatus',
+      queues: this.matchingManager.getQueueSizes(modes.map(mode => mode.id)),
+      modes,
+      activeGames: this.getActiveMatchingGameCount(),
+      timestamp: Date.now(),
+    };
+  }
+
+  /**
    * 全クライアントにマッチング待機状況を配信する
    */
   private broadcastMatchingStatus() {
-    const queues = this.matchingManager.getAllQueueSizes();
-    const activeGames = this.getActiveMatchingGameCount();
-
-    const payload: MatchingStatusPayload = {
-      type: 'MatchingStatus',
-      queues,
-      activeGames,
-      timestamp: Date.now(),
-    };
+    const payload = this.createMatchingStatusPayload();
 
     const message: Message<MatchingStatusPayload> = {
       action: {
@@ -737,15 +775,7 @@ export class Server {
   private sendMatchingStatusTo(client: ServerWebSocket) {
     if (client.readyState !== 1) return; // WebSocket.OPEN
 
-    const queues = this.matchingManager.getAllQueueSizes();
-    const activeGames = this.getActiveMatchingGameCount();
-
-    const payload: MatchingStatusPayload = {
-      type: 'MatchingStatus',
-      queues,
-      activeGames,
-      timestamp: Date.now(),
-    };
+    const payload = this.createMatchingStatusPayload();
 
     const message: Message<MatchingStatusPayload> = {
       action: {

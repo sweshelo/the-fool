@@ -23,6 +23,7 @@ import { Evolve, Unit } from '../class/card';
 import { Intercept } from '../class/card/Intercept';
 import { Trigger } from '../class/card/Trigger';
 import { JOKER_GAUGE_AMOUNT } from '@/submodule/suit/constant/joker';
+import { isDebugActionAllowed } from '@/submodule/suit/matching';
 import { handleEffectResponse, handleContinue } from './effect-handler';
 import { turnChange, completeGame } from './game-flow';
 import { attack } from './battle';
@@ -48,12 +49,13 @@ export async function handleMessage(core: Core, message: Message) {
     core.room.logger.logAction(core, message);
   }
 
-  // デバッグ用アクションはルールでデバッグが有効化されている場合のみ受け付ける
+  // デバッグ用アクションはルールでデバッグ操作が許可されている場合のみ受け付ける
+  // （debug.actions が false のときは情報公開だけが有効で、デバッグ操作は受け付けない）
   const isDebugAction =
     message.payload.type === 'DebugDraw' ||
     message.payload.type === 'DebugMake' ||
     message.payload.type === 'DebugDrive';
-  if (isDebugAction && !core.room.rule.debug?.enable) {
+  if (isDebugAction && !isDebugActionAllowed(core.room.rule)) {
     throw new Error('デバッグ機能が無効なルームでデバッグ操作が要求されました');
   }
 

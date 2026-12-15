@@ -1,5 +1,6 @@
 import type { Rule } from '@/submodule/suit/types/rule';
 import type { Payload } from '@/submodule/suit/types/message/payload';
+import type { MatchingMode, MatchingModeDefinition } from '@/submodule/suit/types/matching';
 
 /** ルーム作成ログ */
 export interface RoomLog {
@@ -22,7 +23,11 @@ export interface MatchStartLog {
   player2_jokers?: string[];
   first_player_index: number;
   seed?: number;
-  matching_mode?: 'freedom' | 'standard' | 'legacy' | 'limited';
+  matching_mode?: MatchingMode;
+  /** 対戦に適用したモード定義の写し */
+  matching_mode_snapshot?: MatchingModeDefinition;
+  /** 統計・ランキングから除外するか（デバッグ操作を許可したルールの対戦） */
+  stats_excluded: boolean;
 }
 
 /** マッチ終了理由 */

@@ -8,6 +8,7 @@ import { resolveStack } from './stack-resolver';
 import { setEffectDisplayHandler } from './effect-handler';
 import { attack } from './battle';
 import { MessageHelper } from '../helpers/message';
+import { applyTurnStartAfterDrawModifiers } from '../rule-modifiers';
 import type { SituationCompletedPayload } from '@/submodule/suit/types';
 import type { MatchEndReason } from '@/package/logging/types';
 
@@ -274,6 +275,9 @@ export async function turnChange(
       });
       core.room.soundEffect('draw');
     }
+
+    // 特殊ルール（マッチングモードで有効にしたもの）
+    applyTurnStartAfterDrawModifiers(core, core.room.ruleModifiers);
 
     turnPlayer.field.forEach(unit => {
       if (!unit.hasKeyword('呪縛') && !unit.active) {

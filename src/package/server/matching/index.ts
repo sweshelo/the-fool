@@ -1,21 +1,18 @@
 export { MatchingManager } from './matching-manager';
+export type { EvictedPlayer } from './matching-manager';
 export { DeckValidator } from './deck-validator';
-export { getModeConfig, modeConfigs } from './mode-restrictions';
-export {
-  evaluateCardRestriction,
-  evaluateDeckRestriction,
-  calculateTotalOriginality,
-} from './card-restrictions';
+export { MatchingModeRepository } from './mode-repository';
+export { createDefaultModes } from './default-modes';
 export type {
   MatchingMode,
+  MatchingModeDefinition,
   QueuedPlayer,
   MatchResult,
   JoinResult,
   JoinError,
   ValidationError,
   ValidationResult,
-  RuleOverrides,
   CardRestriction,
   DeckRestriction,
-  ModeConfig,
+  RuleModifierConfig,
 } from './types';

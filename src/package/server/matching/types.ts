@@ -1,17 +1,22 @@
 import type { ServerWebSocket } from 'bun';
-import type { PlayerDeck, Rule } from '@/submodule/suit/types';
+import type { PlayerDeck } from '@/submodule/suit/types';
 
-/**
- * マッチングモード
- */
-export type MatchingMode = 'freedom' | 'standard' | 'legacy' | 'limited';
+export type {
+  MatchingMode,
+  MatchingModeDefinition,
+  CardRestriction,
+  DeckRestriction,
+  RuleModifierConfig,
+  DeckValidationError as ValidationError,
+  DeckValidationResult as ValidationResult,
+} from '@/submodule/suit/types';
 
 /**
  * キュー内のプレイヤー情報
  */
-export interface QueuedPlayer {
+export interface QueuedPlayer<Socket = ServerWebSocket> {
   id: string;
-  socket: ServerWebSocket;
+  socket: Socket;
   player: {
     name: string;
     id: string;
@@ -23,18 +28,18 @@ export interface QueuedPlayer {
 /**
  * マッチング結果
  */
-export interface MatchResult {
-  player1: QueuedPlayer;
-  player2: QueuedPlayer;
+export interface MatchResult<Socket = ServerWebSocket> {
+  player1: QueuedPlayer<Socket>;
+  player2: QueuedPlayer<Socket>;
 }
 
 /**
  * キュー参加結果
  */
-export type JoinResult =
+export type JoinResult<Socket = ServerWebSocket> =
   | { success: true; matched: false; queueId: string; position: number }
-  | { success: true; matched: true; matchResult: MatchResult }
-  | { success: false; error: JoinError; invalidCards?: string[] };
+  | { success: true; matched: true; matchResult: MatchResult<Socket> }
+  | { success: false; error: JoinError; message?: string; invalidCards?: string[] };
 
 /**
  * キュー参加エラー
@@ -45,51 +50,3 @@ export type JoinError =
   | 'card_not_found'
   | 'card_restriction_violation'
   | 'deck_restriction_violation';
-
-/**
- * バリデーションエラー
- */
-export interface ValidationError {
-  type: 'deck_size' | 'card_not_found' | 'card_restriction' | 'deck_restriction';
-  message: string;
-  cardIds?: string[];
-}
-
-/**
- * バリデーション結果
- */
-export interface ValidationResult {
-  valid: boolean;
-  errors: ValidationError[];
-}
-
-/**
- * ルールオーバーライド（Ruleの部分的上書き）
- */
-export type RuleOverrides = Partial<Pick<Rule, 'joker' | 'player'>>;
-
-/**
- * カード単体の制限条件
- */
-export type CardRestriction =
-  | { type: 'version'; operator: '<=' | '>=' | '==' | '<' | '>'; value: number }
-  | { type: 'and'; conditions: CardRestriction[] }
-  | { type: 'or'; conditions: CardRestriction[] }
-  | { type: 'not'; condition: CardRestriction };
-
-/**
- * デッキ全体の制限条件
- */
-export type DeckRestriction =
-  | { type: 'sameNameLimit'; max: number }
-  | { type: 'totalOriginality'; min: number };
-
-/**
- * モード設定
- */
-export interface ModeConfig {
-  cardRestriction: CardRestriction | null;
-  deckRestriction: DeckRestriction | null;
-  ruleOverrides: RuleOverrides;
-  description: string;
-}

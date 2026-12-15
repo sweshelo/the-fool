@@ -10,6 +10,7 @@ import type {
   LoggerConfig,
 } from './types';
 import { ActionQueue } from './queue';
+import { isDebugActionAllowed } from '@/submodule/suit/matching';
 import { getSupabaseClient } from './supabase-client';
 
 const defaultConfig: LoggerConfig = {
@@ -72,6 +73,8 @@ export class GameLogger {
       player2_jokers: player2.joker.card.map(j => j.catalogId),
       first_player_index: core.firstPlayerIndex,
       matching_mode: core.room.matchingMode,
+      matching_mode_snapshot: core.room.matchingModeSnapshot,
+      stats_excluded: isDebugActionAllowed(core.room.rule),
     };
 
     const client = getSupabaseClient();

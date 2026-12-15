@@ -47,7 +47,11 @@ CREATE TABLE IF NOT EXISTS matches (
   seed BIGINT,
 
   -- マッチの起源（NULLの場合は手動作成）
-  matching_mode VARCHAR(20)
+  matching_mode TEXT,
+  -- 対戦に適用したモード定義の写し（the-magician の 006_matching_modes.sql で追加）
+  matching_mode_snapshot JSONB,
+  -- 統計・ランキングから除外する対戦（デバッグ操作を許可したルールの対戦）
+  stats_excluded BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE INDEX IF NOT EXISTS idx_matches_player1_id ON matches(player1_id);

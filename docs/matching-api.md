@@ -8,12 +8,48 @@
 
 ### マッチングモード
 
-| モード | 説明 |
-|--------|------|
-| `freedom` | 制限なし。全カード使用可能。 |
-| `standard` | Ver.1.2（version >= 6）以降のカードのみ。同名カード3枚まで。 |
-| `legacy` | Ver.1.4EX1以前のカードのみ。1stジョーカー、手札加算方式。 |
-| `limited` | デッキ合計オリジナリティ100以上必須。 |
+マッチングモードは Supabase の `matching_modes` テーブルで管理し、the-magician の管理画面（`/admin/modes`）から追加・編集・削除します。
+the-fool は削除されていないモードを起動時と30秒ごとに読み込みます（`src/package/server/matching/mode-repository.ts`）。
+Supabase が未設定の環境では `default-modes.ts` の既定モード（freedom / standard / legacy）を使います。
+
+モード ID は作成時に決めて以後変更しない文字列（英小文字で始まる英小文字・数字・`-`・`_`、32文字以内）です。
+画面に表示する名前は `display_name` で、いつでも変更できます。
+
+| 列 | 内容 |
+|----|------|
+| `id` | モード ID |
+| `display_name` / `description` / `tags` / `sort_order` | 表示名・説明・バッジ・並び順 |
+| `enabled` | false のとき受付を停止する |
+| `consumes_credit` | 対戦時にプレイ回数（無料枠・クレジット）を消費するか |
+| `rule` | 対戦に適用するルール（suit の `Rule` の全項目。`debug` を含む） |
+| `card_restriction` | カード単体の制限（suit の `CardRestriction`） |
+| `deck_restrictions` | デッキ全体の制限（suit の `DeckRestriction` の配列） |
+| `rule_modifiers` | 特殊ルール（`[{ id, params }]`） |
+| `deleted_at` | 論理削除日時 |
+
+モード定義の型・解析・デッキ検証は suit の `types/matching` と `matching/` にあり、the-fool と the-magician で共通です。
+
+モードの変更は次のように反映されます。
+
+- 対戦はマッチング成立時のモード定義で固定されます（対戦中の編集は影響しません）。適用した定義は `matches.matching_mode_snapshot` に記録されます。
+- 削除・無効化されたモードで待機中のプレイヤーは、キューから外され `MATCHING_004`（マッチングキャンセル）のエラーで通知されます。
+- 制限の変更でデッキが条件を満たさなくなった待機中のプレイヤーも同様に外されます。
+
+#### 特殊ルール
+
+特殊ルールは任意のコードではなく、the-fool に実装済みの処理を ID で有効にする方式です。
+定義（ID・表示名・パラメータ）は suit の `matching/modifiers.ts`、処理は the-fool の `src/package/core/rule-modifiers/index.ts` にあります。
+実装のない特殊ルールを使うモードは読み込み時に除外されます。
+
+| ID | 内容 | パラメータ |
+|----|------|------------|
+| `extraDrawOnTurnStart` | ターン開始時、通常のドローの後にターンプレイヤーが追加でカードを引く | `count`（1〜5）、`turns`（`all` / `even` / `odd`、ゲーム通算のターン数） |
+
+#### デバッグ設定
+
+`rule.debug.enable` が true のとき、`rule.debug.reveal.*` による情報公開が有効になります。
+デバッグ操作（`DebugDraw` / `DebugMake` / `DebugDrive`）は `rule.debug.actions` が false でない場合だけ受け付けます（省略時は true）。
+デバッグ操作を許可したルールの対戦は `matches.stats_excluded = true` で記録され、ランキング集計から除外されます。
 
 ## メッセージフロー
 
@@ -80,7 +116,7 @@
 ```typescript
 interface MatchingStartRequestPayload {
   type: 'MatchingStartRequest';
-  mode: 'freedom' | 'standard' | 'legacy' | 'limited';
+  mode: string; // matching_modes.id
   player: {
     name: string;    // プレイヤー名
     id: string;      // プレイヤーID
@@ -162,7 +198,7 @@ interface MatchingSuccessPayload {
   type: 'MatchingSuccess';
   roomId: string;      // 作成されたルームID
   opponentName: string; // 対戦相手の名前
-  mode: 'freedom' | 'standard' | 'legacy' | 'limited';
+  mode: string; // matching_modes.id
 }
 ```
 
@@ -232,49 +268,19 @@ function handleError(payload: ErrorPayload) {
 
 ## モード別デッキ制限
 
-### freedom（フリーダム）
+モードごとの制限は `matching_modes` テーブルの `card_restriction` と `deck_restrictions` で決まります。
+初期データ（the-magician の `supabase/migrations/006_matching_modes.sql`）は次のとおりです。limited は廃止しました。
 
-制限なし。全てのカードが使用可能。
-
-| 項目 | 条件 |
-|------|------|
-| カード制限 | 特になし |
-| ルール変更 | 特になし |
-| デッキ制限 | 特になし |
-
-### standard（スタンダード）
-
-| 項目 | 条件 |
-|------|------|
-| カード制限 | Ver.1.2（version >= 6）以降のカードのみ |
-| ルール変更 | 特になし |
-| デッキ制限 | 同名カード3枚まで |
-
-### legacy（レガシー）
-
-| 項目 | 条件 |
-|------|------|
-| カード制限 | Ver.1.4EX2（version <= 14）以前のカードのみ |
-| ルール変更 | 1stジョーカー方式、手札加算方式 |
-| デッキ制限 | 同名カード3枚まで |
-
-**legacy モードのルール変更詳細**:
-
-- 自傷ダメージによるジョーカーゲージ増加あり
-- シングルジョーカー制（2枚目のジョーカーは使用不可）
-- ジョーカーは手札に加算される
-
-### limited（リミテッド）
-
-| 項目 | 条件 |
-|------|------|
-| カード制限 | なし |
-| デッキ制限 | デッキ全体の合計オリジナリティが100以上、同名カード3枚まで |
+| モード | カード制限 | デッキ制限 | ルール |
+|--------|-----------|-----------|--------|
+| `freedom` | なし | なし | 既定 |
+| `standard` | version >= 6（Ver.1.2以降） | 同名カード3枚まで | 既定 |
+| `legacy` | version <= 14 | 同名カード3枚まで | 1stジョーカー・手札加算方式・自傷ダメージでゲージ増加・ライフ7 |
 
 ## 完全な実装例
 
 ```typescript
-type MatchingMode = 'freedom' | 'standard' | 'legacy' | 'limited';
+type MatchingMode = string; // matching_modes.id
 
 interface MatchingState {
   isMatching: boolean;
@@ -410,12 +416,8 @@ class MatchingClient {
 ```typescript
 interface MatchingStatusPayload {
   type: 'MatchingStatus';
-  queues: {
-    freedom: number;   // フリーダムモードの待機人数
-    standard: number;  // スタンダードモードの待機人数
-    legacy: number;    // レガシーモードの待機人数
-    limited: number;   // リミテッドモードの待機人数
-  };
+  queues: Record<string, number>; // モード ID ごとの待機人数
+  modes: MatchingModeDefinition[]; // 受け付けているモードの定義（並び順どおり）
   activeGames: number; // マッチングで作成された進行中の試合数
   timestamp: number;
 }
@@ -431,6 +433,7 @@ interface MatchingStatusPayload {
 - プレイヤーが切断してキューから削除されたとき
 - マッチングルームが削除されたとき（全プレイヤー退室・切断時）
 - 定期クリーンアップで空のルームが削除されたとき
+- モード定義が変更されたとき（管理画面での編集を the-fool が読み込んだとき）
 
 ### オンデマンド取得
 
@@ -447,8 +450,7 @@ socket.send(JSON.stringify({
 
 ```typescript
 function handleMatchingStatus(payload: MatchingStatusPayload) {
-  const totalWaiting = payload.queues.freedom + payload.queues.standard
-    + payload.queues.legacy + payload.queues.limited;
+  const totalWaiting = Object.values(payload.queues).reduce((sum, n) => sum + n, 0);
 
   updateUI({
     waitingPlayers: totalWaiting,
@@ -457,30 +459,6 @@ function handleMatchingStatus(payload: MatchingStatusPayload) {
   });
 }
 ```
-
-## suit サブモジュール変更
-
-この機能の追加に伴い、[suit](https://github.com/sweshelo/suit) サブモジュールに以下の変更が必要です。
-
-### `types/message/payload/client.ts` - MatchingStatusPayload
-
-`activeGames` フィールドを追加する:
-
-```diff
- export interface MatchingStatusPayload extends BasePayload {
-   type: 'MatchingStatus';
-   queues: {
-     freedom: number;
-     standard: number;
-     legacy: number;
-     limited: number;
-   };
-+  activeGames: number;
-   timestamp: number;
- }
-```
-
-suit リポジトリ側でこの変更をコミット・プッシュした後、the-fool 側でサブモジュールの参照を更新してください。
 
 ## 関連ドキュメント
 

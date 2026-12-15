@@ -12,7 +12,11 @@ import { config } from '@/config';
 import { MessageHelper } from '@/package/core/helpers/message';
 import { Intercept } from '@/package/core/class/card';
 import { GameLogger } from '@/package/logging';
-import type { MatchingMode } from '@/package/server/matching/types';
+import type {
+  MatchingMode,
+  MatchingModeDefinition,
+  RuleModifierConfig,
+} from '@/package/server/matching/types';
 import { PlayCreditService } from '@/package/server/credits';
 import { nanoid } from 'nanoid';
 
@@ -26,6 +30,12 @@ export class Room {
   cache: string | undefined;
   logger: GameLogger;
   matchingMode?: MatchingMode;
+  /** マッチング成立時のモード定義の写し（対戦ログに記録する） */
+  matchingModeSnapshot?: MatchingModeDefinition;
+  /** マッチング対戦でプレイ回数を消費するか */
+  consumesCredit = true;
+  /** この対戦で有効な特殊ルール */
+  ruleModifiers: RuleModifierConfig[] = [];
   /** マッチング成立時に確定したプレイヤー情報（デッキ検証済み）。設定時はこのプレイヤーのみ参加できる */
   reservedPlayers?: Map<string, PlayerEntryPayload['player']>;
   private creditService = new PlayCreditService();
@@ -96,11 +106,7 @@ export class Room {
           this.logger.logMatchStart(this.core).catch(console.error);
 
           // マッチング対戦のみクレジット消費
-          if (
-            this.matchingMode &&
-            !this.creditsConsumed &&
-            !(this.matchingMode === 'limited' && process.env.LIMITED_FREE_PLAY === 'true')
-          ) {
+          if (this.matchingMode && this.consumesCredit && !this.creditsConsumed) {
             this.creditsConsumed = true;
             this.consumeCreditsForPlayers().catch(console.error);
           }
