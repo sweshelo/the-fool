@@ -277,6 +277,8 @@ export class Server {
 
             // 参加処理だけServer側で登録処理を走らせる
             if (message.payload.type === 'PlayerEntry') {
+              // 前の試合のルームに残っていれば、抜けてから入る（同じルームへの再接続はそのまま）
+              this.leaveCurrentRoom(client, room.id);
               const result = room.join(client, message);
               if (result) {
                 this.clientRooms.delete(client);
@@ -374,6 +376,8 @@ export class Server {
     switch (message.action.type) {
       case 'open': {
         if (payload.type === 'RoomOpenRequest') {
+          // 前の試合のルームに残っていれば、抜けてから作る
+          this.leaveCurrentRoom(client);
           const room = new Room(payload.name, payload.rule);
           this.rooms.set(room.id, room);
           this.clientRooms.set(client, room.id);
@@ -444,6 +448,9 @@ export class Server {
       this.sendError(client, ErrorCode.SYS_INTERNAL_ERROR, 'ユーザーが見つかりません');
       return;
     }
+
+    // 前の試合のルームに残っていれば、抜けてからキューに入る
+    this.leaveCurrentRoom(client);
 
     // プレイ可否チェック（キュー参加前）
     const eligibility = await this.creditService.checkEligibility(payload.player.id, payload.mode);
@@ -610,13 +617,28 @@ export class Server {
    * ゲーム終了後にクライアントがクリーンに退室するための処理
    * 退室済みのプレイヤーには切断通知が送信されない
    */
+  /**
+   * クライアントがいまいるルームから抜ける（次の試合を始めるとき）。
+   * 退室せずに次の試合へ移ると、前のルームに接続中として残り、切断も片付けも起きないため。
+   * keepRoomId のルームにいるときは何もしない（同じルームへの再接続）
+   */
+  private leaveCurrentRoom(client: ServerWebSocket, keepRoomId?: string) {
+    const roomId = this.clientRooms.get(client);
+    if (!roomId || roomId === keepRoomId) return;
+    const room = this.rooms.get(roomId);
+    if (room) this.handleLeaveRoom(client, room);
+    this.clientRooms.delete(client);
+  }
+
   private handleLeaveRoom(client: ServerWebSocket, room: Room) {
     const user = this.clients.get(client);
     if (!user?.playerId) return;
 
     // クライアントマップから削除（切断通知が送られないようにする）
-    room.clients.delete(user.playerId);
+    // 別の接続で入り直している（再読み込みなど）ときは、そちらを残す
     this.clientRooms.delete(client);
+    if (room.clients.get(user.playerId) !== client) return;
+    room.clients.delete(user.playerId);
 
     console.log(`[Room ${room.id}] Player ${user.playerId} left the room cleanly.`);
 
