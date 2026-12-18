@@ -30,6 +30,7 @@ export class Room {
   reservedPlayers?: Map<string, PlayerEntryPayload['player']>;
   private creditService = new PlayCreditService();
   private creditsConsumed = false;
+  private frozen = false;
 
   constructor(name: string, rule?: Rule) {
     this.core = new Core(this);
@@ -73,10 +74,6 @@ export class Room {
           },
           exists.id
         );
-
-        // 再接続で defrost する
-        this.sync(true);
-        this.broadcastToAll(MessageHelper.defrost());
       } else if (this.core.players.length < 2) {
         // マッチングルームでは、マッチングしたプレイヤー以外の参加を拒否し、検証済みのデッキを使用する
         const entry = this.reservedPlayers
@@ -107,6 +104,7 @@ export class Room {
         }
       }
       this.sync(true);
+      if (exists) this.resumeEffects(exists.id);
       return true;
     } else {
       return false;
@@ -117,6 +115,19 @@ export class Room {
   start() {
     // oxlint-disable-next-line no-floating-promises
     this.core.start();
+  }
+
+  /** 切断中に送った選択肢も、解決待ちのものだけ同じ promptId で本人に再送する。 */
+  resumeEffects(playerId: string) {
+    this.broadcastToPlayer(
+      playerId,
+      this.frozen ? MessageHelper.freeze() : MessageHelper.defrost()
+    );
+    for (const { request } of this.core.effectResponses.values()) {
+      if (!request) continue;
+      if (request.payload.type === 'Choices' && request.payload.player !== playerId) continue;
+      this.broadcastToPlayer(playerId, request);
+    }
   }
 
   /**
@@ -138,6 +149,7 @@ export class Room {
    * @param payload 送信するペイロード
    */
   broadcastToAll(message: Message) {
+    if (message.payload.type === 'Operation') this.frozen = message.payload.action === 'freeze';
     this.clients.forEach(client => {
       client.send(JSON.stringify(message));
     });
@@ -217,11 +229,22 @@ export class Room {
       gauge: player.joker.gauge,
     });
 
+    // 起動条件には手札や山札の内容も含まれるため、本人の Sync にだけ判定結果を載せる。
+    const ownFields = new Map(
+      this.core.players.map(player => [
+        player,
+        player.field.map(unit =>
+          unit.hasBootAbility ? { ...unit.toJSON(), canBoot: unit.canBoot } : unit
+        ),
+      ])
+    );
+
     // すべてのプレイヤーの状態をまとめてハッシュ化し、キャッシュと比較
     const playersState: { [key: string]: Player | object } = {};
     this.core.players.forEach(player => {
       playersState[player.id] = {
         ...player,
+        field: ownFields.get(player),
         joker: serializeJokerState(player),
         deck: player.deck.map(card => ({ id: card.id })),
         hand: player.hand.map(card => ({ id: card.id })),
@@ -277,6 +300,7 @@ export class Room {
             // 自分: デッキはIDのみ
             acc[player.id] = {
               ...player,
+              field: ownFields.get(player),
               deck:
                 this.rule.debug?.enable && this.rule.debug.reveal.self.deck
                   ? player.deck
