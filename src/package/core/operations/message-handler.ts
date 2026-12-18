@@ -18,6 +18,7 @@ import type {
 } from '@/submodule/suit/types';
 import type { Core } from '../index';
 import catalog from '@/game-data/catalog';
+import { System } from '@/game-data/effects';
 import { Stack } from '../class/stack';
 import { Evolve, Unit } from '../class/card';
 import { Intercept } from '../class/card/Intercept';
@@ -344,38 +345,21 @@ export async function handleMessage(core: Core, message: Message) {
     case 'Boot': {
       const payload: BootPayload = message.payload;
       const remainingTime = payload.remainingTime;
-      core.room.broadcastToAll(MessageHelper.freeze(remainingTime));
       const player = core.players.find(p => p.id === payload.player);
       const target = player?.field.find(unit => unit.id === payload.target.id);
+      if (!player || !target?.canBoot) return;
 
-      if (
-        !player ||
-        !target ||
-        !target.catalog.isBootable ||
-        typeof target.catalog.isBootable !== 'function' ||
-        target.isBooted
-      )
-        return;
-      if (
-        target.catalog.isBootable(core, target) &&
-        !core.histories.some(
-          history =>
-            history.action === 'boot' &&
-            history.card.id === target.id &&
-            history.generation === target.generation
-        )
-      ) {
-        core.histories.push({
-          card: target,
-          action: 'boot',
-          generation: target.generation,
-        });
-        target.isBooted = true;
-        core.room.soundEffect('recover');
-        await new Promise(resolve => setTimeout(resolve, 900));
-        core.stack.push(new Stack({ type: 'boot', target, core: core, source: player }));
-        await resolveStack(core);
-      }
+      core.room.broadcastToAll(MessageHelper.freeze(remainingTime));
+      core.histories.push({
+        card: target,
+        action: 'boot',
+        generation: target.generation,
+      });
+      target.isBooted = true;
+      core.room.soundEffect('recover');
+      await System.sleep(900);
+      core.stack.push(new Stack({ type: 'boot', target, core, source: player }));
+      await resolveStack(core);
       core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
       break;
     }

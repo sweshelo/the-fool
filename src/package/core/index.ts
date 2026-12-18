@@ -28,7 +28,7 @@ export class Core {
   stack: Stack[] = [];
   histories: History[];
   /** Core インスタンス固有の効果応答ハンドラマップ */
-  effectResponses: Map<string, Function> = new Map();
+  effectResponses = new Map<string, effectHandler.PendingEffect>();
 
   constructor(room: Room) {
     this.id = crypto.randomUUID();
@@ -121,8 +121,12 @@ export class Core {
   }
 
   // Effect handler methods
-  setEffectDisplayHandler(promptId: string, handler: Function) {
-    return effectHandler.setEffectDisplayHandler(this, promptId, handler);
+  setEffectDisplayHandler(
+    promptId: string,
+    handler: effectHandler.PendingEffect['handler'],
+    request?: effectHandler.PendingEffect['request']
+  ) {
+    return effectHandler.setEffectDisplayHandler(this, promptId, handler, request);
   }
 
   handleEffectResponse(promptId: string, response: string[] | undefined) {
