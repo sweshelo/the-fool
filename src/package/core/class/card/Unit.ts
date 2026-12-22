@@ -66,6 +66,31 @@ export class Unit extends Card implements IUnit {
     );
   }
 
+  /** メインフェイズでこのユニットを起動できるか。行動権・行動制限は問わない。 */
+  get canBoot(): boolean {
+    const core = this.owner.core;
+    if (
+      !this.hasBootAbility ||
+      this.isBooted ||
+      this.leaving ||
+      this.hasKeyword('沈黙') ||
+      !this.owner.field.includes(this) ||
+      core.effectResponses.size > 0 ||
+      core.turn < 1 ||
+      core.players.length < 2 ||
+      core.getTurnPlayer() !== this.owner
+    )
+      return false;
+
+    const used = core.histories.some(
+      history =>
+        history.action === 'boot' &&
+        history.card.id === this.id &&
+        history.generation === this.generation
+    );
+    return !used && this.catalog.isBootable?.(core, this) === true;
+  }
+
   hasKeyword(keyword: KeywordEffect) {
     // 沈黙を発動していない
     const hasNoSilent = !this.delta?.some(

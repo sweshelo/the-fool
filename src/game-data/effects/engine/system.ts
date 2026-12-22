@@ -54,28 +54,30 @@ export class System {
     // 一意のプロンプトIDを生成
     const promptId = `${stack.id}_${Date.now()}`;
 
-    // クライアントに選択肢を送信
-    stack.core.room.broadcastToAll(
-      createMessage({
-        action: {
-          type: 'pause',
-          handler: 'client',
-        },
-        payload: {
-          type: 'Choices',
-          promptId,
-          choices,
-          player: playerId,
-        },
-      })
-    );
+    const request = createMessage({
+      action: {
+        type: 'pause',
+        handler: 'client',
+      },
+      payload: {
+        type: 'Choices',
+        promptId,
+        choices,
+        player: playerId,
+      },
+    });
 
     // クライアントからの応答を待つ
     const result: string[] = await new Promise(resolve => {
-      stack.core.setEffectDisplayHandler(promptId, (choice: string[]) => {
-        if (choices.type === 'unit') stack.core.room.soundEffect('bang');
-        resolve(choice);
-      });
+      stack.core.setEffectDisplayHandler(
+        promptId,
+        choice => {
+          if (choices.type === 'unit') stack.core.room.soundEffect('bang');
+          resolve(choice ?? []);
+        },
+        request
+      );
+      stack.core.room.broadcastToAll(request);
     });
 
     if (choices.type === 'option') {
@@ -108,29 +110,25 @@ export class System {
     // 一意のプロンプトIDを生成
     const promptId = `${stack.id}_${Date.now()}`;
 
-    // クライアントにエフェクトを送信
-    stack.core.room.broadcastToAll(
-      createMessage({
-        action: {
-          type: 'pause',
-          handler: 'client',
-        },
-        payload: {
-          type: 'DisplayEffect',
-          promptId,
-          stackId: stack.id,
-          title,
-          message,
-          unitId: stack.processing instanceof Unit ? stack.processing.id : undefined,
-        },
-      })
-    );
+    const request = createMessage({
+      action: {
+        type: 'pause',
+        handler: 'client',
+      },
+      payload: {
+        type: 'DisplayEffect',
+        promptId,
+        stackId: stack.id,
+        title,
+        message,
+        unitId: stack.processing instanceof Unit ? stack.processing.id : undefined,
+      },
+    });
 
     // クライアントからの応答を待つ
     return new Promise(resolve => {
-      stack.core.setEffectDisplayHandler(promptId, () => {
-        resolve();
-      });
+      stack.core.setEffectDisplayHandler(promptId, () => resolve(), request);
+      stack.core.room.broadcastToAll(request);
     });
   }
 }

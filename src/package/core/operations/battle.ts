@@ -193,38 +193,30 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
 
   // ブロックさせる
   const promptId = `${core.id}_block_${crypto.randomUUID()}`;
+  let blockerId: string | undefined;
   if (candidate.length > 0) {
-    core.room.broadcastToPlayer(
-      blockerOwner.id,
-      createMessage({
-        action: {
-          type: 'pause',
-          handler: 'client',
+    const request = createMessage({
+      action: {
+        type: 'pause',
+        handler: 'client',
+      },
+      payload: {
+        type: 'Choices',
+        promptId,
+        player: blockerOwner.id,
+        choices: {
+          title: 'ブロックするユニットを選択してください',
+          type: 'block',
+          items: candidate,
+          isCancelable: forceBlock.length === 0,
         },
-        payload: {
-          type: 'Choices',
-          promptId,
-          player: blockerOwner.id,
-          choices: {
-            title: 'ブロックするユニットを選択してください',
-            type: 'block',
-            items: candidate,
-            isCancelable: forceBlock.length === 0,
-          },
-        },
-      })
-    );
+      },
+    });
+    blockerId = await new Promise<string | undefined>(resolve => {
+      setEffectDisplayHandler(core, promptId, choice => resolve(choice?.[0]), request);
+      core.room.broadcastToPlayer(blockerOwner.id, request);
+    });
   }
-
-  // クライアントからの応答を待つ
-  const [blockerId] =
-    candidate.length > 0
-      ? await new Promise<string[]>(resolve => {
-          setEffectDisplayHandler(core, promptId, (choice: string[] | undefined) => {
-            resolve(choice ?? []);
-          });
-        })
-      : [];
 
   // IDから対象を割り出し
   const blocker = blockerOwner.field.find(unit => unit.id === blockerId);
