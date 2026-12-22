@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test';
+import type { ServerWebSocket } from 'bun';
 import type { Message } from '@/submodule/suit/types';
 
 const { System, applyEffectsToCatalog } = await import('@/game-data/effects');
@@ -121,6 +122,42 @@ test('起動可否は手番、CP、選択対象、沈黙、同一世代の履歴
   expect(owner.cp.current).toBe(0);
   owner.cp.current = 1;
   expect(unit.canBoot).toBe(false);
+});
+
+test('起動の合法手判定の結果は、所有者と相手の両方の Sync に載る', async () => {
+  const room = new Room('sync');
+  try {
+    const { core, player1, player2 } = createTestContext();
+    room.core = core;
+    const owner = core.getTurnPlayer();
+    const unit = createUnit(owner, '2-2-119');
+    owner.field.push(unit);
+    owner.opponent.field.push(createUnit(owner.opponent));
+    owner.cp.current = 1;
+    const sent = new Map<string, string>();
+    for (const { id } of [player1, player2]) {
+      const client = { send: (data: string) => sent.set(id, data) };
+      // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion -- 送信内容だけを確認するモック
+      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+      room.clients.set(id, client as unknown as ServerWebSocket);
+    }
+    for (const [cp, canBoot] of [
+      [1, true],
+      [0, false],
+    ] as const) {
+      owner.cp.current = cp;
+      sent.clear();
+      room.sync();
+      expect(sent.size).toBe(2);
+      for (const data of sent.values()) {
+        const field = JSON.parse(data).payload.body.players[owner.id].field;
+        expect(field).toMatchObject([{ id: unit.id, canBoot }]);
+      }
+    }
+  } finally {
+    room.clients.clear();
+    await room.dispose();
+  }
 });
 
 test('再接続では未回答の対象選択を本人にだけ再送し、回答後は再送しない', async () => {

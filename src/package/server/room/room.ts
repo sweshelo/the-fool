@@ -229,8 +229,8 @@ export class Room {
       gauge: player.joker.gauge,
     });
 
-    // 起動条件には手札や山札の内容も含まれるため、本人の Sync にだけ判定結果を載せる。
-    const ownFields = new Map(
+    // 起動の合法手判定の結果は公開情報として、全プレイヤーの Sync に載せる。
+    const fields = new Map(
       this.core.players.map(player => [
         player,
         player.field.map(unit =>
@@ -244,7 +244,7 @@ export class Room {
     this.core.players.forEach(player => {
       playersState[player.id] = {
         ...player,
-        field: ownFields.get(player),
+        field: fields.get(player),
         joker: serializeJokerState(player),
         deck: player.deck.map(card => ({ id: card.id })),
         hand: player.hand.map(card => ({ id: card.id })),
@@ -300,7 +300,6 @@ export class Room {
             // 自分: デッキはIDのみ
             acc[player.id] = {
               ...player,
-              field: ownFields.get(player),
               deck:
                 this.rule.debug?.enable && this.rule.debug.reveal.self.deck
                   ? player.deck
@@ -333,9 +332,11 @@ export class Room {
             };
           }
 
+          // field : 起動の合法手判定の結果を付与して渡す
           // joker : isAvailable を取得して渡す
           acc[player.id] = {
             ...acc[player.id],
+            field: fields.get(player),
             joker: serializeJokerState(player),
           };
 
