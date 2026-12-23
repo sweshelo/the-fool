@@ -80,12 +80,24 @@ export class Stack implements IStack {
   core: Core;
   processing: Card | undefined;
   option?: StackOption;
+  /**
+   * Stack 生成時点での source の generation。source が Card でない場合は undefined
+   * 解決時点で source が同一個体のままかを判定するために用いる (EffectHelper.presence)
+   */
+  readonly sourceGeneration: number | undefined;
+  /**
+   * Stack 生成時点での target の generation。target が Card でない場合は undefined
+   * 解決時点で target が同一個体のままかを判定するために用いる (EffectHelper.presence)
+   */
+  readonly targetGeneration: number | undefined;
 
   constructor({ type, source, target, parent, core, option }: Omit<IStack, 'children'>) {
     this.id = nanoid(10);
     this.type = type;
     this.source = source;
     this.target = target;
+    this.sourceGeneration = source instanceof Card ? source.generation : undefined;
+    this.targetGeneration = target instanceof Card ? target.generation : undefined;
     this.parent = parent;
     this.children = [];
     this.core = core;
