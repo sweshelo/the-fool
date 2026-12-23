@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Color } from '@/submodule/suit/constant/color';
 
@@ -11,7 +11,11 @@ export const effects: CardEffects = {
   },
 
   onDrive: async (stack: StackWithCard): Promise<void> => {
-    if (stack.target instanceof Unit && stack.processing.owner.id !== stack.target.owner.id) {
+    if (
+      stack.target instanceof Unit &&
+      stack.processing.owner.id !== stack.target.owner.id &&
+      EffectHelper.presence(stack, stack.target) === 'present'
+    ) {
       await System.show(stack, '吟遊の調べ', 'ターン終了時まで【攻撃禁止】を与える');
       Effect.keyword(stack, stack.processing, stack.target, '攻撃禁止', {
         event: 'turnEnd',
