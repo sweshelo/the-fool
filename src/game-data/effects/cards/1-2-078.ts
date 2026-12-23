@@ -1,4 +1,5 @@
 import { Unit } from '@/package/core/class/card';
+import { EffectHelper } from '@/game-data/effects/engine/helper';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { System } from '../engine/system';
 import { Effect } from '../engine/effect';
@@ -12,7 +13,7 @@ export const effects: CardEffects = {
   checkAttack: (stack: StackWithCard) => {
     return (
       stack.source.id !== stack.processing.owner.id &&
-      stack.processing.owner.opponent.field.some(unit => unit.id === stack.target?.id)
+      EffectHelper.presence(stack, stack.target) === 'present'
     );
   },
 

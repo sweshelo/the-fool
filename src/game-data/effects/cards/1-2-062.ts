@@ -1,4 +1,5 @@
 import { Evolve } from '@/package/core/class/card';
+import { EffectHelper } from '@/game-data/effects/engine/helper';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { System } from '../engine/system';
 import { Effect } from '../engine/effect';
@@ -8,7 +9,7 @@ export const effects: CardEffects = {
   checkDrive: stack =>
     stack.target instanceof Evolve &&
     stack.target.owner.id !== stack.processing.owner.id &&
-    stack.target.owner.field.some(unit => unit.id === stack.target?.id),
+    EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
     const isRemainUnits = stack.processing.owner.field.length !== 0;
     if (!(stack.target instanceof Evolve)) return;

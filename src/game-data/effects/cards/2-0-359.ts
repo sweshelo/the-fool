@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -13,7 +13,7 @@ export const effects: CardEffects = {
       stack.source.owner.id === owner.id &&
       (stack.source.catalog.species?.includes('獣') ?? false) &&
       stack.target instanceof Unit &&
-      owner.field.some(unit => unit.id === stack.source.id)
+      EffectHelper.presence(stack, stack.source) === 'present'
     );
   },
 

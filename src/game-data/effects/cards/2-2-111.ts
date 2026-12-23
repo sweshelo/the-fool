@@ -27,7 +27,7 @@ export const effects: CardEffects = {
         title: '常闇と昇天',
         description: '【沈黙】を付与する',
         effect: () => Effect.keyword(stack, stack.processing, target, '沈黙'),
-        condition: opponent.field.some(unit => unit.id === target.id),
+        condition: EffectHelper.presence(stack, target) === 'present',
       },
       // 捨札からインターセプトカードを1枚ランダムで手札に加える
       {

@@ -1,6 +1,6 @@
 // ■ドクターラボ\nあなたの【機械】ユニットがフィールドに出た時、それの基本BPを+1000し、【加護】を与える。
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -11,7 +11,7 @@ export const effects: CardEffects = {
       stack.target instanceof Unit &&
       stack.target.owner.id === owner.id &&
       !!stack.target.catalog.species?.includes('機械') &&
-      owner.field.some(unit => unit.id === stack.target?.id)
+      EffectHelper.presence(stack, stack.target) === 'present'
     );
   },
 

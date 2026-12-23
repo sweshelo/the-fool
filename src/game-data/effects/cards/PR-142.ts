@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -11,7 +11,7 @@ export const effects: CardEffects = {
     if (stack.source.owner.id !== owner.id) return false;
 
     // ユニットが存在し、フィールドにまだいる場合のみ発動
-    return stack.source.lv < 3 && owner.field.some(unit => unit.id === stack.source.id);
+    return stack.source.lv < 3 && EffectHelper.presence(stack, stack.source) === 'present';
   },
 
   onBattle: async (stack: StackWithCard): Promise<void> => {

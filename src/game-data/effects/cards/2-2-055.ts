@@ -21,7 +21,7 @@ export const effects: CardEffects = {
         {
           id: '2',
           description: '基本BP+2000\nカードを1枚引く',
-          condition: stack.processing.owner.field.some(unit => unit.id === stack.target?.id),
+          condition: EffectHelper.presence(stack, stack.target) === 'present',
         },
       ])) ?? [];
 

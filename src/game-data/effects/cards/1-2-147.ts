@@ -11,7 +11,7 @@ export const effects: CardEffects = {
     if (!(target instanceof Unit)) return false;
     if (!(target.owner.id === opponent.id)) return false;
 
-    return target.lv <= 2 || opponent.field.some(unit => unit.id === target.id);
+    return target.lv <= 2 || EffectHelper.presence(stack, target) === 'present';
   },
 
   // 実際の効果本体
@@ -19,7 +19,6 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard): Promise<void> => {
     const target = stack.target;
     const owner = stack.processing.owner;
-    const opponent = owner.opponent;
     if (!(target instanceof Unit)) return;
 
     switch (target.lv) {
@@ -30,7 +29,7 @@ export const effects: CardEffects = {
             title: '封札の死壊石',
             description: 'レベル+1',
             effect: () => Effect.clock(stack, stack.processing, target, 1),
-            condition: opponent.field.some(unit => unit.id === target.id),
+            condition: EffectHelper.presence(stack, target) === 'present',
           },
           {
             title: '封札の死壊石',

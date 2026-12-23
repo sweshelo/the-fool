@@ -18,7 +18,7 @@ export const effects: CardEffects = {
     if (
       stack.source instanceof Unit &&
       stack.source.owner.id !== stack.processing.owner.id &&
-      stack.source.owner.field.some(unit => unit.id === stack.source.id) &&
+      EffectHelper.presence(stack, stack.source) === 'present' &&
       EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner)
     ) {
       await System.show(stack, 'まってなさい！', '【防御禁止】を付与');

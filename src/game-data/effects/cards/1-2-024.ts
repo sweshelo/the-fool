@@ -38,7 +38,7 @@ export const effects: CardEffects = {
           title: '八咫鏡',
           description: 'ユニットを消滅',
           effect: () => Effect.delete(stack, stack.processing, source),
-          condition: source.owner.field.some(unit => unit.id === source.id),
+          condition: EffectHelper.presence(stack, source) === 'present',
         },
         {
           title: '八咫鏡',

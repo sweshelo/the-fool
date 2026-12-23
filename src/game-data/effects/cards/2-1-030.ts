@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -17,7 +17,7 @@ export const effects: CardEffects = {
 
     if (isNinja) {
       // 忍者の場合、フィールドが4体以下で対象が生存しているか確認
-      return owner.field.length <= 4 && owner.field.some(unit => unit.id === stack.target?.id);
+      return owner.field.length <= 4 && EffectHelper.presence(stack, stack.target) === 'present';
     } else {
       // 忍者以外の場合は常に発動（デッキに忍者がいなくても発動する）
       return true;

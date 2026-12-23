@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -36,7 +36,7 @@ export const effects: CardEffects = {
       summonedUnit instanceof Unit &&
       summonedUnit.owner.id === stack.processing.owner.id &&
       summonedUnit.id !== stack.processing.id &&
-      stack.processing.owner.field.some(unit => unit.id === summonedUnit.id)
+      EffectHelper.presence(stack, summonedUnit) === 'present'
     ) {
       await System.show(stack, '捕喰', 'ユニットを破壊\n行動権を回復');
 

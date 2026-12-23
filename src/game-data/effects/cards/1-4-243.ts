@@ -8,8 +8,8 @@ export const effects: CardEffects = {
     return (
       stack.source instanceof Unit &&
       stack.target instanceof Unit &&
-      stack.source.owner.field.some(unit => unit.id === stack.source.id) &&
-      stack.target.owner.field.some(unit => unit.id === stack.target?.id)
+      EffectHelper.presence(stack, stack.source) === 'present' &&
+      EffectHelper.presence(stack, stack.target) === 'present'
     );
   },
 

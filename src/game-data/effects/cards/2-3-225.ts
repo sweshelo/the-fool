@@ -40,7 +40,7 @@ export const effects: CardEffects = {
     if (!(target instanceof Unit)) return;
 
     // 相手がフィールドに存在するか確認
-    const exists = target.owner.field.some(unit => unit.id === target.id);
+    const exists = EffectHelper.presence(stack, target) === 'present';
     if (!exists) return;
 
     await System.show(stack, '狂い咲く束縛の糸', '【攻撃禁止】と【防御禁止】を与える');
