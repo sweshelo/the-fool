@@ -70,13 +70,9 @@ await applyEffectsToCatalog();
 
 System.sleep = () => Promise.resolve();
 // turnChange は System.sleep を経由せず setTimeout を直接呼ぶ
-globalThis.setTimeout = Object.assign(
-  (callback: () => void) => {
-    queueMicrotask(callback);
-    return 0;
-  },
-  { __promisify__: globalThis.setTimeout.__promisify__ }
-) as unknown as typeof setTimeout;
+Object.defineProperty(globalThis, 'setTimeout', {
+  value: (callback: () => void) => queueMicrotask(callback),
+});
 
 const patch = Number(args.patch);
 if (patch >= 1) {
@@ -219,7 +215,7 @@ class SelfPlayRoom extends Room {
       case 'Choices': {
         prompts++;
         const { choices, promptId } = payload;
-        const ids = (choices.items as { id: string }[]).map(item => item.id);
+        const ids = choices.items.map((item: { id: string }) => item.id);
         const allIds = [...ids];
         const cancelable =
           choices.type === 'intercept' || ('isCancelable' in choices && choices.isCancelable);
@@ -245,11 +241,13 @@ function createRoom() {
       syncs++;
       sync(force);
     };
-    for (const id of ['p0', 'p1'])
-      room.clients.set(id, {
-        readyState: 1,
-        send: (data: string) => (bytes += data.length),
-      } as never);
+    for (const id of ['p0', 'p1']) {
+      // 実際の WebSocket は開かないので、Room が触る 2 つだけを持つ送信先を登録する
+      Reflect.apply(room.clients.set, room.clients, [
+        id,
+        { readyState: 1, send: (data: string) => (bytes += data.length) },
+      ]);
+    }
   } else {
     room.sync = () => void syncs++;
     room.soundEffect = () => {};
@@ -317,12 +315,12 @@ function legalActions(core: Core): Payload[] {
   const player = core.getTurnPlayer();
   const { rule } = core.room;
   const base = { player: player.id, remainingTime: 30 };
-  const actions: unknown[] = [];
+  const actions: Payload[] = [];
 
   for (const card of player.hand) {
     if (card instanceof Joker) continue;
     if (player.trigger.length < rule.player.max.trigger)
-      actions.push({ type: 'TriggerSet', ...base, target: { id: card.id } });
+      actions.push({ type: 'TriggerSet', player: player.id, target: card });
 
     const same = player.hand.find(
       c => c !== card && c.catalog.name === card.catalog.name && card.lv < 3
@@ -330,7 +328,7 @@ function legalActions(core: Core): Payload[] {
     if (same)
       actions.push({
         type: 'Override',
-        ...base,
+        player: player.id,
         parent: { id: card.id },
         target: { id: same.id },
       });
@@ -365,14 +363,14 @@ function legalActions(core: Core): Payload[] {
   const canAttack = !(rule.system.handicap.attack && core.turn === 1);
   for (const unit of player.field) {
     if (canAttack && unit.active && !unit.hasKeyword('行動制限') && !unit.hasKeyword('攻撃禁止'))
-      actions.push({ type: 'Attack', ...base, target: { id: unit.id } });
-    if (unit.canBoot) actions.push({ type: 'Boot', ...base, target: { id: unit.id } });
+      actions.push({ type: 'Attack', ...base, target: unit });
+    if (unit.canBoot) actions.push({ type: 'Boot', ...base, target: unit });
   }
 
   for (const joker of player.joker.card)
     if (joker.isAvailable) actions.push({ type: 'JokerDrive', ...base, target: { id: joker.id } });
 
-  return actions as Payload[];
+  return actions;
 }
 
 // ---- 差分テスト用の書き出し ----
@@ -460,7 +458,7 @@ async function play(): Promise<string> {
     const actions = legalActions(core);
     decisions++;
     actionsTaken++;
-    const end = { type: 'TurnEnd', player: core.getTurnPlayer().id, remainingTime: 30 } as Payload;
+    const end: Payload = { type: 'TurnEnd', remainingTime: 30 };
     // 手が残っているうちは 1/8 の確率でしかターンを終えない
     const payload =
       actions.length === 0 || inTurn++ > 40 || random() < 0.125 ? end : (pick(actions) ?? end);
@@ -474,13 +472,10 @@ async function play(): Promise<string> {
       // デッキの作り直しは新しいカードを生むため、差分テストの対象はその直前までとする
       if (deckOut) break;
       if (room.finished) dumpLines.push(`E ${room.finished} ${room.winner ?? '-'}`);
-      const { type, target, parent } = payload as Record<string, unknown> as {
-        type: string;
-        target?: { id: string };
-        parent?: { id: string };
-      };
-      const uid = [parent, target].filter(card => card !== undefined).map(card => card.id);
-      record(core, `${type} ${uidsOf(uid)}`);
+      const uid: string[] = [];
+      if (payload.type === 'Override') uid.push(payload.parent.id);
+      if ('target' in payload) uid.push(payload.target.id);
+      record(core, `${payload.type} ${uidsOf(uid)}`);
     }
     if (args.trace)
       trace.push(
