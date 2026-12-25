@@ -35,7 +35,8 @@ export const effects: CardEffects = {
     if (hasFieldSpace) {
       // コスト3以下の機械ユニットを検索
       const filter = (unit: Unit) =>
-        unit instanceof Unit &&
+        unit.owner.id === owner.id &&
+        !unit.leaving &&
         unit.catalog.cost <= 3 &&
         (unit.catalog.species?.includes('機械') ?? false);
 

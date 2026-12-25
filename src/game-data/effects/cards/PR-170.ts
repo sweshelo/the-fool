@@ -10,6 +10,8 @@ export const effects: CardEffects = {
   },
   onModifyPurple: async (stack: StackWithCard) => {
     if (
+      stack.option?.type !== 'purple' ||
+      stack.option.value <= 0 ||
       stack.target?.id !== stack.processing.owner.id ||
       !EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner)
     )
