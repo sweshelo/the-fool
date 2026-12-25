@@ -1,0 +1,11 @@
+[package]
+name = "fool-engine-prototype"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = "line-tables-only"
