@@ -12,6 +12,8 @@ CODE OF JOKER のシミュレータを WebSocket サーバの形で提供する�
 
 - [プロジェクト構成](./architecture.md) - プロジェクトの全体構造とディレクトリ構成
 
+- [機械学習向け実行エンジンの検討](./ml-engine.md) - 現行エンジンの計測結果と Rust 化の判断材料
+
 ### カード効果の実装
 
 - [カード効果実装ガイド](./card-effects/implementation-guide.md) - カード効果を実装するためのガイド
