@@ -41,9 +41,15 @@ export async function effectSummon(
     if (typeof target.catalog.onBootSelf === 'function')
       target.delta.unshift(new Delta({ type: 'keyword', name: '起動' }));
 
-    stack.addChildStack('extraSummon', source, target);
+    const extraStack = stack.addChildStack('extraSummon', source, target);
     stack.core.room.sync();
 
-    return new Promise(resolve => setTimeout(() => resolve(target), 1200));
+    // 特殊召喚に係る処理を解決（演出のため、解決開始から最低1200msは待機する）
+    await Promise.all([
+      extraStack.resolve(stack.core, true),
+      new Promise(resolve => setTimeout(resolve, 1200)),
+    ]);
+
+    return target;
   }
 }
