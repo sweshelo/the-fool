@@ -14,7 +14,10 @@ export const effects: CardEffects = {
       stack.core,
       getYellowFilter(stack.processing),
       stack.processing.owner
-    ) && stack.processing.owner.opponent.field.some(unit => unit.id === stack.target?.id),
+    ) &&
+    stack.target instanceof Unit &&
+    stack.target.owner.id === stack.processing.owner.opponent.id &&
+    EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
     await System.show(stack, '熾天使の片翼', '手札に戻す');
     const [target] = await EffectHelper.pickUnit(

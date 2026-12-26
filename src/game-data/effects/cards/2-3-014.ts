@@ -60,7 +60,11 @@ export const effects: CardEffects = {
 
   // When destroyed
   onBreakSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
-    if (!EffectHelper.isBreakByEffect(stack)) return;
+    if (
+      !EffectHelper.isBreakByEffect(stack) ||
+      stack.processing.owner.field.length >= stack.core.room.rule.player.max.field
+    )
+      return;
 
     // Find cost 4 or lower samurai units in trash
     const targets = stack.processing.owner.trash.filter(

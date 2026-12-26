@@ -1,5 +1,5 @@
 import { Color } from '@/submodule/suit/constant/color';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 
@@ -11,7 +11,7 @@ export const effects: CardEffects = {
     // 自分の赤属性ユニットが召喚された時に発動
     return (
       stack.target instanceof Unit &&
-      !!stack.target.owner.field.find(unit => unit.id === stack.target?.id) && // 生存チェック
+      EffectHelper.presence(stack, stack.target) === 'present' && // 生存チェック
       stack.target.owner.id === stack.processing.owner.id &&
       stack.target.catalog.color === Color.RED
     );
@@ -31,7 +31,7 @@ export const effects: CardEffects = {
     return (
       stack.source instanceof Unit &&
       stack.source.owner.id === stack.processing.owner.id &&
-      !!stack.processing.owner.field.find(unit => unit.id === stack.source.id)
+      EffectHelper.presence(stack, stack.source) === 'present'
     );
   },
 

@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -15,7 +15,7 @@ export const effects: CardEffects = {
 
     // 相手が攻撃した場合は、攻撃ユニットが存在している時のみ発動可能
     if (attacker.owner.id === opponent.id) {
-      return opponent.field.some(unit => unit.id === attacker.id);
+      return EffectHelper.presence(stack, attacker) === 'present';
     }
     // 自分が攻撃した場合は、対戦相手に行動済ユニットが存在する時のみ発動可能
     return opponent.field.some(u => !u.active);

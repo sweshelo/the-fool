@@ -1,13 +1,14 @@
-import { Card, Unit } from '@/package/core/class/card';
+import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
   checkDrive: (stack: StackWithCard) => {
-    if (!(stack.target instanceof Card)) return false;
-    const onField =
-      stack.processing.owner.opponent.field.find(unit => unit.id === stack.target?.id) ?? false;
-    return onField ? true : false;
+    if (!(stack.target instanceof Unit)) return false;
+    return (
+      stack.target.owner.id === stack.processing.owner.opponent.id &&
+      EffectHelper.presence(stack, stack.target) === 'present'
+    );
   },
 
   // 実際の効果本体

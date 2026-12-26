@@ -566,6 +566,37 @@ onBreak: async (stack: StackWithCard<Unit>) => {
 }
 ```
 
+#### `EffectHelper.presence()`
+
+スタックの `source` / `target` となったユニットが、解決時点でどういう状態にあるかを返します。
+
+スタック生成時点の `generation` と比べるため、一度フィールドを離れて再びフィールドに出たユニットは、同じ Unit オブジェクトであっても `'gone'` と判定されます（例: 自身の効果で破壊 → 破壊に反応するカードで特殊召喚）。
+
+```typescript
+static presence(stack: Stack, target: Card | Player | undefined): Presence | undefined
+
+type Presence = 'present' | 'leaving' | 'gone';
+```
+
+| 戻り値 | 意味 |
+| --- | --- |
+| `'present'` | スタック生成時と同一個体のままフィールドに存在し、離脱予定もない |
+| `'leaving'` | 同一個体のままフィールドに存在するが、フィールドを離れることが確定している |
+| `'gone'` | フィールドを離れた |
+| `undefined` | `target` が Unit でない、またはスタックの `source` / `target` のいずれでもない |
+
+**使用例:**
+
+```typescript
+onDrive: async (stack: StackWithCard<Unit>) => {
+  // 召喚されたユニットが解決時点でも場に残っている場合のみ発動する
+  if (EffectHelper.presence(stack, stack.target) !== 'present') return;
+
+  await System.show(stack, 'カード名', '効果発動');
+  // 実装
+}
+```
+
 ---
 
 ## PermanentEffect クラス

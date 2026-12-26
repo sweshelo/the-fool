@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -66,7 +66,7 @@ export const effects: CardEffects = {
     if (stack.target?.id !== owner.id) return false; // 自分が攻撃を受けていない
 
     // 相手のフィールドに攻撃ユニットが存在するか確認
-    return attacker.owner.field.some(unit => unit.id === attacker.id);
+    return EffectHelper.presence(stack, attacker) === 'present';
   },
 
   // プレイヤーアタックを受けた時のインターセプト効果

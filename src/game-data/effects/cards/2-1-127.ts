@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -14,7 +14,9 @@ export const effects: CardEffects = {
       stack.target.owner.id === owner.id &&
       stack.option?.type === 'break' &&
       stack.option.cause === 'battle' &&
-      opponent.field.some(unit => unit.id === stack.source.id)
+      stack.source.owner.id === opponent.id &&
+      // 相打ちでない場合
+      EffectHelper.presence(stack, stack.source) === 'present'
     );
   },
 

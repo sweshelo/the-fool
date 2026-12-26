@@ -24,7 +24,7 @@ export const effects: CardEffects = {
     if (
       stack.target.owner.id === stack.processing.owner.id &&
       stack.target.catalog.species?.includes('昆虫') &&
-      stack.target.owner.field.some(unit => unit.id === stack.target?.id) &&
+      EffectHelper.presence(stack, stack.target) === 'present' &&
       stack.target.owner.field.length <= 4 &&
       candidates.length > 0
     ) {

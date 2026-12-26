@@ -8,8 +8,7 @@ export const effects = {
     if (!(stack.target instanceof Unit)) return false;
 
     const isOpponentUnit = stack.target.owner.id !== stack.processing.owner.id;
-    const onField =
-      stack.processing.owner.opponent.field.find(unit => unit.id === stack.target?.id) ?? false;
+    const onField = EffectHelper.presence(stack, stack.target) === 'present';
     const hasHand = stack.processing.owner.hand.length > 0;
     return isOpponentUnit && onField && hasHand;
   },

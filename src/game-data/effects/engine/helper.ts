@@ -18,13 +18,15 @@ import {
   helperIsEvolve,
   helperCombine,
   helperCombo,
+  helperPresence,
   type UnitPickFilter,
   type Choice,
   type ComboCheckCondition,
+  type Presence,
 } from './helper/index';
 import type { Effect } from './helper/combine';
 
-export type { UnitPickFilter, Choice };
+export type { UnitPickFilter, Choice, Presence };
 
 export class EffectHelper {
   /**
@@ -319,5 +321,27 @@ export class EffectHelper {
    */
   static combo(core: Core, self: Unit, condition: ComboCheckCondition) {
     return helperCombo(core, self, condition);
+  }
+
+  /**
+   * Stack の source / target となったユニットが、解決時点でどういう状態にあるかを返す
+   *
+   * Stack 生成時点の generation と比較するため、一度フィールドを離れて再びフィールドに出たユニットは
+   * 同一の Unit オブジェクトであっても 'gone' と判定される
+   *
+   * @param stack - 判定の基準となるスタック
+   * @param target - 判定対象。stack.source または stack.target と同じユニットを指定する
+   * @returns
+   * - 'present': Stack 生成時と同一個体のままフィールドに存在し、離脱予定もない
+   * - 'leaving': Stack 生成時と同一個体のままフィールドに存在するが、フィールドを離れることが確定している
+   * - 'gone':    フィールドを離れた
+   * - undefined: target が Unit でない、または stack の source / target のいずれでもない
+   *
+   * @example
+   * // 召喚されたユニットが解決時点でも場に残っている場合のみ効果を発動する
+   * if (EffectHelper.presence(stack, stack.target) !== 'present') return;
+   */
+  static presence(stack: Stack, target: Card | Player | undefined): Presence | undefined {
+    return helperPresence(stack, target);
   }
 }

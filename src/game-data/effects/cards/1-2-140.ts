@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -14,7 +14,7 @@ export const effects: CardEffects = {
 
     const hasHand = owner.hand.length > 0;
     const hasField = owner.field.length > 0;
-    const targetOnField = owner.field.some(u => u.id === stack.target?.id);
+    const targetOnField = EffectHelper.presence(stack, stack.target) === 'present';
 
     return (!hasHand && hasField) || (hasHand && targetOnField);
   },

@@ -11,7 +11,9 @@ export const effects: CardEffects = {
       stack.option?.type !== 'break' ||
       !(stack.target instanceof Unit) ||
       stack.core.getTurnPlayer().id === stack.processing.owner.id ||
-      !stack.processing.owner.field.some(unit => unit.id === stack.target?.id)
+      stack.target.owner.id !== stack.processing.owner.id ||
+      // 破壊スタックの解決中、対象は離脱予定 ('leaving') の状態にある
+      EffectHelper.presence(stack, stack.target) === 'gone'
     )
       return false;
 
