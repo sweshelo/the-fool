@@ -1,7 +1,6 @@
 import type { Stack } from '@/package/core/class/stack';
 import type { Card, Unit } from '@/package/core/class/card';
 import { Delta, type DeltaSource } from '@/package/core/class/delta';
-import { effectBreak } from './break';
 
 export function effectDynamicBP(
   stack: Stack,
@@ -28,11 +27,4 @@ export function effectDynamicBP(
     });
     stack.core.room.soundEffect(value >= 0 ? 'grow' : 'damage');
   }
-
-  if (target.currentBP <= 0) {
-    effectBreak(stack, source, target, 'modifyBp');
-    return true;
-  }
-
-  return false;
 }

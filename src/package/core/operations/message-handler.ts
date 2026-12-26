@@ -291,7 +291,7 @@ export async function handleMessage(core: Core, message: Message) {
           core: core,
           source: target,
         });
-        fieldEffectUnmount(core, target, stack);
+        fieldEffectUnmount(core, target);
 
         core.room.soundEffect('withdrawal');
         core.room.sync();

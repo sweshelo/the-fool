@@ -68,7 +68,7 @@ export function effectKeyword(
       break;
     case '沈黙':
       stack.core.room.soundEffect('silent');
-      stack.core.fieldEffectUnmount(target, stack);
+      stack.core.fieldEffectUnmount(target);
       break;
   }
 }

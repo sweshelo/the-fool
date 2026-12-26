@@ -3,7 +3,7 @@ import type { Unit, Card } from '../class/card';
 import type { Core } from '../index';
 import { Stack } from '../class/stack';
 import { Delta } from '../class/delta';
-import { Effect, System } from '@/game-data/effects';
+import { System } from '@/game-data/effects';
 import { resolveStack } from './stack-resolver';
 
 /**
@@ -86,7 +86,7 @@ export async function drive(
   }
 
   // フィールド効果の終了に伴う破壊のチェックを実施
-  if (source) fieldEffectUnmount(core, source, stackForResolveFieldEffectUnmount);
+  if (source) fieldEffectUnmount(core, source);
   core.room.sync();
 
   // CIP後の最初の割り込みとしてフィールド終了に伴う破壊スタックの解決のため、childrenに予めPush
@@ -116,7 +116,7 @@ export async function drive(
  * @param target 対象のユニット
  * @param stack 処理用のスタック
  */
-export function fieldEffectUnmount(core: Core, target: Unit, stack?: Stack) {
+export function fieldEffectUnmount(core: Core, target: Unit) {
   const unmount = (card: Card) =>
     // delta.event に 値が設定されていれば、それは source.unit によるフィールド効果ではないとみなす
     (card.delta = card.delta.filter(delta => delta.event || delta.source?.unit !== target.id));
@@ -126,16 +126,6 @@ export function fieldEffectUnmount(core: Core, target: Unit, stack?: Stack) {
     .flatMap(player => player.field)
     .forEach(unit => {
       unmount(unit);
-      if (unit.currentBP <= 0 && !unit.leaving) {
-        if (stack) {
-          Effect.break(stack, unit, unit, 'system'); // システムによってユニットが自壊した扱いにする
-        } else {
-          // フィールドエフェクトの終了による破壊を処理させるため、Core.stackに新しいStackを積み直す
-          const stack = new Stack({ type: '_fieldEffectUnmounting', source: target, core });
-          core.stack.push(stack);
-          Effect.break(stack, unit, unit, 'system');
-        }
-      }
     });
 
   // 非フィールド

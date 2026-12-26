@@ -753,10 +753,10 @@ export class Stack implements IStack {
             delta.effect.diff = delta.calculator?.(unit) ?? 0;
           }
         });
-
-        // このフィールド効果による影響を確認
-        this.breakCheck(unit);
       });
+
+    // フィールド効果による影響を確認
+    this.breakCheck();
 
     this.core.players
       .flatMap(player => [...player.hand, ...player.trigger])
@@ -776,11 +776,21 @@ export class Stack implements IStack {
     this.core.room.sync(true);
   }
 
-  private breakCheck(effector: Unit) {
+  private breakCheck() {
     this.core.players
       .flatMap(player => player.field)
       .forEach(unit => {
-        if (unit.currentBP <= 0 && !unit.leaving) Effect.break(this, effector, unit, 'effect');
+        if (unit.currentBP <= 0 && !unit.leaving) {
+          // 影響を及ぼしたユニットを特定する
+          // フィールド効果の適用順
+          const effectorId = unit.delta.map(
+            delta => delta.source?.unit && delta.effect.type === 'bp'
+          );
+          const [effector] = unit.owner.opponent.field.filter(opUnit =>
+            effectorId.some(id => id === opUnit.id)
+          );
+          Effect.break(this, effector ?? unit, unit, 'effect');
+        }
       });
   }
 }
