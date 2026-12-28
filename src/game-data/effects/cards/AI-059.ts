@@ -1,5 +1,5 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
-import { Effect, System } from '..';
+import { Effect, EffectHelper } from '..';
 
 // AI-059 一夜の大舞台
 // ■一夜の大舞台
@@ -13,11 +13,26 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
+
     const [unit] = owner.field;
     if (!unit) return;
-    await System.show(stack, '一夜の大舞台', '【貫通】【無我の境地】とBP+5000');
-    Effect.keyword(stack, self, unit, '貫通', { event: 'turnEnd', count: 1 });
-    Effect.keyword(stack, self, unit, '無我の境地', { event: 'turnEnd', count: 1 });
-    Effect.modifyBP(stack, self, unit, 5000, { event: 'turnEnd', count: 1 });
+    await EffectHelper.combine(stack, [
+      {
+        title: '一夜の大舞台',
+        description: '【貫通】を付与',
+        effect: () => Effect.keyword(stack, self, unit, '貫通', { event: 'turnEnd', count: 1 }),
+      },
+      {
+        title: '一夜の大舞台',
+        description: '【無我の境地】を付与',
+        effect: () =>
+          Effect.keyword(stack, self, unit, '無我の境地', { event: 'turnEnd', count: 1 }),
+      },
+      {
+        title: '一夜の大舞台',
+        description: 'BP+5000',
+        effect: () => Effect.modifyBP(stack, self, unit, 5000, { event: 'turnEnd', count: 1 }),
+      },
+    ]);
   },
 };

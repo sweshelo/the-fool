@@ -22,14 +22,30 @@ export const effects: CardEffects = {
     const opponent = owner.opponent;
     if (!(stack.source instanceof Unit)) return;
     const cards = EffectHelper.random(owner.deck, 3);
-    await System.show(stack, '屋台の大当たり', cards.map(card => card.catalog.name).join('・'));
+    await System.show(
+      stack,
+      '屋台の大当たり',
+      'デッキから公開\n' + cards.map(card => '[' + card.catalog.name + ']').join('')
+    );
     const [card] = await EffectHelper.selectCard(
       stack,
       opponent,
       cards,
-      '相手の手札に加えるカード'
+      '相手の手札に加えるカードを選んでください。'
     );
-    Effect.move(stack, self, card, 'hand');
-    if (card.catalog.cost === stack.source.catalog.cost) Effect.modifyCP(stack, self, owner, 2);
+
+    await EffectHelper.combine(stack, [
+      {
+        title: '屋台の大当たり',
+        description: '[' + card.catalog.name + ']を手札に加える',
+        effect: () => Effect.move(stack, self, card, 'hand'),
+      },
+      {
+        title: '屋台の大当たり',
+        description: 'CP+2',
+        condition: card.catalog.cost === stack.source.catalog.cost,
+        effect: () => Effect.modifyCP(stack, self, owner, 2),
+      },
+    ]);
   },
 };

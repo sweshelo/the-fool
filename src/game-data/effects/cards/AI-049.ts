@@ -1,6 +1,5 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Effect, EffectHelper, System } from '..';
-import { battlePair } from '../engine/festival';
 
 // AI-049 煙に巻け！
 // ■選略・煙に巻け！
@@ -9,25 +8,31 @@ import { battlePair } from '../engine/festival';
 // ②：［▲2］あなたの紫ゲージが2以上の場合、戦闘中の対戦相手のユニットを対戦相手の手札に戻す。あなたの紫ゲージを-2する。
 export const effects: CardEffects = {
   checkBattle: (stack: StackWithCard) => {
-    return !!battlePair(stack);
+    return !!EffectHelper.battlePair(stack);
   },
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    const pair = battlePair(stack);
+
+    const pair = EffectHelper.battlePair(stack);
     if (!pair) return;
-    const { ally, enemy } = pair;
-    await System.show(stack, '選略・煙に巻け！', '戦闘中のユニットを手札に戻す');
-    const choice = await EffectHelper.choice(stack, owner, '煙に巻け！', [
-      { id: 'ally', description: '味方を戻し紫ゲージ+1' },
-      { id: 'enemy', description: '相手を戻し紫ゲージ-2', condition: (owner.purple ?? 0) >= 2 },
+    const ally = '味方を手札に戻す\n紫ゲージ+1';
+    const enemy = '敵ユニットを手札に戻す\n紫ゲージ-2';
+    const choice = await EffectHelper.choice(stack, owner, '発動する効果を選んでください。', [
+      { id: '1', description: ally },
+      { id: '2', description: enemy, condition: (owner.purple ?? 0) >= 2 },
     ]);
-    if (choice === 'ally') {
-      Effect.bounce(stack, self, ally);
-      await Effect.modifyPurple(stack, self, owner, 1);
-    } else if (choice === 'enemy') {
-      Effect.bounce(stack, self, enemy);
-      await Effect.modifyPurple(stack, self, owner, -2);
+    switch (choice) {
+      case '1':
+        await System.show(stack, '選略・煙に巻け！', ally);
+        Effect.bounce(stack, self, pair.ally);
+        await Effect.modifyPurple(stack, self, owner, 1);
+        break;
+      case '2':
+        await System.show(stack, '選略・煙に巻け！', enemy);
+        Effect.bounce(stack, self, pair.enemy);
+        await Effect.modifyPurple(stack, self, owner, -2);
+        break;
     }
   },
 };

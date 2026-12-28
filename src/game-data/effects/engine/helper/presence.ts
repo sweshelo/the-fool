@@ -1,3 +1,4 @@
+import type { StackWithCard } from '../../schema/types';
 import { Unit, type Card } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Stack } from '@/package/core/class/stack';
@@ -27,4 +28,27 @@ export function helperPresence(
   if (target.generation !== generation) return 'gone';
   if (!target.owner.field.some(unit => unit.id === target.id)) return 'gone';
   return target.leaving ? 'leaving' : 'present';
+}
+
+// bounceの解決時点では手札への移動はまだ予約状態。
+export function helperReturningToHand(unit: Unit) {
+  return (
+    unit.leaving?.destination === 'hand' &&
+    !unit.isCopy &&
+    !unit.catalog.species?.includes('ウィルス') &&
+    unit.owner.hand.length < unit.owner.core.room.rule.player.max.hand
+  );
+}
+
+export function helperBattlePair(stack: StackWithCard) {
+  const { source, target } = stack;
+  if (
+    !(source instanceof Unit && target instanceof Unit) ||
+    helperPresence(stack, source) !== 'present' ||
+    helperPresence(stack, target) !== 'present'
+  )
+    return;
+  return source.owner === stack.processing.owner
+    ? { ally: source, enemy: target }
+    : { ally: target, enemy: source };
 }

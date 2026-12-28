@@ -1,10 +1,11 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test';
+import type { Player } from '@/package/core/class/Player';
 import type { Stack as GameStack } from '@/package/core/class/stack';
 const { System, Effect, EffectHelper, applyEffectsToCatalog, getCardEffect } =
   await import('@/game-data/effects');
 const { createTestContext, createUnit } = await import('@/package/core/testing');
 const { Stack } = await import('@/package/core/class/stack');
-const { Intercept, Trigger } = await import('@/package/core/class/card');
+const { Evolve, Intercept, Trigger } = await import('@/package/core/class/card');
 const { Joker } = await import('@/package/core/class/card/Joker');
 const { default: catalog } = await import('@/game-data/catalog');
 const { effectOwner } = await import('./engine/helper/random');
@@ -48,6 +49,82 @@ test('極夜祭60枚と節制3種は本文・効果・画像を持つ', () => {
     expect(Object.keys(getCardEffect(id) ?? {}).length, id).toBeGreaterThan(0);
   }
 });
+
+test('玉込めは捨札と作成を改行して表示し、捨てる手札を選ぶ', async () => {
+  const { owner, resolve } = setup();
+  const unit = createUnit(owner, 'AI-004');
+  const card = createUnit(owner, 'AI-003');
+  owner.field.push(unit);
+  owner.hand.push(card);
+  const show = spyOn(System, 'show');
+  const prompt = spyOn(System, 'prompt');
+  try {
+    await resolve('boot', owner, unit);
+    expect(show.mock.calls.map(([, title, message]) => [title, message])).toEqual([
+      ['起動・玉込め', '手札を1枚捨てる\n[火薬玉のポン太]をトリガーゾーンに作成'],
+    ]);
+    expect(prompt.mock.calls[0]?.[2].title).toBe('捨てるカードを選んでください。');
+    expect(owner.trash).toContain(card);
+    expect(owner.trigger.map(item => item.catalogId)).toEqual(['AI-001']);
+  } finally {
+    prompt.mockRestore();
+    show.mockRestore();
+  }
+});
+
+const furnaceCases = [
+  { id: 'AI-002', make: (owner: Player) => createUnit(owner, 'AI-002'), damage: [0, 0, 8000] },
+  { id: 'AI-017', make: (owner: Player) => new Evolve(owner, 'AI-017'), damage: [0, 0, 8000] },
+  {
+    id: 'AI-052',
+    make: (owner: Player) => new Trigger(owner, 'AI-052'),
+    damage: [4000, 4000, 4000],
+  },
+  {
+    id: 'AI-008',
+    make: (owner: Player) => new Intercept(owner, 'AI-008'),
+    damage: [0, 5000, 5000],
+  },
+];
+for (const { id, make, damage } of furnaceCases) {
+  test(`星を鋳る炉で${id}を破壊すると種別に応じたダメージを与える`, async () => {
+    const { core, owner, opponent } = setup();
+    const card = make(owner);
+    owner.trigger.push(card);
+    const enemies = Array.from({ length: 3 }, () => createUnit(opponent, 'AI-034'));
+    for (const enemy of enemies) enemy.bp = 10000;
+    opponent.field.push(...enemies);
+    await core.drive(owner, createUnit(owner, 'AI-007'));
+    expect(owner.trash).toContain(card);
+    expect(enemies.map(unit => unit.damageTaken).sort((a, b) => a - b)).toEqual(damage);
+  });
+}
+
+for (const [id, message] of Object.entries({
+  'AI-021': '4000ダメージ\nトリガーゾーンのカードを1枚破壊',
+  'AI-034': '4000ダメージ',
+})) {
+  test(`飛び火注意報は${id}へのダメージ前のBPで追加効果を決める`, async () => {
+    const { core, owner, opponent } = setup();
+    owner.cp.current = 3;
+    owner.field.push(createUnit(owner, 'AI-003'));
+    owner.trigger.push(new Intercept(owner, 'AI-009'));
+    opponent.trigger.push(new Trigger(opponent, 'AI-052'));
+    const target = createUnit(opponent, id);
+    const show = spyOn(System, 'show');
+    try {
+      await core.drive(opponent, target);
+      expect(
+        show.mock.calls.filter(([, title]) => title === '飛び火注意報').map(([, , text]) => text)
+      ).toEqual([message]);
+      expect(opponent.field).toContain(target);
+      expect(target.currentBP).toBe(id === 'AI-021' ? 4000 : 3000);
+      expect(opponent.trigger).toHaveLength(id === 'AI-021' ? 0 : 1);
+    } finally {
+      show.mockRestore();
+    }
+  });
+}
 
 test('氷結で効果ダメージだけを消去し、解除すると期限内のBP補正が復帰する', async () => {
   const { owner, stack, resolve } = setup();
@@ -186,6 +263,28 @@ test('グリフで味方を戻す時、迷子のお知らせは手札4枚なら1
   expect(ally.currentCost).toBe(3);
   expect(owner.hand).toHaveLength(6);
   expect(opponent.delete).toContain(enemy);
+});
+
+test('東の空へは手札戻しと消滅を同じタイトルで一度だけ表示する', async () => {
+  const { core, owner, opponent } = setup();
+  const ally = createUnit(owner);
+  const enemy = createUnit(opponent);
+  ally.active = false;
+  enemy.active = false;
+  owner.field.push(ally);
+  opponent.field.push(enemy);
+  const show = spyOn(System, 'show');
+  try {
+    await core.drive(owner, createUnit(owner, 'AI-015'));
+    expect(show.mock.calls.map(([, title, message]) => [title, message])).toEqual([
+      [
+        '無我の境地＆東の空へ',
+        '対戦相手の効果によって行動権を消費しない\n味方を手札に戻す\n敵ユニットを消滅',
+      ],
+    ]);
+  } finally {
+    show.mockRestore();
+  }
 });
 
 test('手札上限による捨札送りではグリフも迷子のお知らせも後続効果を使えない', async () => {

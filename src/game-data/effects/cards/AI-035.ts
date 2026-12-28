@@ -16,14 +16,18 @@ export const effects: CardEffects = {
   onBootSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '起動・おいで、相棒！', '行動権を消費して獣か神獣のコスト-1');
+    await System.show(
+      stack,
+      '起動・おいで、相棒！',
+      '自身の行動権を消費\n手札の【獣】か【神獣】のコスト-1'
+    );
     Effect.activate(stack, self, self, false);
     if (self.active) return;
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,
       owner.hand.filter(beast),
-      'コストを下げるユニット'
+      'コストを下げるユニットを選んでください。'
     );
     Effect.modifyCost(card, -1, { event: 'turnEnd', count: 1 });
   },

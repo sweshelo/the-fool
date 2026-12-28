@@ -12,12 +12,12 @@ export const effects: CardEffects = {
   onBootSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '起動・代役指名', 'ユニットを捨ててレベル+1');
+    await System.show(stack, '起動・代役指名', '手札のユニットカードを1枚捨てる\n自身のレベル+1');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,
       owner.hand.filter(card => card.catalog.type === 'unit'),
-      '捨てるユニット'
+      '捨てるユニットカードを選んでください。'
     );
     Effect.handes(stack, self, card);
     Effect.clock(stack, self, self, 1);
@@ -29,8 +29,13 @@ export const effects: CardEffects = {
       (card): card is Unit => EffectHelper.isUnit(card, true) && card.catalog.cost === self.lv
     );
     if (!cards.length || owner.field.length >= stack.core.room.rule.player.max.field) return;
-    await System.show(stack, '千の顔', '自身のレベルと同コストを特殊召喚');
-    const [unit] = await EffectHelper.selectCard(stack, owner, cards, '特殊召喚するユニット');
+    await System.show(stack, '千の顔', '捨札から自身のレベルと同じコストのユニットを【特殊召喚】');
+    const [unit] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      cards,
+      '【特殊召喚】するユニットを選んでください。'
+    );
     await Effect.summon(stack, self, unit);
   },
 };

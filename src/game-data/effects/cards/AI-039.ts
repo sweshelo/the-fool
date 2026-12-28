@@ -13,7 +13,7 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '森の長いす', '味方全体の行動権回復');
+    await System.show(stack, '森の長いす', '味方全体の行動権を回復');
     owner.field.forEach(unit => Effect.activate(stack, self, unit, true));
   },
 };

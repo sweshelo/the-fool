@@ -1,6 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 
 // AI-005 爆走山車ゴウライ
 // 【スピードムーブ】【狂戦士】
@@ -11,23 +11,53 @@ import { Effect, EffectHelper, System } from '..';
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    await System.show(stack, 'ブレーキ故障中！', '【スピードムーブ】【狂戦士】即時アタック');
-    Effect.speedMove(stack, self);
-    Effect.keyword(stack, self, self, '狂戦士');
-    await stack.core.attack(self);
+
+    await EffectHelper.combine(stack, [
+      {
+        title: 'スピードムーブ',
+        description: '行動制限の影響を受けない',
+        effect: () => Effect.speedMove(stack, self),
+      },
+      {
+        title: '狂戦士',
+        description: 'ターン開始時に強制的にアタックする',
+        effect: () => Effect.keyword(stack, self, self, '狂戦士'),
+      },
+      {
+        title: 'ブレーキ故障中！',
+        description: '可能ならば即時アタック',
+        effect: () => stack.core.attack(self),
+      },
+    ]);
   },
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
-    const [fuel] = EffectHelper.random(owner.trigger);
-    if (!fuel) {
-      await System.show(stack, 'ブレーキ故障中！', '戦闘終了時までBP-4000');
-      Effect.modifyBP(stack, self, self, -4000, { event: '_postBattle', count: 1 });
-      return;
-    }
-    await System.show(stack, 'ブレーキ故障中！', '伏せ札を破壊し4000ダメージ');
-    Effect.break(stack, self, fuel);
-    EffectHelper.random(opponent.field).forEach(unit => Effect.damage(stack, self, unit, 4000));
+    const hasFuel = owner.trigger.length > 0;
+    await EffectHelper.combine(stack, [
+      {
+        title: 'ブレーキ故障中！',
+        description: '戦闘終了時までBP-4000',
+        condition: !hasFuel,
+        effect: () => Effect.modifyBP(stack, self, self, -4000, { event: '_postBattle', count: 1 }),
+      },
+      {
+        title: 'ブレーキ故障中！',
+        description: 'トリガーゾーンのカードを1枚破壊',
+        condition: hasFuel,
+        effect: () =>
+          EffectHelper.random(owner.trigger).forEach(card => Effect.break(stack, self, card)),
+      },
+      {
+        title: 'ブレーキ故障中！',
+        description: 'ランダムで4000ダメージ',
+        condition: hasFuel && opponent.field.length > 0,
+        effect: () =>
+          EffectHelper.random(opponent.field).forEach(unit =>
+            Effect.damage(stack, self, unit, 4000)
+          ),
+      },
+    ]);
   },
 };

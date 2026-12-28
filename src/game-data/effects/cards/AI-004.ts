@@ -11,8 +11,17 @@ export const effects: CardEffects = {
   onBootSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '起動・玉込め', '手札を捨てて火薬玉のポン太をセット');
-    const [card] = await EffectHelper.selectCard(stack, owner, owner.hand, '捨てるカード');
+    await System.show(
+      stack,
+      '起動・玉込め',
+      '手札を1枚捨てる\n[火薬玉のポン太]をトリガーゾーンに作成'
+    );
+    const [card] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      owner.hand,
+      '捨てるカードを選んでください。'
+    );
     Effect.handes(stack, self, card);
     Effect.make(stack, owner, 'AI-001', 'trigger');
   },

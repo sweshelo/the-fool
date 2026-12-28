@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const card = owner.trash.find(card => card.catalog.name === self.catalog.name);
     if (!card) return;
-    await System.show(stack, 'ひとり二重唱', '捨札から同名カードを回収');
+    await System.show(stack, 'ひとり二重唱', '捨札から[水鏡の歌姫ネリネ]を1枚回収');
     Effect.move(stack, self, card, 'hand');
   },
   onOverclockSelf: async (stack: StackWithCard<Unit>) => {
@@ -21,7 +21,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const opponent = owner.opponent;
     if (!opponent.hand.length) return;
-    await System.show(stack, '三幕のアリア', '相手はランダムに2枚捨てる');
+    await System.show(stack, '三幕のアリア', '相手の手札をランダムで2枚破壊');
     EffectHelper.random(opponent.hand, 2).forEach(card => Effect.handes(stack, self, card));
   },
 };

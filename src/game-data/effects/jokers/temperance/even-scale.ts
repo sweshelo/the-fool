@@ -1,6 +1,5 @@
-import type { CardEffects, StackWithCard } from '../schema/types';
-import { Effect, EffectHelper, System } from '..';
-import { pickUpTo } from '../engine/festival';
+import type { CardEffects, StackWithCard } from '../../schema/types';
+import { Effect, EffectHelper, System } from '../..';
 
 // イーブン・スケール
 // ■イーブン・スケール
@@ -13,11 +12,11 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
-    await System.show(stack, 'イーブン・スケール', 'ユニット数の差まで相手を消滅');
-    const units = await pickUpTo(
+    await System.show(stack, 'イーブン・スケール', '敵ユニットを[ユニット数の差]体まで消滅');
+    const units = await EffectHelper.pickUnitsUpTo(
       stack,
       unit => unit.owner === opponent,
-      '消滅させるユニット',
+      '消滅させるユニットを選んでください。',
       opponent.field.length - owner.field.length
     );
     units.forEach(unit => Effect.delete(stack, self, unit));

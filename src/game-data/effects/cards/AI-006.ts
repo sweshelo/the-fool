@@ -1,3 +1,4 @@
+import { Color } from '@/submodule/suit/constant/color';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
@@ -12,10 +13,16 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const [card] = EffectHelper.random(
-      owner.deck.filter(card => card.catalog.type === 'intercept' && card.catalog.color === 1)
+      owner.deck.filter(
+        card => card.catalog.type === 'intercept' && card.catalog.color === Color.RED
+      )
     );
     if (!card || owner.trigger.length >= stack.core.room.rule.player.max.trigger) return;
-    await System.show(stack, '点火よーい！', '赤のインターセプトをセット');
+    await System.show(
+      stack,
+      '点火よーい！',
+      '赤属性のインターセプトカードをトリガーゾーンにセット'
+    );
     Effect.move(stack, self, card, 'trigger');
   },
   onIntercept: async (stack: StackWithCard<Unit>) => {
@@ -24,7 +31,7 @@ export const effects: CardEffects = {
     const opponent = owner.opponent;
     if (stack.source !== owner || stack.option?.type !== 'lv' || !opponent.field.length) return;
     const amount = stack.option.value * 1000;
-    await System.show(stack, '追い打ち三連星', '発動レベル×1000ダメージ');
+    await System.show(stack, '追い打ち三連星', '[発動したカードのレベル×1000]ダメージ');
     EffectHelper.random(opponent.field).forEach(unit => Effect.damage(stack, self, unit, amount));
   },
 };

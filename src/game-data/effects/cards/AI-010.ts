@@ -1,5 +1,5 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
-import { Effect, System } from '..';
+import { Effect, EffectHelper } from '..';
 
 // AI-010 千輪菊、満開
 // ■千輪菊、満開
@@ -13,10 +13,23 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    const opponent = owner.opponent;
-    await System.show(stack, '千輪菊、満開', '破壊枚数×2000ダメージ');
+
     const cards = owner.trigger.filter(card => card !== self);
-    cards.forEach(card => Effect.break(stack, self, card));
-    opponent.field.forEach(unit => Effect.damage(stack, self, unit, cards.length * 2000));
+    await EffectHelper.combine(stack, [
+      {
+        title: '千輪菊、満開',
+        description: '自身以外のトリガーゾーンのカードを全て破壊',
+        effect: () => cards.forEach(card => Effect.break(stack, self, card)),
+      },
+      {
+        title: '千輪菊、満開',
+        description: '敵全体に[破壊した枚数×2000]ダメージ',
+        condition: owner.opponent.field.length > 0,
+        effect: () =>
+          owner.opponent.field.forEach(unit =>
+            Effect.damage(stack, self, unit, cards.length * 2000)
+          ),
+      },
+    ]);
   },
 };

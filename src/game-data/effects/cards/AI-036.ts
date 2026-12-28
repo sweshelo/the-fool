@@ -1,7 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
 
 // AI-036 百角獣バロック
 // 【不屈】
@@ -13,14 +12,29 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '不屈', 'ターン終了時にも行動権を回復');
-    Effect.keyword(stack, self, self, '不屈');
-    if (!selectable(stack, 'opponents')) return;
-    await System.show(stack, '百の角、千の枝', '味方のコストの種類×基本BP-1500');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, 'opponents', '基本BPを下げるユニット');
-    Effect.modifyBP(stack, self, unit, -1500 * new Set(owner.field.map(u => u.catalog.cost)).size, {
-      isBaseBP: true,
-    });
+
+    await EffectHelper.combine(stack, [
+      {
+        title: '不屈',
+        description: 'ターン終了時に行動権を回復',
+        effect: () => Effect.keyword(stack, self, self, '不屈'),
+      },
+      {
+        title: '百の角、千の枝',
+        description: '基本BP-[味方のコストの種類数×1500]',
+        condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
+        effect: async () => {
+          const [unit] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'opponents',
+            '基本BPを下げるユニットを選んでください。'
+          );
+          const costs = new Set(owner.field.map(unit => unit.catalog.cost));
+          Effect.modifyBP(stack, self, unit, -1500 * costs.size, { isBaseBP: true });
+        },
+      },
+    ]);
   },
   onWinSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;

@@ -1,7 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
 
 // AI-013 大時計の番兵
 // ■定刻巡回
@@ -14,15 +13,20 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const opponent = owner.opponent;
     if (stack.source !== owner || opponent.field.filter(unit => !unit.active).length < 2) return;
-    await System.show(stack, '定刻巡回', '行動権回復');
+    await System.show(stack, '定刻巡回', '行動権を回復');
     Effect.activate(stack, self, self, true);
   },
   onBlockSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (!selectable(stack, 'opponents')) return;
-    await System.show(stack, '鐘楼の見張り', '行動権消費');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, 'opponents', '行動権を消費');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '鐘楼の見張り', '行動権を消費');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'opponents',
+      '行動権を消費するユニットを選んでください。'
+    );
     Effect.activate(stack, self, unit, false);
   },
 };

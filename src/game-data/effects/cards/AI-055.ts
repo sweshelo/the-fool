@@ -20,7 +20,7 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '閉幕後の拍手', 'コストの異なるユニットを3枚まで手札へ');
+    await System.show(stack, '閉幕後の拍手', 'コストの異なるユニットカードを3枚まで引く');
     const costs = new Set<number>();
     for (const card of EffectHelper.shuffle(owner.deck)) {
       if (!(card instanceof Unit) || costs.has(card.catalog.cost)) continue;

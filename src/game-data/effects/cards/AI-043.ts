@@ -1,7 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
 
 // AI-043 針売りのツユ
 // ■曰くつきの縫い針
@@ -10,9 +9,14 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (!selectable(stack, 'opponents')) return;
-    await System.show(stack, '曰くつきの縫い針', '【呪傷】と3000ダメージ');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, 'opponents', '呪傷を与えるユニット');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '曰くつきの縫い針', '【呪傷】を付与\n3000ダメージ');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'opponents',
+      '【呪傷】を与えるユニットを選んでください。'
+    );
     Effect.keyword(stack, self, unit, '呪傷');
     Effect.damage(stack, self, unit, 3000);
   },

@@ -1,5 +1,5 @@
-import type { CardEffects, StackWithCard } from '../schema/types';
-import { Effect, EffectHelper, System } from '..';
+import type { CardEffects, StackWithCard } from '../../schema/types';
+import { Effect, EffectHelper, System } from '../..';
 
 // ツイン・ゴブレット
 // ■ツイン・ゴブレット
@@ -15,13 +15,13 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'ツイン・ゴブレット',
-      '相手のレベルを1にし低下分だけ味方をレベルアップ'
+      '敵ユニットのレベルを1にする\n味方のレベル+[低下したレベル]'
     );
     const [enemy] = await EffectHelper.pickUnit(
       stack,
       owner,
       unit => unit.owner === opponent && unit.lv >= 2,
-      'レベルを1にするユニット'
+      'レベルを1にするユニットを選んでください。'
     );
     const before = enemy.lv;
     Effect.clock(stack, self, enemy, 1 - before);
@@ -29,7 +29,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner === owner && unit.lv < 3,
-      'レベルを上げるユニット'
+      'レベルを上げるユニットを選んでください。'
     );
     Effect.clock(stack, self, ally, before - enemy.lv);
   },

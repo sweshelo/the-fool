@@ -1,7 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
+import { Effect, EffectHelper } from '..';
 
 // AI-024 首斬りシザーズ
 // ■主役交代
@@ -12,13 +11,39 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const opponent = owner.opponent;
     const enemy = (unit: Unit) => unit.owner === opponent && unit.lv >= 2;
-    if (!opponent.field.some(enemy) || !selectable(stack, 'owns')) return;
-    await System.show(stack, '主役交代', '味方を破壊し相手のレベル2以上を破壊');
-    const [ally] = await EffectHelper.pickUnit(stack, owner, 'owns', '破壊する味方');
-    Effect.break(stack, self, ally);
-    if (ally.leaving?.destination === 'trash' && selectable(stack, enemy)) {
-      const [unit] = await EffectHelper.pickUnit(stack, owner, enemy, '破壊する相手');
-      Effect.break(stack, self, unit);
-    }
+    if (!opponent.field.some(enemy) || !EffectHelper.isUnitSelectable(stack.core, 'owns', owner))
+      return;
+    let destroyed = false;
+    await EffectHelper.combine(stack, [
+      {
+        title: '主役交代',
+        description: '味方を1体破壊',
+        effect: async () => {
+          const [ally] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'owns',
+            '破壊するあなたのユニットを選んでください。'
+          );
+          Effect.break(stack, self, ally);
+          destroyed = ally.leaving?.destination === 'trash';
+        },
+      },
+      {
+        title: '主役交代',
+        description: 'レベル2以上の敵ユニットを1体破壊',
+        condition: EffectHelper.isUnitSelectable(stack.core, enemy, owner),
+        effect: async () => {
+          if (!destroyed) return;
+          const [unit] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            enemy,
+            '破壊する相手のユニットを選んでください。'
+          );
+          Effect.break(stack, self, unit);
+        },
+      },
+    ]);
   },
 };

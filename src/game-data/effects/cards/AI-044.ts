@@ -16,7 +16,7 @@ export const effects: CardEffects = {
       owner.deck.filter(card => owner.hand.some(held => held.catalog.name === card.catalog.name))
     );
     if (!card) return;
-    await System.show(stack, '影絵・百鬼夜行', '手札と同名のカードを手札へ');
+    await System.show(stack, '影絵・百鬼夜行', '手札と同名のカードを1枚引く');
     Effect.move(stack, self, card, 'hand');
   },
   fieldEffect: (stack: StackWithCard<Unit>) => {

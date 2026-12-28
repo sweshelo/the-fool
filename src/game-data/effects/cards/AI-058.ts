@@ -24,18 +24,27 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '仮面の取り替えっこ', '手札を同コストで別名のカードに交換');
+    await System.show(
+      stack,
+      '仮面の取り替えっこ',
+      '手札を1枚デッキに戻す\n同じコストで別名のカードを1枚手札に加える'
+    );
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,
       owner.hand.filter(card => card.catalog.type !== 'joker' && replacements(card).length > 0),
-      'デッキに戻すカード'
+      'デッキに戻すカードを選んでください。'
     );
     Effect.move(stack, self, card, 'deck');
     if (!owner.deck.includes(card)) return;
     const cards = replacements(card);
     if (!cards.length) return;
-    const [replacement] = await EffectHelper.selectCard(stack, owner, cards, '手札に加えるカード');
+    const [replacement] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      cards,
+      '手札に加えるカードを選んでください。'
+    );
     Effect.move(stack, self, replacement, 'hand');
     EffectHelper.shuffleDeck(owner);
   },

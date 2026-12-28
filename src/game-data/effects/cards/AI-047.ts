@@ -2,7 +2,6 @@ import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import { PermanentEffect } from '../engine/permanent';
-import { selectable, pickUpTo } from '../engine/festival';
 
 // AI-047 血糸公妃カーミラ
 // ■緋色の招待状
@@ -15,23 +14,50 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const opponent = owner.opponent;
-    await System.show(stack, '緋色の招待状', '2体までに【呪傷】と3000ダメージ、紫ゲージ+1');
-    const units = await pickUpTo(stack, unit => unit.owner === opponent, '呪傷を与えるユニット', 2);
-    for (const unit of units) {
-      Effect.keyword(stack, self, unit, '呪傷');
-      Effect.damage(stack, self, unit, 3000);
-    }
-    await Effect.modifyPurple(stack, self, owner, 1);
+
+    await EffectHelper.combine(stack, [
+      {
+        title: '緋色の招待状',
+        description: '敵ユニット2体までに【呪傷】を付与\n3000ダメージ',
+        condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
+        effect: async () => {
+          const units = await EffectHelper.pickUnitsUpTo(
+            stack,
+            unit => unit.owner === owner.opponent,
+            '【呪傷】を与えるユニットを選んでください。',
+            2
+          );
+          for (const unit of units) {
+            Effect.keyword(stack, self, unit, '呪傷');
+            Effect.damage(stack, self, unit, 3000);
+          }
+        },
+      },
+      {
+        title: '緋色の招待状',
+        description: '紫ゲージ+1',
+        effect: () => Effect.modifyPurple(stack, self, owner, 1),
+      },
+    ]);
   },
   onTurnEnd: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
     const filter = (unit: Unit) => unit.owner === opponent && unit.damageTaken > 0;
-    if (stack.source !== opponent || (owner.purple ?? 0) < 2 || !selectable(stack, filter)) return;
+    if (
+      stack.source !== opponent ||
+      (owner.purple ?? 0) < 2 ||
+      !EffectHelper.isUnitSelectable(stack.core, filter, owner)
+    )
+      return;
     await System.show(stack, '真夜中の抜糸', '受けているダメージと同じダメージ');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, filter, '追撃するユニット');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      'ダメージを与えるユニットを選んでください。'
+    );
     Effect.damage(stack, self, unit, unit.damageTaken);
   },
   fieldEffect: (stack: StackWithCard<Unit>) => {

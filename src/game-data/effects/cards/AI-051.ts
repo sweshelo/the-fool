@@ -27,7 +27,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const target = stack.target;
     if (!(target instanceof Unit)) return;
-    await System.show(stack, 'お祭りのしおり', '同種族で別名のユニットを手札へ');
+    await System.show(stack, 'お祭りのしおり', '同じ種族で別名のユニットカードを1枚引く');
     EffectHelper.random(owner.deck.filter(card => matches(card, target))).forEach(card =>
       Effect.move(stack, self, card, 'hand')
     );

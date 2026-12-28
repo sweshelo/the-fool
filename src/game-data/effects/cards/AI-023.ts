@@ -1,7 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
 
 // AI-023 泣き虫マリオネット
 // ■涙のアンコール
@@ -11,18 +10,28 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (!selectable(stack, 'all')) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'all', owner)) return;
     await System.show(stack, '涙のアンコール', 'レベル+1');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, 'all', 'レベルを上げるユニット');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'all',
+      'レベルを上げるユニットを選んでください。'
+    );
     Effect.clock(stack, self, unit, 1);
   },
   onBreakSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
     const filter = (unit: Unit) => !unit.leaving;
-    if (!selectable(stack, filter)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
     await System.show(stack, '涙のアンコール', 'レベル-1');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, filter, 'レベルを下げるユニット');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      'レベルを下げるユニットを選んでください。'
+    );
     Effect.clock(stack, self, unit, -1);
   },
 };

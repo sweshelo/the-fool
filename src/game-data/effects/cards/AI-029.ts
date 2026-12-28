@@ -1,6 +1,5 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Effect, EffectHelper, System } from '..';
-import { selectable, battlePair } from '../engine/festival';
 
 // AI-029 氷の衣装合わせ
 // ■氷の衣装合わせ
@@ -8,19 +7,23 @@ import { selectable, battlePair } from '../engine/festival';
 export const effects: CardEffects = {
   checkBattle: (stack: StackWithCard) => {
     return (
-      !!battlePair(stack) &&
-      selectable(stack, unit => unit === stack.source || unit === stack.target)
+      !!EffectHelper.battlePair(stack) &&
+      EffectHelper.isUnitSelectable(
+        stack.core,
+        unit => unit === stack.source || unit === stack.target,
+        stack.processing.owner
+      )
     );
   },
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '氷の衣装合わせ', 'ターン終了時まで【氷結】');
+    await System.show(stack, '氷の衣装合わせ', 'ターン終了時まで【氷結】を付与');
     const [unit] = await EffectHelper.pickUnit(
       stack,
       owner,
       unit => unit === stack.source || unit === stack.target,
-      '氷結を与えるユニット'
+      '【氷結】を与えるユニットを選んでください。'
     );
     Effect.keyword(stack, self, unit, '氷結', { event: 'turnEnd', count: 1 });
   },

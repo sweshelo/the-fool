@@ -13,6 +13,7 @@ export const effects: CardEffects = {
     return (
       unit instanceof Unit &&
       unit.owner === owner &&
+      owner.hand.length < stack.core.room.rule.player.max.hand &&
       owner.trash.some(
         card => card.catalog.type === 'intercept' && card.catalog.cost <= unit.catalog.cost
       )
@@ -23,11 +24,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const target = stack.target;
     if (!(target instanceof Unit)) return;
-    await System.show(
-      stack,
-      '楽屋裏の忘れ物',
-      '破壊されたユニットのコスト以下のインターセプトを回収'
-    );
+    await System.show(stack, '楽屋裏の忘れ物', '捨札からインターセプトカードを1枚回収');
     EffectHelper.random(
       owner.trash.filter(
         card => card.catalog.type === 'intercept' && card.catalog.cost <= target.catalog.cost

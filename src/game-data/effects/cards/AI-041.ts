@@ -9,7 +9,7 @@ import { Effect, System } from '..';
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    await System.show(stack, '隠密', '相手のランダム効果に選ばれにくい');
+    await System.show(stack, '隠密', '対戦相手の効果によって可能な限りランダムに選ばれない');
     Effect.keyword(stack, self, self, '隠密');
   },
   onPlayerAttackSelf: async (stack: StackWithCard<Unit>) => {

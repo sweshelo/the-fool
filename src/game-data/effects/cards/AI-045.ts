@@ -12,12 +12,16 @@ export const effects: CardEffects = {
   onBootSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '起動・宵越しの銭', '捨てたインターセプトのレベル分紫ゲージ増加');
+    await System.show(
+      stack,
+      '起動・宵越しの銭',
+      '手札のインターセプトカードを1枚捨てる\n紫ゲージ+[捨てたカードのレベル×1]'
+    );
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,
       owner.hand.filter(card => card.catalog.type === 'intercept'),
-      '捨てるインターセプト'
+      '捨てるインターセプトカードを選んでください。'
     );
     const level = card.lv;
     Effect.handes(stack, self, card);
@@ -28,8 +32,17 @@ export const effects: CardEffects = {
     const owner = self.owner;
     if (stack.target !== owner || stack.option?.type !== 'purple' || stack.option.value >= 0)
       return;
-    await System.show(stack, '釣り銭は要らない', '1枚引きターン終了時まで【沈黙】');
-    EffectTemplate.draw(owner, stack.core);
-    Effect.keyword(stack, self, self, '沈黙', { event: 'turnEnd', count: 1 });
+    await EffectHelper.combine(stack, [
+      {
+        title: '釣り銭は要らない',
+        description: 'カードを1枚引く',
+        effect: () => EffectTemplate.draw(owner, stack.core),
+      },
+      {
+        title: '釣り銭は要らない',
+        description: 'ターン終了時まで自身に【沈黙】を付与',
+        effect: () => Effect.keyword(stack, self, self, '沈黙', { event: 'turnEnd', count: 1 }),
+      },
+    ]);
   },
 };

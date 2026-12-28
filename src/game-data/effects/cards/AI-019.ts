@@ -19,7 +19,11 @@ export const effects: CardEffects = {
     const opponent = owner.opponent;
     const target = stack.target;
     if (!(target instanceof Unit)) return;
-    await System.show(stack, '針の巻き戻し', 'レベル-2とジョーカーゲージ減少');
+    await System.show(
+      stack,
+      '針の巻き戻し',
+      'レベル-2\n相手のジョーカーゲージ-[低下したレベル×10]%'
+    );
     const before = target.lv;
     Effect.clock(stack, self, target, -2);
     Effect.modifyJokerGauge(stack, self, opponent, (target.lv - before) * 10);

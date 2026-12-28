@@ -1,7 +1,7 @@
+import { Color } from '@/submodule/suit/constant/color';
 import type { CardEffects, StackWithCard } from '../schema/types';
-import { Unit } from '@/package/core/class/card';
+import type { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
 
 // AI-007 鍛炎神ヴァルカン
 // ■星を鋳る炉
@@ -17,28 +17,53 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const opponent = owner.opponent;
     if (!owner.trigger.length) return;
-    await System.show(stack, '星を鋳る炉', '破壊した伏せ札の種類に応じてダメージ');
-    const [card] = await EffectHelper.selectCard(stack, owner, owner.trigger, '破壊するカード');
+    await System.show(stack, '星を鋳る炉', 'トリガーゾーンのカードを1枚破壊');
+    const [card] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      owner.trigger,
+      '破壊するカードを選んでください。'
+    );
     Effect.break(stack, self, card);
-    if (card instanceof Unit) {
-      if (!selectable(stack, 'opponents')) return;
-      const [unit] = await EffectHelper.pickUnit(stack, owner, 'opponents', '8000ダメージ');
-      Effect.damage(stack, self, unit, 8000);
-    } else if (card.catalog.type === 'trigger') {
-      opponent.field.forEach(unit => Effect.damage(stack, self, unit, 4000));
-    } else {
-      EffectHelper.random(opponent.field, 2).forEach(unit =>
-        Effect.damage(stack, self, unit, 5000)
-      );
+    if (!opponent.field.length) return;
+    switch (card.catalog.type) {
+      case 'unit':
+      case 'advanced_unit': {
+        if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+        await System.show(stack, '星を鋳る炉', '8000ダメージ');
+        const [unit] = await EffectHelper.pickUnit(
+          stack,
+          owner,
+          'opponents',
+          '8000ダメージを与えるユニットを選んでください。'
+        );
+        Effect.damage(stack, self, unit, 8000);
+        break;
+      }
+      case 'trigger':
+        await System.show(stack, '星を鋳る炉', '敵全体に4000ダメージ');
+        opponent.field.forEach(unit => Effect.damage(stack, self, unit, 4000));
+        break;
+      case 'intercept':
+        await System.show(stack, '星を鋳る炉', 'ランダムで2体に5000ダメージ');
+        EffectHelper.random(opponent.field, 2).forEach(unit =>
+          Effect.damage(stack, self, unit, 5000)
+        );
+        break;
     }
   },
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const cards = owner.trash.filter(card => card.catalog.color === 1);
+    const cards = owner.trash.filter(card => card.catalog.color === Color.RED);
     if (!cards.length || owner.trigger.length >= stack.core.room.rule.player.max.trigger) return;
-    await System.show(stack, '一番星のおかわり', '捨札の赤属性カードをセット');
-    const [card] = await EffectHelper.selectCard(stack, owner, cards, 'セットするカード');
+    await System.show(stack, '一番星のおかわり', '捨札の赤属性カードをトリガーゾーンにセット');
+    const [card] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      cards,
+      'セットするカードを選んでください。'
+    );
     Effect.move(stack, self, card, 'trigger');
   },
 };

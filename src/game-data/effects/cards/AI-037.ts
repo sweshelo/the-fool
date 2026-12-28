@@ -12,20 +12,28 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '神託', '奇跡を発動できる');
-    Effect.keyword(stack, self, self, '神託');
-    if (owner.field.length > 4) return;
-    const [unit] = EffectHelper.random(
-      owner.deck.filter(
-        (card): card is Unit => EffectHelper.isUnit(card, true) && card.catalog.cost <= 2
-      )
+
+    const cards = owner.deck.filter(
+      (card): card is Unit => EffectHelper.isUnit(card, true) && card.catalog.cost <= 2
     );
-    if (!unit) return;
-    await System.show(stack, '一番弟子', '特殊召喚し基本BP+1000とスピードムーブ');
-    if (await Effect.summon(stack, self, unit)) {
-      Effect.modifyBP(stack, self, unit, 1000, { isBaseBP: true });
-      Effect.speedMove(stack, unit);
-    }
+    await EffectHelper.combine(stack, [
+      {
+        title: '神託',
+        description: '奇跡を発動すると【神託】は取り除かれる',
+        effect: () => Effect.keyword(stack, self, self, '神託'),
+      },
+      {
+        title: '一番弟子',
+        description: 'デッキから【特殊召喚】\n基本BP+1000\n【スピードムーブ】を付与',
+        condition: owner.field.length <= 4 && cards.length > 0,
+        effect: async () => {
+          const [unit] = EffectHelper.random(cards);
+          if (!unit || !(await Effect.summon(stack, self, unit))) return;
+          Effect.modifyBP(stack, self, unit, 1000, { isBaseBP: true });
+          Effect.speedMove(stack, unit);
+        },
+      },
+    ]);
   },
   onWin: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
@@ -40,7 +48,11 @@ export const effects: CardEffects = {
       EffectHelper.presence(stack, target) !== 'present'
     )
       return;
-    await System.show(stack, '奇跡・師を超える日', '神託を消費して行動権を回復し【貫通】');
+    await System.show(
+      stack,
+      '奇跡・師を超える日',
+      '行動権を回復\n【貫通】を付与\n自身の【神託】を除去'
+    );
     Effect.activate(stack, self, target, true);
     Effect.keyword(stack, self, target, '貫通', { event: 'turnEnd', count: 1 });
     Effect.removeKeyword(stack, self, '神託');

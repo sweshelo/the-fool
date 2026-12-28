@@ -1,8 +1,8 @@
+import { Color } from '@/submodule/suit/constant/color';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import { PermanentEffect } from '../engine/permanent';
-import { selectable } from '../engine/festival';
 
 // AI-027 氷劇の女王スカディ
 // ■氷の大舞台
@@ -29,24 +29,60 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const cards = owner.trash.filter(
       (card): card is Unit =>
-        EffectHelper.isUnit(card, true) && card.catalog.color === 3 && card.catalog.cost <= 3
+        EffectHelper.isUnit(card, true) &&
+        card.catalog.color === Color.BLUE &&
+        card.catalog.cost <= 3
     );
     if (owner.field.length > 4 || !cards.length) return;
-    await System.show(stack, '開幕・パ・ド・ドゥ', '青のコスト3以下を特殊召喚');
-    const [unit] = await EffectHelper.selectCard(stack, owner, cards, '特殊召喚するユニット');
+    await System.show(
+      stack,
+      '開幕・パ・ド・ドゥ',
+      '捨札からコスト3以下の青属性ユニットを【特殊召喚】'
+    );
+    const [unit] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      cards,
+      '【特殊召喚】するユニットを選んでください。'
+    );
     await Effect.summon(stack, self, unit);
   },
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (!selectable(stack, 'owns')) return;
-    await System.show(stack, '終幕・硝子の喝采', '味方を破壊し相手を破壊');
-    const [ally] = await EffectHelper.pickUnit(stack, owner, 'owns', '破壊する味方');
-    Effect.break(stack, self, ally);
-    if (ally.leaving?.destination === 'trash' && selectable(stack, 'opponents')) {
-      const [enemy] = await EffectHelper.pickUnit(stack, owner, 'opponents', '破壊する相手');
-      Effect.break(stack, self, enemy);
-    }
+    if (!EffectHelper.isUnitSelectable(stack.core, 'owns', owner)) return;
+    let destroyed = false;
+    await EffectHelper.combine(stack, [
+      {
+        title: '終幕・硝子の喝采',
+        description: '味方を1体破壊',
+        effect: async () => {
+          const [ally] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'owns',
+            '破壊するあなたのユニットを選んでください。'
+          );
+          Effect.break(stack, self, ally);
+          destroyed = ally.leaving?.destination === 'trash';
+        },
+      },
+      {
+        title: '終幕・硝子の喝采',
+        description: '敵ユニットを1体破壊',
+        condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
+        effect: async () => {
+          if (!destroyed) return;
+          const [enemy] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'opponents',
+            '破壊する相手のユニットを選んでください。'
+          );
+          Effect.break(stack, self, enemy);
+        },
+      },
+    ]);
   },
   onTurnEnd: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;

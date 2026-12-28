@@ -20,11 +20,16 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
-    await System.show(stack, '祭りのあとさき', 'お互いに1体ずつ残して手札に戻す');
+    await System.show(stack, '祭りのあとさき', 'お互いに1体ずつ残して全てのユニットを手札に戻す');
     const keep = new Set<Unit>();
     for (const player of [owner, opponent]) {
       if (!EffectHelper.isUnitSelectable(stack.core, 'owns', player)) continue;
-      const [unit] = await EffectHelper.pickUnit(stack, player, 'owns', '場に残すユニット');
+      const [unit] = await EffectHelper.pickUnit(
+        stack,
+        player,
+        'owns',
+        '場に残すユニットを選んでください。'
+      );
       keep.add(unit);
     }
     for (const unit of [...owner.field, ...opponent.field])

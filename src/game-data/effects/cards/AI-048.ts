@@ -1,6 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System, EffectTemplate } from '..';
+import { Effect, EffectHelper, EffectTemplate } from '..';
 
 // AI-048 打ち上げの合図
 // ■打ち上げの合図
@@ -18,8 +18,19 @@ export const effects: CardEffects = {
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '打ち上げの合図', '紫ゲージ+1、レベル2以上で1枚引く');
-    await Effect.modifyPurple(stack, self, owner, 1);
-    if (self.lv >= 2) EffectTemplate.draw(owner, stack.core);
+
+    await EffectHelper.combine(stack, [
+      {
+        title: '打ち上げの合図',
+        description: '紫ゲージ+1',
+        effect: () => Effect.modifyPurple(stack, self, owner, 1),
+      },
+      {
+        title: '打ち上げの合図',
+        description: 'カードを1枚引く',
+        condition: self.lv >= 2,
+        effect: () => EffectTemplate.draw(owner, stack.core),
+      },
+    ]);
   },
 };

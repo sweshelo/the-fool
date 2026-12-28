@@ -1,7 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
-import { selectable } from '../engine/festival';
 
 // AI-011 鐘つきピヨコ
 // ■朝ですよ！
@@ -11,9 +10,14 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const filter = (unit: Unit) => unit.owner === owner && !unit.active && unit.catalog.cost <= 2;
-    if (!selectable(stack, filter)) return;
-    await System.show(stack, '朝ですよ！', 'コスト2以下の行動権回復');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, filter, '行動権を回復');
+    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    await System.show(stack, '朝ですよ！', 'コスト2以下のユニットの行動権を回復');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '行動権を回復するユニットを選んでください。'
+    );
     Effect.activate(stack, self, unit, true);
   },
 };

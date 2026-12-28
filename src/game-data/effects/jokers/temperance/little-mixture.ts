@@ -1,5 +1,5 @@
-import type { CardEffects, StackWithCard } from '../schema/types';
-import { Effect, EffectHelper, System } from '..';
+import type { CardEffects, StackWithCard } from '../../schema/types';
+import { Effect, EffectHelper, System } from '../..';
 
 // リトル・ミクスチャー
 // ■リトル・ミクスチャー
@@ -10,8 +10,17 @@ export const effects: CardEffects = {
   onJokerSelf: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'リトル・ミクスチャー', '伏せ札を手札に戻しトリガーをセット');
-    const [card] = await EffectHelper.selectCard(stack, owner, owner.trigger, '手札に戻すカード');
+    await System.show(
+      stack,
+      'リトル・ミクスチャー',
+      'トリガーゾーンのカードを1枚手札に戻す\nトリガーカードを1枚セット'
+    );
+    const [card] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      owner.trigger,
+      '手札に戻すカードを選んでください。'
+    );
     Effect.move(stack, self, card, 'hand');
     if (owner.hand.includes(card))
       EffectHelper.random(owner.deck.filter(c => c.catalog.type === 'trigger')).forEach(c =>

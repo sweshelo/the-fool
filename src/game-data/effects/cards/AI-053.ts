@@ -22,11 +22,11 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const target = stack.target;
     if (!(target instanceof Unit)) return;
-    await System.show(stack, '舞台袖の花束', '同名カードを2枚まで回収');
+    await System.show(stack, '舞台袖の花束', '捨札から同名カードを2枚まで回収');
     const cards = owner.trash.filter(card => card.catalog.name === target.catalog.name).slice(0, 2);
     const count =
       cards.length === 2 && owner.hand.length + 2 <= stack.core.room.rule.player.max.hand
-        ? await EffectHelper.choice(stack, owner, '手札に加える枚数', [
+        ? await EffectHelper.choice(stack, owner, '手札に加える枚数を選んでください。', [
             { id: 'two', description: '2枚' },
             { id: 'one', description: '1枚' },
           ])

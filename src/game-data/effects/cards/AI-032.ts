@@ -9,7 +9,7 @@ import { Effect, System } from '..';
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    await System.show(stack, '強制防御', '可能ならブロックする');
+    await System.show(stack, '強制防御', '可能な限りブロックしなければならない');
     Effect.keyword(stack, self, self, '強制防御');
   },
   onBlockSelf: async (stack: StackWithCard<Unit>) => {

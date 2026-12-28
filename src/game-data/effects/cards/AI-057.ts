@@ -1,7 +1,6 @@
-import { returningToHand } from '../engine/festival';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Card, Unit } from '@/package/core/class/card';
-import { Effect, System, EffectTemplate } from '..';
+import { Effect, EffectHelper, EffectTemplate } from '..';
 
 // AI-057 迷子のお知らせ
 // ■迷子のお知らせ
@@ -14,25 +13,29 @@ export const effects: CardEffects = {
       stack.target instanceof Unit &&
       stack.target.owner === owner &&
       stack.source instanceof Card &&
-      returningToHand(stack.target)
+      EffectHelper.returningToHand(stack.target)
     );
   },
   onBounce: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
+
     const target = stack.target;
-    if (!(target instanceof Unit)) return;
-    await System.show(
-      stack,
-      '迷子のお知らせ',
-      '戻るカードのコストを下げ、戻った後の手札5枚以下なら1枚引く'
-    );
-    Effect.modifyCost(
-      target,
-      stack.source instanceof Card && stack.source.owner !== owner ? -2 : -1,
-      { permanent: true }
-    );
-    // bounce 解決後に対象が手札に入る分を含める。
-    if (owner.hand.length + 1 <= 5) EffectTemplate.draw(owner, stack.core);
+    if (!(target instanceof Unit) || !(stack.source instanceof Card)) return;
+    const diff = stack.source.owner === owner ? -1 : -2;
+    await EffectHelper.combine(stack, [
+      {
+        title: '迷子のお知らせ',
+        description: 'コスト' + diff,
+        effect: () => Effect.modifyCost(target, diff, { permanent: true }),
+      },
+      // bounce解決後に手札に入る1枚を含める
+      {
+        title: '迷子のお知らせ',
+        description: 'カードを1枚引く',
+        condition: owner.hand.length + 1 <= 5,
+        effect: () => EffectTemplate.draw(owner, stack.core),
+      },
+    ]);
   },
 };

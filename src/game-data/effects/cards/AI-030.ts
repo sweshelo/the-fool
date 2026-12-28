@@ -23,7 +23,11 @@ export const effects: CardEffects = {
     const opponent = owner.opponent;
     const target = stack.target;
     if (!(target instanceof Unit)) return;
-    await System.show(stack, '喝采なき千秋楽', 'アタッカーと同レベルを全て破壊');
+    await System.show(
+      stack,
+      '喝采なき千秋楽',
+      'アタック中のユニットと同じレベルのユニットを全て破壊'
+    );
     for (const unit of [...owner.field, ...opponent.field])
       if (unit.lv === target.lv) Effect.break(stack, self, unit);
   },

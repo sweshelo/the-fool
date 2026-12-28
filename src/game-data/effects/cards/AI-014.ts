@@ -1,6 +1,6 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 
 // AI-014 暁の舞姫パオラ
 // ■起動・片足のワルツ
@@ -17,15 +17,27 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
-    await System.show(stack, '起動・片足のワルツ', '自身と相手の行動権を消費');
-    Effect.activate(stack, self, self, false);
-    if (self.active) return;
-    const [unit] = await EffectHelper.pickUnit(
-      stack,
-      owner,
-      unit => unit.owner === opponent && unit.active && unit.catalog.cost <= 3,
-      '行動権を消費'
-    );
-    Effect.activate(stack, self, unit, false);
+
+    await EffectHelper.combine(stack, [
+      {
+        title: '起動・片足のワルツ',
+        description: '自身の行動権を消費',
+        effect: () => Effect.activate(stack, self, self, false),
+      },
+      {
+        title: '起動・片足のワルツ',
+        description: '敵ユニットの行動権を消費',
+        effect: async () => {
+          if (self.active) return;
+          const [unit] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            unit => unit.owner === opponent && unit.active && unit.catalog.cost <= 3,
+            '行動権を消費するユニットを選んでください。'
+          );
+          Effect.activate(stack, self, unit, false);
+        },
+      },
+    ]);
   },
 };

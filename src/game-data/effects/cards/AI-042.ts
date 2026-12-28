@@ -20,9 +20,26 @@ export const effects: CardEffects = {
   onBootSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '起動・雪灯籠', '紫ゲージを2消費して【氷結】');
-    const [unit] = await EffectHelper.pickUnit(stack, owner, 'all', '氷結を与えるユニット');
-    Effect.keyword(stack, self, unit, '氷結');
-    await Effect.modifyPurple(stack, self, owner, -2);
+
+    await EffectHelper.combine(stack, [
+      {
+        title: '起動・雪灯籠',
+        description: '【氷結】を付与',
+        effect: async () => {
+          const [unit] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'all',
+            '【氷結】を与えるユニットを選んでください。'
+          );
+          Effect.keyword(stack, self, unit, '氷結');
+        },
+      },
+      {
+        title: '起動・雪灯籠',
+        description: '紫ゲージ-2',
+        effect: () => Effect.modifyPurple(stack, self, owner, -2),
+      },
+    ]);
   },
 };

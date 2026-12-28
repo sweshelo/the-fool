@@ -1,3 +1,4 @@
+import type { StackWithCard } from '../schema/types';
 import type { Card, Evolve, Unit } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Core } from '@/package/core';
@@ -18,6 +19,9 @@ import {
   helperIsEvolve,
   helperCombine,
   helperCombo,
+  helperBattlePair,
+  helperReturningToHand,
+  helperPickUnitsUpTo,
   helperPresence,
   type UnitPickFilter,
   type Choice,
@@ -29,6 +33,23 @@ import type { Effect } from './helper/combine';
 export type { UnitPickFilter, Choice, Presence };
 
 export class EffectHelper {
+  static returningToHand(unit: Unit) {
+    return helperReturningToHand(unit);
+  }
+
+  static battlePair(stack: StackWithCard) {
+    return helperBattlePair(stack);
+  }
+
+  static pickUnitsUpTo(
+    stack: StackWithCard,
+    filter: (unit: Unit) => boolean,
+    title: string,
+    count: number
+  ) {
+    return helperPickUnitsUpTo(stack, filter, title, count);
+  }
+
   static shuffleDeck(player: Player) {
     player.deck = helperShuffle(player.deck);
   }

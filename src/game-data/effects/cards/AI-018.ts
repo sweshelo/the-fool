@@ -19,7 +19,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '遅刻厳禁', '残りCPと同コストのユニットを手札へ');
+    await System.show(stack, '遅刻厳禁', '残りCPと同じコストのユニットカードを1枚引く');
     EffectHelper.random(
       owner.deck.filter(card => card instanceof Unit && card.catalog.cost === owner.cp.current)
     ).forEach(card => Effect.move(stack, self, card, 'hand'));
