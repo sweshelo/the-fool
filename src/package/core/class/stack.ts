@@ -325,8 +325,10 @@ export class Stack implements IStack {
     [
       ...turnPlayer.field,
       ...turnPlayer.hand,
+      ...turnPlayer.trigger,
       ...(nonTurnPlayer?.field ?? []),
       ...(nonTurnPlayer?.hand ?? []),
+      ...(nonTurnPlayer?.trigger ?? []),
     ].forEach(card => {
       this.processing = card;
       card.delta = card.delta.filter(
