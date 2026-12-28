@@ -32,7 +32,7 @@ function setup() {
     source: GameStack['source'],
     target?: GameStack['target']
   ) => new Stack({ type, source, target, core }).resolve(core);
-  return { core, owner, opponent, stack, resolve };
+  return { core, owner, opponent, stack, resolve, autoResponder };
 }
 
 test('極夜祭60枚と節制3種は本文・効果・画像を持つ', () => {
@@ -236,6 +236,42 @@ test('リトル・ミクスチャーは伏せ札を破壊せずトリガーと�
   await resolve('joker', owner, new Joker(owner, 'リトル・ミクスチャー'));
   expect(owner.trigger).toEqual([trigger]);
   expect(owner.hand).toEqual([card]);
+});
+
+for (const count of [0, 1, 3]) {
+  test(`クロッカの選略②は行動済の味方${count}体から最大2体を回復し、人数を尋ねない`, async () => {
+    const { core, owner, opponent, autoResponder } = setup();
+    const enemy = createUnit(opponent);
+    enemy.active = false;
+    opponent.field.push(enemy);
+    const allies = Array.from({ length: count }, () => createUnit(owner));
+    for (const ally of allies) ally.active = false;
+    owner.field.push(...allies);
+    let options = 0;
+    autoResponder.setHandler('option', () => {
+      options++;
+      return ['2'];
+    });
+    await core.drive(owner, createUnit(owner, 'AI-016'));
+    expect(options).toBe(1);
+    expect(enemy.active).toBeTrue();
+    expect(allies.filter(unit => unit.active)).toHaveLength(Math.min(count, 2));
+  });
+}
+
+test('門限は日の出までは行動済3体のうち加護のない1体だけを戻す', async () => {
+  const { owner, opponent, stack, resolve } = setup();
+  owner.cp.current = 1;
+  owner.field.push(createUnit(owner, 'AI-016'));
+  owner.trigger.push(new Intercept(owner, 'AI-020'));
+  const target = createUnit(opponent);
+  const protectedUnits = [createUnit(opponent), createUnit(opponent)];
+  opponent.field.push(target, ...protectedUnits);
+  for (const unit of opponent.field) unit.active = false;
+  for (const unit of protectedUnits) Effect.keyword(stack, unit, unit, '加護');
+  await resolve('turnEnd', opponent);
+  expect(opponent.hand).toContain(target);
+  expect(opponent.field).toEqual(protectedUnits);
 });
 
 test('イーブン・スケールは空の場からでも加護を選ばない', async () => {

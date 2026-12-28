@@ -14,7 +14,7 @@ export const effects: CardEffects = {
       opponent.field.filter(unit => !unit.active).length >= 3 &&
       EffectHelper.isUnitSelectable(
         stack.core,
-        unit => unit.owner === opponent && !unit.active,
+        unit => unit.owner === opponent && !unit.active && !unit.leaving,
         owner
       )
     );
@@ -24,12 +24,13 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const opponent = owner.opponent;
     await System.show(stack, '門限は日の出まで', '行動済ユニットを2体まで手札に戻す');
-    for (const unit of await EffectHelper.pickUnitsUpTo(
+    const units = await EffectHelper.pickUnit(
       stack,
-      u => u.owner === opponent && !u.active,
+      owner,
+      unit => unit.owner === opponent && !unit.active && !unit.leaving,
       '手札に戻すユニットを選んでください。',
       2
-    ))
-      Effect.bounce(stack, self, unit);
+    );
+    units.forEach(unit => Effect.bounce(stack, self, unit));
   },
 };

@@ -8,7 +8,7 @@ export { helperIsBreakByEffect } from './isBreakByEffect';
 export { helperHasGauge } from './hasGauge';
 export { helperIsVirusInjectable } from './isVirusInjectable';
 export { helperIsUnitSelectable } from './isUnitSelectable';
-export { helperPickUnit, helperPickUnitsUpTo } from './pickUnit';
+export { helperPickUnit } from './pickUnit';
 export { helperChoice } from './choice';
 export { helperIsUnit } from './isUnit';
 export { helperIsEvolve } from './isEvolve';

@@ -21,9 +21,10 @@ export const effects: CardEffects = {
         description: '敵ユニット2体までに【呪傷】を付与\n3000ダメージ',
         condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
         effect: async () => {
-          const units = await EffectHelper.pickUnitsUpTo(
+          const units = await EffectHelper.pickUnit(
             stack,
-            unit => unit.owner === owner.opponent,
+            stack.processing.owner,
+            'opponents',
             '【呪傷】を与えるユニットを選んでください。',
             2
           );

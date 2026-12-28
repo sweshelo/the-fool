@@ -13,9 +13,10 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const opponent = owner.opponent;
     await System.show(stack, 'イーブン・スケール', '敵ユニットを[ユニット数の差]体まで消滅');
-    const units = await EffectHelper.pickUnitsUpTo(
+    const units = await EffectHelper.pickUnit(
       stack,
-      unit => unit.owner === opponent,
+      owner,
+      'opponents',
       '消滅させるユニットを選んでください。',
       opponent.field.length - owner.field.length
     );

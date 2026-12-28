@@ -48,13 +48,16 @@ export const effects: CardEffects = {
           '行動権を回復する相手のユニットを選んでください。'
         );
         Effect.activate(stack, self, unit, true);
-        const allies = await EffectHelper.pickUnitsUpTo(
+        const ally = (unit: Unit) => unit.owner === owner && !unit.active && !unit.leaving;
+        if (!EffectHelper.isUnitSelectable(stack.core, ally, owner)) return;
+        const allies = await EffectHelper.pickUnit(
           stack,
-          u => u.owner === owner && !u.active,
+          owner,
+          ally,
           '行動権を回復するあなたのユニットを選んでください。',
           2
         );
-        allies.forEach(ally => Effect.activate(stack, self, ally, true));
+        allies.forEach(target => Effect.activate(stack, self, target, true));
         break;
       }
     }

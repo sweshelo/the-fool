@@ -21,7 +21,6 @@ import {
   helperCombo,
   helperBattlePair,
   helperReturningToHand,
-  helperPickUnitsUpTo,
   helperPresence,
   type UnitPickFilter,
   type Choice,
@@ -39,15 +38,6 @@ export class EffectHelper {
 
   static battlePair(stack: StackWithCard) {
     return helperBattlePair(stack);
-  }
-
-  static pickUnitsUpTo(
-    stack: StackWithCard,
-    filter: (unit: Unit) => boolean,
-    title: string,
-    count: number
-  ) {
-    return helperPickUnitsUpTo(stack, filter, title, count);
   }
 
   static shuffleDeck(player: Player) {

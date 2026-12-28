@@ -1,6 +1,3 @@
-import type { StackWithCard } from '../../schema/types';
-import { helperChoice } from './choice';
-import { helperIsUnitSelectable } from './isUnitSelectable';
 import type { Unit } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Stack } from '@/package/core/class/stack';
@@ -59,29 +56,4 @@ export async function helperPickUnit(
   // oxlint-disable-next-line no-unsafe-type-assertion
   if (selected.length > 0) return selected as [Unit, ...Unit[]];
   throw new Error('選択すべきユニットが見つかりませんでした');
-}
-
-// 「N体まで」は1体目の選択後、残りを選ばずに確定できる。
-export async function helperPickUnitsUpTo(
-  stack: StackWithCard,
-  filter: (unit: Unit) => boolean,
-  title: string,
-  count: number
-) {
-  const owner = stack.processing.owner;
-  const chosen: Unit[] = [];
-  const available = (unit: Unit) => !unit.leaving && filter(unit) && !chosen.includes(unit);
-  while (chosen.length < count && helperIsUnitSelectable(stack.core, available, owner)) {
-    if (
-      chosen.length &&
-      (await helperChoice(stack, owner, '次の操作を選んでください。', [
-        { id: 'next', description: 'もう1体選ぶ' },
-        { id: 'done', description: '選択を終了' },
-      ])) !== 'next'
-    )
-      break;
-    const [unit] = await helperPickUnit(stack, owner, available, title);
-    chosen.push(unit);
-  }
-  return chosen;
 }
