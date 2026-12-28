@@ -23,9 +23,7 @@ export const effects: CardEffects = {
 
     // 全てのユニットに【進化禁止】を付与
     for (const unit of opponentUnits) {
-      Effect.keyword(stack, stack.processing, unit, '進化禁止', {
-        source: { unit: stack.processing.id },
-      });
+      Effect.keyword(stack, stack.processing, unit, '進化禁止');
     }
 
     // インターセプトカードを1枚引く

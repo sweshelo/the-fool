@@ -97,7 +97,7 @@ export async function drive(
 
   core.room.visualEffect({
     effect: 'drive',
-    image: `https://coj.sega.jp/player/img/${card.catalog.img}`,
+    image: card.imageUrl,
     player: player.id,
     type: card.catalog.type === 'unit' ? 'UNIT' : 'EVOLVE',
   });

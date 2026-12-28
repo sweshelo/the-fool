@@ -1,0 +1,21 @@
+import type { CardEffects, StackWithCard } from '../schema/types';
+import { Effect, System } from '..';
+import { battlePair } from '../engine/festival';
+
+// AI-040 巨木の年輪
+// ■巨木の年輪
+// あなたのユニットが戦闘した時、戦闘中のあなたのユニットの基本BPが10000以上の場合、戦闘中の対戦相手のユニットの基本BPを-5000する。そうでない場合、戦闘終了時まで戦闘中のあなたのユニットのBPを+4000する。
+export const effects: CardEffects = {
+  checkBattle: (stack: StackWithCard) => {
+    return !!battlePair(stack);
+  },
+  onBattle: async (stack: StackWithCard) => {
+    const self = stack.processing;
+    const pair = battlePair(stack);
+    if (!pair) return;
+    const { ally, enemy } = pair;
+    await System.show(stack, '巨木の年輪', '相手の基本BP-5000または味方のBP+4000');
+    if (ally.bp >= 10000) Effect.modifyBP(stack, self, enemy, -5000, { isBaseBP: true });
+    else Effect.modifyBP(stack, self, ally, 4000, { event: '_postBattle', count: 1 });
+  },
+};

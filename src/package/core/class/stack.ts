@@ -1,3 +1,4 @@
+import { effectOwner } from '@/game-data/effects/engine/helper/random';
 import { Player, type CardArrayKeys } from './Player';
 import type { Core } from '../index';
 import type { CatalogWithHandler } from '@/game-data/factory';
@@ -331,8 +332,10 @@ export class Stack implements IStack {
       ...(nonTurnPlayer?.trigger ?? []),
     ].forEach(card => {
       this.processing = card;
+      const wounded = card instanceof Unit && card.hasKeyword('呪傷') && this.type === 'turnEnd';
       card.delta = card.delta.filter(
         delta =>
+          (wounded && delta.effect.type === 'damage') ||
           // oxlint-disable-next-line no-unsafe-type-assertion
           !delta.checkExpire(this as StackWithCard) ||
           delta.effect.type === 'death' ||
@@ -530,7 +533,7 @@ export class Stack implements IStack {
         // 効果実行前に通知
         core.room.visualEffect({
           effect: 'drive',
-          image: `https://coj.sega.jp/player/img/${card.catalog.img}`,
+          image: card.imageUrl,
           player: card.owner.id,
           type: 'INTERCEPT',
         });
@@ -554,7 +557,8 @@ export class Stack implements IStack {
         core.room.sync();
 
         this.processing = card;
-        await catalog[effectHandler](this);
+        const handler = catalog[effectHandler];
+        await effectOwner.run(card.owner, () => handler(this));
         this.processing = undefined;
 
         // card.reset() を呼び出すと 呼び出し時点でのLv情報が失われるので、interceptスタックの付加情報用に確保する
@@ -607,7 +611,7 @@ export class Stack implements IStack {
         // 効果を実行
         await System.sleep(500);
         this.processing = card;
-        await effectHandler(this);
+        await effectOwner.run(card.owner, () => effectHandler(this));
         this.processing = undefined;
         core.room.sync();
       } catch (error) {
@@ -680,14 +684,14 @@ export class Stack implements IStack {
           // 効果実行前に通知
           core.room.visualEffect({
             effect: 'drive',
-            image: `https://coj.sega.jp/player/img/${card.catalog.img}`,
+            image: card.imageUrl,
             player: owner.id,
             type: 'TRIGGER',
           });
 
           // 呼び出す
           this.processing = card;
-          await effectHandler(this);
+          await effectOwner.run(card.owner, () => effectHandler(this));
           this.processing = undefined;
 
           // 発動したトリガーカードを捨札に送る

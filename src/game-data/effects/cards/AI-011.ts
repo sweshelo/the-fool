@@ -1,0 +1,19 @@
+import type { CardEffects, StackWithCard } from '../schema/types';
+import { Unit } from '@/package/core/class/card';
+import { Effect, EffectHelper, System } from '..';
+import { selectable } from '../engine/festival';
+
+// AI-011 鐘つきピヨコ
+// ■朝ですよ！
+// このユニットがフィールドに出た時、あなたのコスト2以下の行動済ユニットを1体選ぶ。それの行動権を回復する。
+export const effects: CardEffects = {
+  onDriveSelf: async (stack: StackWithCard<Unit>) => {
+    const self = stack.processing;
+    const owner = self.owner;
+    const filter = (unit: Unit) => unit.owner === owner && !unit.active && unit.catalog.cost <= 2;
+    if (!selectable(stack, filter)) return;
+    await System.show(stack, '朝ですよ！', 'コスト2以下の行動権回復');
+    const [unit] = await EffectHelper.pickUnit(stack, owner, filter, '行動権を回復');
+    Effect.activate(stack, self, unit, true);
+  },
+};

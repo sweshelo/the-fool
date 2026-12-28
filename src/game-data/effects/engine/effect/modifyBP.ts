@@ -17,6 +17,7 @@ export function effectModifyBP(
 
   if (target.leaving) return false;
 
+  if ('event' in option && target.hasKeyword('氷結')) return false;
   if (value === 0) return false;
 
   if ('isBaseBP' in option) {

@@ -247,7 +247,7 @@ export async function handleMessage(core: Core, message: Message) {
 
       core.room.visualEffect({
         effect: 'drive',
-        image: `https://coj.sega.jp/player/img/${joker.catalog.img}`,
+        image: joker.imageUrl,
         player: player.id,
         type: 'JOKER',
       });

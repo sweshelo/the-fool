@@ -36,6 +36,11 @@ export abstract class Card extends Atom implements ICard {
     this.generation++;
   }
 
+  get imageUrl() {
+    const { img } = this.catalog;
+    return img.startsWith('/image/festival/') ? img : 'https://coj.sega.jp/player/img/' + img;
+  }
+
   get currentCost(): number {
     const [, minMatch] = this.catalog.ability?.match(/コストは(\d+)以下にならない/) ?? [];
     const [, maxMatch] = this.catalog.ability?.match(/コストは(\d+)以上にならない/) ?? [];

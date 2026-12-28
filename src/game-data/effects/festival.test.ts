@@ -1,0 +1,279 @@
+import { afterAll, beforeAll, expect, test } from 'bun:test';
+import type { Stack as GameStack } from '@/package/core/class/stack';
+const { System, Effect, EffectHelper, applyEffectsToCatalog, getCardEffect } =
+  await import('@/game-data/effects');
+const { createTestContext, createUnit } = await import('@/package/core/testing');
+const { Stack } = await import('@/package/core/class/stack');
+const { Intercept, Trigger } = await import('@/package/core/class/card');
+const { Joker } = await import('@/package/core/class/card/Joker');
+const { default: catalog } = await import('@/game-data/catalog');
+const { effectOwner } = await import('./engine/helper/random');
+const sleep = System.sleep;
+beforeAll(async () => {
+  await applyEffectsToCatalog();
+  System.sleep = async () => {};
+});
+afterAll(() => {
+  System.sleep = sleep;
+});
+
+function setup() {
+  const { core, autoResponder } = createTestContext();
+  autoResponder.setAutoSelectFirst();
+  autoResponder.setAutoSelectFirstOption();
+  for (const type of ['card', 'intercept'])
+    autoResponder.setHandler(type, (_, p) => p.choices?.items?.slice(0, 1).map(i => i.id));
+  const owner = core.getTurnPlayer(),
+    opponent = owner.opponent;
+  const stack = new Stack({ type: '_messageReceived', core, source: owner });
+  const resolve = (
+    type: GameStack['type'],
+    source: GameStack['source'],
+    target?: GameStack['target']
+  ) => new Stack({ type, source, target, core }).resolve(core);
+  return { core, owner, opponent, stack, resolve };
+}
+
+test('極夜祭60枚と節制3種は本文・効果・画像を持つ', () => {
+  const ids = [
+    ...Array.from({ length: 60 }, (_, i) => 'AI-' + String(i + 1).padStart(3, '0')),
+    'リトル・ミクスチャー',
+    'ツイン・ゴブレット',
+    'イーブン・スケール',
+  ];
+  for (const id of ids) {
+    const card = catalog.get(id);
+    expect(card?.img).toStartWith('/image/festival/');
+    expect(card?.ability).not.toContain('##');
+    expect(Object.keys(getCardEffect(id) ?? {}).length, id).toBeGreaterThan(0);
+  }
+});
+
+test('氷結で効果ダメージだけを消去し、解除すると期限内のBP補正が復帰する', async () => {
+  const { owner, stack, resolve } = setup();
+  const unit = createUnit(owner, 'AI-034');
+  owner.field.push(unit);
+  Effect.modifyBP(stack, unit, unit, 3000, { event: 'turnEnd', count: 1 });
+  Effect.damage(stack, unit, unit, 2000);
+  Effect.damage(stack, unit, unit, 1000, 'battle');
+  Effect.keyword(stack, unit, unit, '呪傷');
+  Effect.keyword(stack, unit, unit, '氷結');
+  expect(unit.currentBP).toBe(6000);
+  Effect.damage(stack, unit, unit, 9000);
+  Effect.modifyBP(stack, unit, unit, -2000, { event: 'turnEnd', count: 1 });
+  Effect.modifyBP(stack, unit, unit, 1000, { isBaseBP: true });
+  expect(unit.currentBP).toBe(7000);
+  Effect.removeKeyword(stack, unit, '氷結');
+  expect(unit.currentBP).toBe(10000);
+  await resolve('turnEnd', owner);
+  expect(unit.damageTaken).toBe(1000);
+  Effect.clock(stack, unit, unit, 1);
+  expect(unit.damageTaken).toBe(0);
+  expect(unit.hasKeyword('呪傷')).toBeTrue();
+  Effect.damage(stack, unit, unit, 1000);
+  Effect.removeKeyword(stack, unit, '呪傷');
+  expect(unit.damageTaken).toBe(1000);
+  await resolve('turnEnd', owner);
+  expect(unit.damageTaken).toBe(0);
+});
+
+test('スカディの全体氷結は後続にも作用し、沈黙で常在BPが復帰する', async () => {
+  const { owner, opponent, core, stack, resolve } = setup();
+  const queen = createUnit(owner, 'AI-027'),
+    drum = createUnit(opponent, 'AI-033'),
+    small = createUnit(opponent, 'AI-012');
+  opponent.field.push(drum);
+  await core.drive(owner, queen);
+  await core.drive(opponent, small);
+  expect(small.currentBP).toBe(small.bp);
+  await resolve('turnEnd', owner);
+  expect(queen.bp).toBe(4000);
+  Effect.keyword(stack, queen, queen, '沈黙');
+  expect(small.hasKeyword('氷結')).toBeFalse();
+  expect(small.currentBP).toBe(small.bp + 2000);
+});
+
+test('隠密は敵の抽選で不足分だけ選び、自分の抽選は制限しない', () => {
+  const { owner, opponent, stack } = setup();
+  const ordinary = createUnit(opponent),
+    a = createUnit(opponent),
+    b = createUnit(opponent);
+  opponent.field.push(ordinary, a, b);
+  for (const unit of [a, b]) Effect.keyword(stack, unit, unit, '隠密');
+  const draw = () => EffectHelper.random(opponent.field, 2);
+  expect(effectOwner.run(owner, draw)[0]).toBe(ordinary);
+  expect(effectOwner.run(owner, () => EffectHelper.random([a, b], 3))).toHaveLength(2);
+  expect(effectOwner.run(opponent, () => EffectHelper.random([a]))).toEqual([a]);
+});
+
+test('伏せ札のポン太を複数破壊した場合も各自が発動し、隠密を避ける', async () => {
+  const { owner, opponent, stack, core } = setup();
+  const hidden = createUnit(opponent, 'AI-012'),
+    normal = createUnit(opponent, 'AI-034');
+  await core.drive(opponent, hidden);
+  opponent.field.push(normal);
+  owner.trigger.push(createUnit(owner, 'AI-001'), createUnit(owner, 'AI-001'));
+  for (const card of owner.trigger) Effect.break(stack, createUnit(owner), card);
+  await stack.resolve(core);
+  expect(normal.currentBP).toBe(1000);
+  expect(hidden.damageTaken).toBe(0);
+});
+
+test('たき火番は常在の氷結を残し、通常の氷結を解除する', async () => {
+  const { owner, opponent, core, resolve } = setup();
+  const swan = createUnit(opponent, 'AI-021'),
+    red = createUnit(owner, 'AI-003');
+  await core.drive(opponent, swan);
+  owner.field.push(red);
+  owner.trigger.push(new Intercept(owner, 'AI-008'));
+  await resolve('battle', red, swan);
+  expect(swan.hasKeyword('氷結')).toBeFalse();
+  expect(red.currentBP).toBe(red.bp + 2000);
+  await core.drive(opponent, createUnit(opponent, 'AI-027'));
+  owner.trigger.push(new Intercept(owner, 'AI-008'));
+  await resolve('battle', red, swan);
+  expect(swan.hasKeyword('氷結')).toBeTrue();
+  expect(red.currentBP).toBe(red.bp);
+});
+
+test('カーミラはBP低下を含めず、残存ダメージ分だけ追撃する', async () => {
+  const { owner, opponent, stack, resolve } = setup();
+  const unit = createUnit(opponent, 'AI-034');
+  opponent.field.push(unit);
+  owner.field.push(createUnit(owner, 'AI-047'));
+  owner.purple = 2;
+  Effect.damage(stack, unit, unit, 1500);
+  Effect.modifyBP(stack, unit, unit, -1000, { event: 'turnEnd', count: 1 });
+  Effect.keyword(stack, unit, unit, '呪傷');
+  await resolve('turnEnd', opponent);
+  expect(unit.damageTaken).toBe(3000);
+  expect(owner.purple).toBe(2);
+});
+
+test('リトル・ミクスチャーは伏せ札を破壊せずトリガーと交換する', async () => {
+  const { owner, resolve } = setup();
+  const card = createUnit(owner, 'AI-001'),
+    trigger = new Trigger(owner, 'AI-052');
+  owner.trigger.push(card);
+  owner.deck.push(trigger);
+  await resolve('joker', owner, new Joker(owner, 'リトル・ミクスチャー'));
+  expect(owner.trigger).toEqual([trigger]);
+  expect(owner.hand).toEqual([card]);
+});
+
+test('イーブン・スケールは空の場からでも加護を選ばない', async () => {
+  const { owner, opponent, stack, resolve } = setup();
+  const protectedUnit = createUnit(opponent);
+  opponent.field.push(protectedUnit, createUnit(opponent), createUnit(opponent));
+  Effect.keyword(stack, protectedUnit, protectedUnit, '加護');
+  await resolve('joker', owner, new Joker(owner, 'イーブン・スケール'));
+  expect(opponent.field).toEqual([protectedUnit]);
+});
+
+test('グリフで味方を戻す時、迷子のお知らせは手札4枚なら1枚引く', async () => {
+  const { core, owner, opponent } = setup();
+  const ally = createUnit(owner, 'AI-034'),
+    enemy = createUnit(opponent);
+  ally.active = false;
+  enemy.active = false;
+  owner.field.push(ally);
+  opponent.field.push(enemy);
+  owner.hand.push(...Array.from({ length: 4 }, () => createUnit(owner)));
+  owner.deck.push(createUnit(owner), createUnit(owner));
+  owner.trigger.push(new Intercept(owner, 'AI-057'));
+  await core.drive(owner, createUnit(owner, 'AI-015'));
+  expect(owner.hand).toContain(ally);
+  expect(ally.currentCost).toBe(3);
+  expect(owner.hand).toHaveLength(6);
+  expect(opponent.delete).toContain(enemy);
+});
+
+test('手札上限による捨札送りではグリフも迷子のお知らせも後続効果を使えない', async () => {
+  const { core, owner, opponent } = setup();
+  const ally = createUnit(owner, 'AI-034'),
+    enemy = createUnit(opponent);
+  ally.active = false;
+  enemy.active = false;
+  owner.field.push(ally);
+  opponent.field.push(enemy);
+  owner.hand.push(
+    ...Array.from({ length: core.room.rule.player.max.hand }, () => createUnit(owner))
+  );
+  owner.trigger.push(new Intercept(owner, 'AI-057'));
+  await core.drive(owner, createUnit(owner, 'AI-015'));
+  expect(owner.trash).toContain(ally);
+  expect(owner.trigger).toHaveLength(1);
+  expect(opponent.field).toContain(enemy);
+});
+
+test('通常付与のキーワードは沈黙によるフィールド効果解除を経ても残る', async () => {
+  const { core, owner, stack } = setup();
+  const unit = createUnit(owner, '1-2-056');
+  await core.drive(owner, unit);
+  Effect.keyword(stack, unit, unit, '沈黙');
+  Effect.removeKeyword(stack, unit, '沈黙');
+  expect(unit.hasKeyword('呪縛')).toBeTrue();
+  expect(unit.hasKeyword('固着')).toBeTrue();
+});
+
+test('ツイン・ゴブレットはLv3から2段階移し、オーバークロックする', async () => {
+  const { owner, opponent, resolve } = setup();
+  const ally = createUnit(owner, 'AI-034'),
+    enemy = createUnit(opponent, 'AI-034');
+  enemy.lv = 3;
+  enemy.initBP();
+  owner.field.push(ally);
+  opponent.field.push(enemy);
+  await resolve('joker', owner, new Joker(owner, 'ツイン・ゴブレット'));
+  expect(ally.lv).toBe(3);
+  expect(ally.overclocked).toBeTrue();
+  expect(enemy.lv).toBe(1);
+});
+
+test('ヒョイがゲージ1から登場し、自身に氷結を付与すると両替商が1枚引いて沈黙する', async () => {
+  const { core, owner, resolve } = setup();
+  const unit = createUnit(owner, 'AI-042'),
+    merchant = createUnit(owner, 'AI-045');
+  owner.purple = 1;
+  await core.drive(owner, unit);
+  expect(unit.canBoot).toBeTrue();
+  owner.field.push(merchant);
+  owner.deck.push(createUnit(owner), createUnit(owner));
+  await resolve('boot', owner, unit);
+  expect(unit.hasKeyword('氷結')).toBeTrue();
+  expect(owner.purple).toBe(0);
+  expect(owner.hand).toHaveLength(1);
+  expect(merchant.hasKeyword('沈黙')).toBeTrue();
+});
+
+test('ケイローンは味方の勝利で神託を消費し、行動権とターン限定の貫通を与える', async () => {
+  const { owner, opponent, core, resolve } = setup();
+  const master = createUnit(owner, 'AI-037'),
+    ally = createUnit(owner, 'AI-031');
+  owner.deck.push(ally);
+  await core.drive(owner, master);
+  expect(ally.bp).toBe(3000);
+  expect(ally.hasKeyword('行動制限')).toBeFalse();
+  ally.active = false;
+  await resolve('win', createUnit(opponent), ally);
+  expect(ally.active).toBeTrue();
+  expect(ally.hasKeyword('貫通')).toBeTrue();
+  expect(master.hasKeyword('神託')).toBeFalse();
+  await resolve('turnEnd', owner);
+  expect(ally.hasKeyword('貫通')).toBeFalse();
+});
+
+test('迷子のお知らせは戻る前に手札が5枚ならコスト軽減だけを行う', async () => {
+  const { owner, opponent, core, stack } = setup();
+  const unit = createUnit(owner, 'AI-034');
+  owner.field.push(unit);
+  owner.hand.push(...Array.from({ length: 5 }, () => createUnit(owner)));
+  owner.deck.push(createUnit(owner), createUnit(owner));
+  owner.trigger.push(new Intercept(owner, 'AI-057'));
+  Effect.bounce(stack, createUnit(opponent), unit);
+  await stack.resolve(core);
+  expect(owner.hand).toContain(unit);
+  expect(unit.currentCost).toBe(2);
+  expect(owner.hand).toHaveLength(6);
+  expect(owner.deck).toHaveLength(2);
+});

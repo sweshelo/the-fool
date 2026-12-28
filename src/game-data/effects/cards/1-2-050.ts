@@ -6,9 +6,7 @@ export const effects: CardEffects = {
   // 【不屈】キーワード能力付与
   onDriveSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
     await System.show(stack, '不屈', 'ターン終了時に行動権を回復');
-    Effect.keyword(stack, stack.processing, stack.processing, '不屈', {
-      source: { unit: stack.processing.id },
-    });
+    Effect.keyword(stack, stack.processing, stack.processing, '不屈');
   },
 
   // 平和の象徴：ターン開始時に行動権を消費

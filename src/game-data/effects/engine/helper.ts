@@ -29,6 +29,10 @@ import type { Effect } from './helper/combine';
 export type { UnitPickFilter, Choice, Presence };
 
 export class EffectHelper {
+  static shuffleDeck(player: Player) {
+    player.deck = helperShuffle(player.deck);
+  }
+
   /**
    * 『自身以外に』の効果を実行する
    *

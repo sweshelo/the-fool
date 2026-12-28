@@ -442,10 +442,10 @@ export class Effect {
    * @param stack - 親スタック
    * @param target - 対象のユニット
    * @param keyword - 除去するキーワード
-   * @param option - 除去条件（指定された場合、条件に一致するキーワードのみを除去）
+   * @param option - 付与元。省略時はフィールド効果以外を除去
    *
    * @example
-   * // 全ての【秩序の盾】を除去
+   * // フィールド効果以外の【秩序の盾】を除去
    * Effect.removeKeyword(stack, target, '秩序の盾');
    *
    * // 特定のソースから付与された【貫通】のみを除去

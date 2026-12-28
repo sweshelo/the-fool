@@ -1,3 +1,6 @@
+import { effects as temperance1 } from './temperance-1';
+import { effects as temperance2 } from './temperance-2';
+import { effects as temperance3 } from './temperance-3';
 import { Death } from './death';
 import { DeathOmega } from './death-omega';
 import { Justice } from './justice';
@@ -16,6 +19,9 @@ import { Tower } from './the-tower';
 import type { CardEffects } from '../schema/types';
 
 export const jokerEffects: Record<string, CardEffects | undefined> = {
+  'リトル・ミクスチャー': temperance1,
+  'ツイン・ゴブレット': temperance2,
+  'イーブン・スケール': temperance3,
   ...Death,
   ...DeathOmega,
   ...Justice,

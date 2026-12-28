@@ -20,12 +20,8 @@ export const effects: CardEffects = {
     }
 
     // キーワード能力を付与
-    Effect.keyword(stack, stack.processing, stack.processing, '呪縛', {
-      source: { unit: stack.processing.id },
-    });
-    Effect.keyword(stack, stack.processing, stack.processing, '固着', {
-      source: { unit: stack.processing.id },
-    });
+    Effect.keyword(stack, stack.processing, stack.processing, '呪縛');
+    Effect.keyword(stack, stack.processing, stack.processing, '固着');
   },
 
   // ユニットがフィールドに出た時の効果

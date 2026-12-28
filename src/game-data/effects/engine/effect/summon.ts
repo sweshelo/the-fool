@@ -31,7 +31,7 @@ export async function effectSummon(
 
     stack.core.room.visualEffect({
       effect: 'drive',
-      image: `https://coj.sega.jp/player/img/${target.catalog.img}`,
+      image: target.imageUrl,
       player: target.owner.id,
       type: 'UNIT',
     });

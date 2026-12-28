@@ -13,9 +13,10 @@ export async function effectModifyPurple(
   if (target.purple === undefined) target.purple = 0;
   const updatedPurple = Math.min(Math.max(target.purple + value, 0), 5);
 
+  if (updatedPurple === target.purple) return;
   stack.addChildStack('modifyPurple', source, target, {
     type: 'purple',
-    value,
+    value: updatedPurple - target.purple,
   });
 
   const count = Math.abs(updatedPurple - (target.purple ?? 0));

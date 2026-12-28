@@ -31,6 +31,13 @@ export function effectKeyword(
       : new Delta({ type: 'keyword', name: keyword }, { ...option });
   target.delta.push(delta);
 
+  if (keyword === '氷結') {
+    // BP補正のDeltaは維持し、氷結中の適用可否はUnit.currentBPで判定する。
+    target.delta = target.delta.filter(
+      ({ effect }) => effect.type !== 'damage' || effect.cause !== 'effect'
+    );
+  }
+
   switch (keyword) {
     case '秩序の盾':
     case '不滅':

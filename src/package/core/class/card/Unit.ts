@@ -53,16 +53,19 @@ export class Unit extends Card implements IUnit {
    * 効果による変動を考慮して、現在の実際のBPを返却します。
    */
   get currentBP() {
-    return (
-      this.bp +
-      this.delta
-        .map(delta => {
-          if (delta.effect.type === 'bp' || delta.effect.type === 'dynamic-bp')
-            return delta.effect.diff;
-          if (delta.effect.type === 'damage') return -delta.effect.value;
-          return 0;
-        })
-        .reduce((acc, current) => acc + current, 0)
+    const frozen = this.hasKeyword('氷結');
+    return this.delta.reduce((bp, { effect }) => {
+      if (effect.type === 'damage') return bp - effect.value;
+      if (!frozen && (effect.type === 'bp' || effect.type === 'dynamic-bp'))
+        return bp + effect.diff;
+      return bp;
+    }, this.bp);
+  }
+
+  get damageTaken() {
+    return this.delta.reduce(
+      (sum, delta) => (delta.effect.type === 'damage' ? sum + delta.effect.value : sum),
+      0
     );
   }
 

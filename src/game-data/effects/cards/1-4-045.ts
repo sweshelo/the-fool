@@ -22,7 +22,6 @@ export const effects: CardEffects = {
       Effect.keyword(stack, stack.processing, unit, '攻撃禁止', {
         event: 'turnEnd',
         count: 1,
-        source: { unit: stack.processing.id },
       });
     }
   },

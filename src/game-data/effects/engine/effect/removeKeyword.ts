@@ -9,20 +9,14 @@ export function effectRemoveKeyword(
   keyword: KeywordEffect,
   option?: KeywordOptionParams
 ) {
-  if (option) {
-    target.delta = target.delta.filter(
-      delta =>
-        !(
-          delta.effect.type === 'keyword' &&
-          delta.effect.name === keyword &&
-          (!option.source || delta.source?.unit === option.source.unit)
-        )
-    );
-  } else {
-    target.delta = target.delta.filter(
-      delta => !(delta.effect.type === 'keyword' && delta.effect.name === keyword)
-    );
-  }
+  target.delta = target.delta.filter(
+    delta =>
+      !(
+        delta.effect.type === 'keyword' &&
+        delta.effect.name === keyword &&
+        delta.source?.unit === option?.source?.unit
+      )
+  );
 
   switch (keyword) {
     case '沈黙':

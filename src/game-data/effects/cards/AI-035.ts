@@ -1,0 +1,30 @@
+import type { CardEffects, StackWithCard } from '../schema/types';
+import { Card, Unit } from '@/package/core/class/card';
+import { Effect, EffectHelper, System } from '..';
+function beast(card: Card) {
+  return (
+    card instanceof Unit &&
+    card.catalog.cost >= 4 &&
+    card.catalog.species?.some(species => species === '獣' || species === '神獣')
+  );
+}
+// AI-035 角笛士フィンカ
+// ■起動・おいで、相棒！
+// このユニットの行動権を消費する。そうした場合、あなたの手札にあるコスト4以上の【獣】か【神獣】のユニットカードを1枚選ぶ。ターン終了時までそれのコストを-1する。
+export const effects: CardEffects = {
+  isBootable: (_core, self) => self.active && self.owner.hand.some(beast),
+  onBootSelf: async (stack: StackWithCard<Unit>) => {
+    const self = stack.processing;
+    const owner = self.owner;
+    await System.show(stack, '起動・おいで、相棒！', '行動権を消費して獣か神獣のコスト-1');
+    Effect.activate(stack, self, self, false);
+    if (self.active) return;
+    const [card] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      owner.hand.filter(beast),
+      'コストを下げるユニット'
+    );
+    Effect.modifyCost(card, -1, { event: 'turnEnd', count: 1 });
+  },
+};
