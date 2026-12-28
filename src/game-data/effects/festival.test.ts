@@ -274,6 +274,51 @@ test('門限は日の出までは行動済3体のうち加護のない1体だけ
   expect(opponent.field).toEqual(protectedUnits);
 });
 
+for (const { copies, space, expected } of [
+  { copies: 1, space: 2, expected: 1 },
+  { copies: 2, space: 2, expected: 2 },
+  { copies: 2, space: 1, expected: 1 },
+]) {
+  test(`舞台袖の花束は同名${copies}枚・空き${space}枚で枚数を尋ねず${expected}枚回収する`, async () => {
+    const { core, owner, resolve, autoResponder } = setup();
+    const unit = createUnit(owner, 'AI-021');
+    unit.lv = 3;
+    owner.field.push(unit);
+    owner.trigger.push(new Trigger(owner, 'AI-053'));
+    owner.trash.push(
+      createUnit(owner),
+      ...Array.from({ length: copies }, () => createUnit(owner, unit.catalogId))
+    );
+    owner.hand.push(
+      ...Array.from({ length: core.room.rule.player.max.hand - space }, () => createUnit(owner))
+    );
+    let options = 0;
+    autoResponder.setHandler('option', () => {
+      options++;
+      return ['one'];
+    });
+    await resolve('overclock', unit, unit);
+    expect(options).toBe(0);
+    expect(owner.hand.filter(card => card.catalogId === unit.catalogId)).toHaveLength(expected);
+    expect(owner.trash.filter(card => card.catalogId === unit.catalogId)).toHaveLength(
+      copies - expected
+    );
+  });
+}
+
+test('閉幕後の拍手はコストが2種類だけでも各1枚を手札に加える', async () => {
+  const { owner, opponent, resolve } = setup();
+  owner.trigger.push(new Trigger(owner, 'AI-055'));
+  opponent.field.push(...Array.from({ length: 3 }, () => createUnit(opponent)));
+  owner.deck.push(
+    createUnit(owner, 'AI-021'),
+    createUnit(owner, 'AI-021'),
+    createUnit(owner, 'AI-034')
+  );
+  await resolve('turnEnd', opponent);
+  expect(owner.hand.map(card => card.catalogId).sort()).toEqual(['AI-021', 'AI-034']);
+});
+
 test('イーブン・スケールは空の場からでも加護を選ばない', async () => {
   const { owner, opponent, stack, resolve } = setup();
   const protectedUnit = createUnit(opponent);
