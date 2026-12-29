@@ -40,3 +40,5 @@ bundle/
 # Claude Code
 .claude
 .agents
+
+docs/proposals

@@ -308,6 +308,26 @@ for (const { copies, space, expected } of [
   });
 }
 
+test('屋台の大当たりはデッキが2枚なら発動せず、3枚なら発動する', async () => {
+  const { owner, opponent, resolve } = setup();
+  const attacker = createUnit(owner, 'AI-021');
+  const trigger = new Trigger(owner, 'AI-054');
+  owner.field.push(attacker);
+  owner.trigger.push(trigger);
+  owner.deck.push(createUnit(owner), createUnit(owner));
+
+  await resolve('playerAttack', attacker, opponent);
+  expect(owner.trigger).toContain(trigger);
+  expect(owner.deck).toHaveLength(2);
+  expect(owner.hand).toHaveLength(0);
+
+  owner.deck.push(createUnit(owner));
+  await resolve('playerAttack', attacker, opponent);
+  expect(owner.trash).toContain(trigger);
+  expect(owner.deck).toHaveLength(2);
+  expect(owner.hand).toHaveLength(1);
+});
+
 test('閉幕後の拍手はコストが2種類だけでも各1枚を手札に加える', async () => {
   const { owner, opponent, resolve } = setup();
   owner.trigger.push(new Trigger(owner, 'AI-055'));
@@ -445,20 +465,25 @@ test('ケイローンは味方の勝利で神託を消費し、行動権とタ�
   expect(ally.hasKeyword('貫通')).toBeFalse();
 });
 
-test('迷子のお知らせは戻る前に手札が5枚ならコスト軽減だけを行う', async () => {
-  const { owner, opponent, core, stack } = setup();
-  const unit = createUnit(owner, 'AI-034');
-  owner.field.push(unit);
-  owner.hand.push(...Array.from({ length: 5 }, () => createUnit(owner)));
-  owner.deck.push(createUnit(owner), createUnit(owner));
-  owner.trigger.push(new Intercept(owner, 'AI-057'));
-  Effect.bounce(stack, createUnit(opponent), unit);
-  await stack.resolve(core);
-  expect(owner.hand).toContain(unit);
-  expect(unit.currentCost).toBe(2);
-  expect(owner.hand).toHaveLength(6);
-  expect(owner.deck).toHaveLength(2);
-});
+for (const { held, drawn } of [
+  { held: 5, drawn: 1 },
+  { held: 6, drawn: 0 },
+]) {
+  test(`迷子のお知らせは戻る前の手札が${held}枚なら${drawn}枚引く`, async () => {
+    const { owner, opponent, core, stack } = setup();
+    const unit = createUnit(owner, 'AI-034');
+    owner.field.push(unit);
+    owner.hand.push(...Array.from({ length: held }, () => createUnit(owner)));
+    owner.deck.push(createUnit(owner), createUnit(owner));
+    owner.trigger.push(new Intercept(owner, 'AI-057'));
+    Effect.bounce(stack, createUnit(opponent), unit);
+    await stack.resolve(core);
+    expect(owner.hand).toContain(unit);
+    expect(unit.currentCost).toBe(2);
+    expect(owner.hand).toHaveLength(held + drawn + 1);
+    expect(owner.deck).toHaveLength(2 - drawn);
+  });
+}
 
 test('舞台袖の花束はコスト1のOCでは発動しない', async () => {
   const { owner, resolve } = setup();

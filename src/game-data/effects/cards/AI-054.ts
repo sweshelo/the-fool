@@ -12,7 +12,7 @@ export const effects: CardEffects = {
     return (
       stack.source instanceof Unit &&
       stack.source.owner === owner &&
-      owner.deck.length > 0 &&
+      owner.deck.length >= 3 &&
       owner.hand.length < stack.core.room.rule.player.max.hand
     );
   },
@@ -22,11 +22,7 @@ export const effects: CardEffects = {
     const opponent = owner.opponent;
     if (!(stack.source instanceof Unit)) return;
     const cards = EffectHelper.random(owner.deck, 3);
-    await System.show(
-      stack,
-      '屋台の大当たり',
-      'デッキから公開\n' + cards.map(card => '[' + card.catalog.name + ']').join('')
-    );
+    await System.show(stack, '屋台の大当たり', 'デッキから3枚公開\n条件に応じてCP+2');
     const [card] = await EffectHelper.selectCard(
       stack,
       opponent,
@@ -34,18 +30,9 @@ export const effects: CardEffects = {
       '相手の手札に加えるカードを選んでください。'
     );
 
-    await EffectHelper.combine(stack, [
-      {
-        title: '屋台の大当たり',
-        description: '[' + card.catalog.name + ']を手札に加える',
-        effect: () => Effect.move(stack, self, card, 'hand'),
-      },
-      {
-        title: '屋台の大当たり',
-        description: 'CP+2',
-        condition: card.catalog.cost === stack.source.catalog.cost,
-        effect: () => Effect.modifyCP(stack, self, owner, 2),
-      },
-    ]);
+    Effect.move(stack, self, card, 'hand');
+    if (card.catalog.cost === stack.source.catalog.cost) {
+      Effect.modifyCP(stack, self, owner, 2);
+    }
   },
 };

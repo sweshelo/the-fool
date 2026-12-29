@@ -29,11 +29,11 @@ export const effects: CardEffects = {
         description: 'コスト' + diff,
         effect: () => Effect.modifyCost(target, diff, { permanent: true }),
       },
-      // bounce解決後に手札に入る1枚を含める
+      // bounce解決後に手札に入る1枚は含めない
       {
         title: '迷子のお知らせ',
         description: 'カードを1枚引く',
-        condition: owner.hand.length + 1 <= 5,
+        condition: owner.hand.length <= 5,
         effect: () => EffectTemplate.draw(owner, stack.core),
       },
     ]);
