@@ -4,7 +4,7 @@ import { Effect, System } from '..';
 
 // AI-053 舞台袖の花束
 // ■舞台袖の花束
-// あなたのユニットがオーバークロックした時、あなたの捨札にあるそのユニットと同名のカードを2枚まで手札に加える。
+// あなたのコスト2以上のユニットがオーバークロックした時、あなたの捨札にあるそのユニットと同名のカードを2枚まで手札に加える。
 export const effects: CardEffects = {
   checkOverclock: (stack: StackWithCard) => {
     const self = stack.processing;
@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     return (
       target instanceof Unit &&
       target.owner === owner &&
-      owner.hand.length < stack.core.room.rule.player.max.hand &&
+      target.catalog.cost >= 2 &&
       owner.trash.some(card => card.catalog.name === target.catalog.name)
     );
   },

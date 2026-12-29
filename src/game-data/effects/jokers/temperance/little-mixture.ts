@@ -3,7 +3,7 @@ import { Effect, EffectHelper, System } from '../..';
 
 // リトル・ミクスチャー
 // ■リトル・ミクスチャー
-// あなたのトリガーゾーンにあるカードを1枚選ぶ。それをあなたの手札に戻す。そうした場合、あなたのデッキからトリガーカードをランダムで1枚あなたのトリガーゾーンにセットする。
+// あなたのトリガーゾーンにあるカードを1枚選ぶ。それをあなたの手札に戻す。そうした場合、あなたのデッキからトリガーカードをランダムで2枚まであなたのトリガーゾーンにセットする。
 export const effects: CardEffects = {
   checkJoker: (owner, core) =>
     owner.trigger.length > 0 && owner.hand.length < core.room.rule.player.max.hand,
@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'リトル・ミクスチャー',
-      'トリガーゾーンのカードを1枚手札に戻す\nトリガーカードを1枚セット'
+      'トリガーゾーンのカードを1枚手札に戻す\nトリガーカードを2枚までセット'
     );
     const [card] = await EffectHelper.selectCard(
       stack,
@@ -23,8 +23,9 @@ export const effects: CardEffects = {
     );
     Effect.move(stack, self, card, 'hand');
     if (owner.hand.includes(card))
-      EffectHelper.random(owner.deck.filter(c => c.catalog.type === 'trigger')).forEach(c =>
-        Effect.move(stack, self, c, 'trigger')
-      );
+      EffectHelper.random(
+        owner.deck.filter(c => c.catalog.type === 'trigger'),
+        2
+      ).forEach(c => Effect.move(stack, self, c, 'trigger'));
   },
 };

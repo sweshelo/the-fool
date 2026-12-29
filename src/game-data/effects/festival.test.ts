@@ -164,7 +164,7 @@ test('スカディの全体氷結は後続にも作用し、沈黙で常在BPが
   await core.drive(opponent, small);
   expect(small.currentBP).toBe(small.bp);
   await resolve('turnEnd', owner);
-  expect(queen.bp).toBe(4000);
+  expect(queen.bp).toBe(2000);
   Effect.keyword(stack, queen, queen, '沈黙');
   expect(small.hasKeyword('氷結')).toBeFalse();
   expect(small.currentBP).toBe(small.bp + 2000);
@@ -278,6 +278,7 @@ for (const { copies, space, expected } of [
   { copies: 1, space: 2, expected: 1 },
   { copies: 2, space: 2, expected: 2 },
   { copies: 2, space: 1, expected: 1 },
+  { copies: 2, space: 0, expected: 0 },
 ]) {
   test(`舞台袖の花束は同名${copies}枚・空き${space}枚で枚数を尋ねず${expected}枚回収する`, async () => {
     const { core, owner, resolve, autoResponder } = setup();
@@ -298,6 +299,7 @@ for (const { copies, space, expected } of [
       return ['one'];
     });
     await resolve('overclock', unit, unit);
+    expect(owner.trigger).toHaveLength(0);
     expect(options).toBe(0);
     expect(owner.hand.filter(card => card.catalogId === unit.catalogId)).toHaveLength(expected);
     expect(owner.trash.filter(card => card.catalogId === unit.catalogId)).toHaveLength(
@@ -457,3 +459,72 @@ test('迷子のお知らせは戻る前に手札が5枚ならコスト軽減だ�
   expect(owner.hand).toHaveLength(6);
   expect(owner.deck).toHaveLength(2);
 });
+
+test('舞台袖の花束はコスト1のOCでは発動しない', async () => {
+  const { owner, resolve } = setup();
+  const unit = createUnit(owner, 'SP-053');
+  unit.lv = 3;
+  owner.field.push(unit);
+  owner.trash.push(createUnit(owner, unit.catalogId));
+  owner.trigger.push(new Trigger(owner, 'AI-053'));
+  await resolve('overclock', unit, unit);
+  expect(owner.trigger).toHaveLength(1);
+  expect(owner.hand).toHaveLength(0);
+});
+
+test('スカディは双方のターン終了時に基本BPが減りLv1なら2回で退場する', async () => {
+  const { core, owner, opponent, resolve } = setup();
+  const queen = createUnit(owner, 'AI-027');
+  expect(queen.catalog.bp).toEqual([4000, 5000, 6000]);
+  await core.drive(owner, queen);
+  await resolve('turnEnd', owner);
+  expect(queen.bp).toBe(2000);
+  await resolve('turnEnd', opponent);
+  expect(owner.trash).toContain(queen);
+});
+
+test('ヴァルカンは双方のターン終了時に氷結した敵だけを1体ずつ破壊する', async () => {
+  const { core, owner, opponent, stack, resolve } = setup();
+  const vulcan = createUnit(owner, 'AI-007');
+  const normal = createUnit(opponent);
+  opponent.field.push(normal);
+  await core.drive(opponent, createUnit(opponent, 'AI-021'));
+  await core.drive(opponent, createUnit(opponent, 'AI-021'));
+  await core.drive(owner, vulcan);
+  Effect.keyword(stack, vulcan, vulcan, '氷結');
+  expect(opponent.field).toHaveLength(3);
+  await resolve('turnEnd', owner);
+  expect(opponent.field).toHaveLength(2);
+  await resolve('turnEnd', opponent);
+  expect(opponent.field).toEqual([normal]);
+  expect(owner.field).toContain(vulcan);
+});
+
+test('オットーはLv3の千の顔で特殊召喚してからLv1に戻る', async () => {
+  const { owner, resolve } = setup();
+  const otto = createUnit(owner, 'AI-026');
+  const unit = createUnit(owner, 'AI-025');
+  otto.lv = 2;
+  owner.field.push(otto);
+  owner.hand.push(unit);
+  await resolve('boot', owner, otto);
+  expect(owner.field).toContain(unit);
+  expect(otto.lv).toBe(1);
+});
+
+for (const space of [1, 2]) {
+  test(`リトル・ミクスチャーは戻した後の空き${space}枠にだけセットする`, async () => {
+    const { owner, core, resolve } = setup();
+    const max = core.room.rule.player.max.trigger;
+    owner.trigger.push(...Array.from({ length: max - space + 1 }, () => createUnit(owner)));
+    owner.deck.push(
+      new Trigger(owner, 'AI-052'),
+      new Trigger(owner, 'AI-053'),
+      new Trigger(owner, 'AI-054')
+    );
+    await resolve('joker', owner, new Joker(owner, 'リトル・ミクスチャー'));
+    expect(owner.trigger).toHaveLength(max);
+    expect(owner.deck).toHaveLength(3 - space);
+    expect(owner.hand).toHaveLength(1);
+  });
+}

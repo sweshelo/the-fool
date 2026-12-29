@@ -7,6 +7,8 @@ import { Effect, EffectHelper, System } from '..';
 // あなたの手札から進化ユニット以外のユニットカードを1枚選んで捨てる。そうした場合、このユニットのレベルを+1する。
 // ■千の顔
 // このユニットがクロックアップした時、あなたの捨札からコストがこのユニットのレベルと等しい進化ユニット以外のユニットカードを1枚選ぶ。それを【特殊召喚】する。
+// ■終わらない舞台
+// このユニットがオーバークロックした時、このユニットのレベルを-2する。
 export const effects: CardEffects = {
   isBootable: (_core, self) => self.owner.hand.some(card => card.catalog.type === 'unit'),
   onBootSelf: async (stack: StackWithCard<Unit>) => {
@@ -37,5 +39,10 @@ export const effects: CardEffects = {
       '【特殊召喚】するユニットを選んでください。'
     );
     await Effect.summon(stack, self, unit);
+  },
+  onOverclockSelf: async (stack: StackWithCard<Unit>) => {
+    const self = stack.processing;
+    await System.show(stack, '終わらない舞台', '自身のレベル-2');
+    Effect.clock(stack, self, self, -2);
   },
 };

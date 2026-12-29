@@ -11,6 +11,8 @@ import { Effect, EffectHelper, System } from '..';
 // 【インターセプト】対戦相手のユニットからランダムで2体に5000ダメージを与える。
 // ■一番星のおかわり
 // このユニットがアタックした時、あなたの捨札にある赤属性のカードを1枚選ぶ。それをあなたのトリガーゾーンにセットする。
+// ■灼熱の鉄槌
+// ターン終了時、対戦相手の【氷結】を持つユニットを1体選ぶ。それを破壊する。
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
@@ -65,5 +67,19 @@ export const effects: CardEffects = {
       'セットするカードを選んでください。'
     );
     Effect.move(stack, self, card, 'trigger');
+  },
+  onTurnEnd: async (stack: StackWithCard<Unit>) => {
+    const self = stack.processing;
+    const owner = self.owner;
+    const frozen = (unit: Unit) => unit.owner === owner.opponent && unit.hasKeyword('氷結');
+    if (!EffectHelper.isUnitSelectable(stack.core, frozen, owner)) return;
+    await System.show(stack, '灼熱の鉄槌', '【氷結】を持つ敵ユニットを1体破壊');
+    const [unit] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      frozen,
+      '破壊する【氷結】を持つユニットを選んでください。'
+    );
+    Effect.break(stack, self, unit);
   },
 };

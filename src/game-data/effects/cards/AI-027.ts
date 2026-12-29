@@ -12,7 +12,7 @@ import { PermanentEffect } from '../engine/permanent';
 // ■終幕・硝子の喝采
 // このユニットがアタックした時、あなたのユニットを1体選んで破壊する。そうした場合、対戦相手のユニットを1体選ぶ。それを破壊する。
 // ■雪解けの刻
-// あなたのターン終了時、このユニットの基本BPを-2000する。
+// ターン終了時、このユニットの基本BPを-2000する。
 export const effects: CardEffects = {
   fieldEffect: (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
@@ -86,8 +86,6 @@ export const effects: CardEffects = {
   },
   onTurnEnd: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if (stack.source !== owner) return;
     await System.show(stack, '雪解けの刻', '基本BP-2000');
     Effect.modifyBP(stack, self, self, -2000, { isBaseBP: true });
   },
