@@ -11,7 +11,7 @@ export const effects: CardEffects = {
     stack.processing.owner.field.some(unit => unit.catalog.color === Color.BLUE),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, 'ビブリオフィリア', '相手に1ライフダメージ\nライフ+1');
+    await System.show(stack, 'ビブリオフィリア', '1ライフダメージ\nライフ+1');
     Effect.modifyLife(stack, stack.processing, owner.opponent, -1);
     Effect.modifyLife(stack, stack.processing, owner, 1);
   },

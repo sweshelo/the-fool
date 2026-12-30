@@ -11,16 +11,17 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(
       stack,
       'ガンマバースト',
-      '登場したユニットを手札に戻す\nそのコスト以下の敵全体の行動権を消費'
+      'フィールドに出たユニットを手札に戻す\n戻したユニットのコスト以下の敵全体の行動権を消費'
     );
     const cost = stack.target.catalog.cost;
     Effect.bounce(stack, stack.processing, stack.target, 'hand');
-    for (const unit of owner.opponent.field.filter(unit => unit.catalog.cost <= cost))
+    for (const unit of stack.processing.owner.opponent.field.filter(
+      unit => unit.catalog.cost <= cost
+    ))
       Effect.activate(stack, stack.processing, unit, false);
   },
 };

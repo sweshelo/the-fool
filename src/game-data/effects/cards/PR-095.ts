@@ -11,7 +11,6 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(
       stack,
@@ -21,6 +20,6 @@ export const effects: CardEffects = {
     Effect.modifyBP(stack, stack.processing, stack.target, 3000, { isBaseBP: true });
     Effect.speedMove(stack, stack.target);
     Effect.keyword(stack, stack.processing, stack.target, '防御禁止');
-    Effect.modifyLife(stack, stack.processing, owner, -1);
+    Effect.modifyLife(stack, stack.processing, stack.processing.owner, -1);
   },
 };

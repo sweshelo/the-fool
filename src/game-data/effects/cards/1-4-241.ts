@@ -12,12 +12,12 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '天災の孤島',
-      '[敵ユニット数-1]ライフダメージ\n選んだ敵以外の全ユニットを破壊'
+      '[敵ユニット数-1]ライフダメージ\n選んだユニット以外の全ユニットを破壊'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '場に残すユニットを選択してください'
     );
     Effect.modifyLife(stack, stack.processing, owner, 1 - owner.opponent.field.length);

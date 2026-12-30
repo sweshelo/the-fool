@@ -7,10 +7,9 @@ export const effects: CardEffects = {
   // ユニットがフィールドに出た時、全てのユニットを消滅させる。あなたは3ライフダメージを受ける。（この効果によって受けたライフダメージでジョーカーゲージは増えない）
   checkDrive: stack => stack.core.players.flatMap(player => player.field).length > 0,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '終末の日', '全ユニットを消滅\n3ライフダメージ');
     for (const unit of stack.core.players.flatMap(player => player.field))
       Effect.delete(stack, stack.processing, unit);
-    Effect.modifyLife(stack, stack.processing, owner, -3);
+    Effect.modifyLife(stack, stack.processing, stack.processing.owner, -3);
   },
 };
