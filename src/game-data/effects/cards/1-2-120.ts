@@ -12,7 +12,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.target !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.lv < 3;
+    const filter = (unit: Unit) => unit.lv < 3;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
     await System.show(stack, 'カウンター・クロック', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
@@ -28,13 +28,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '魅惑のドリンク', '味方1体に【貫通】を与える');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'owns', owner)) return;
+    await System.show(stack, '魅惑のドリンク', '【貫通】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'owns',
       '【貫通】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '貫通');

@@ -16,12 +16,11 @@ export const effects: CardEffects = {
   },
 
   onOverclockSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
     const targets = stack.core.players
       .flatMap(player => player.field)
       .filter(unit => unit.catalog.cost <= 1);
     if (!targets.length) return;
     await System.show(stack, '外無双', 'コスト1以下の全ユニットを消滅');
-    for (const unit of targets) Effect.delete(stack, self, unit);
+    for (const unit of targets) Effect.delete(stack, stack.processing, unit);
   },
 };

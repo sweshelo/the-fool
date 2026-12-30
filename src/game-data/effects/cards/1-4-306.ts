@@ -13,12 +13,9 @@ export const effects: CardEffects = {
     const owner = self.owner;
 
     const filter = (unit: Unit) =>
-      !unit.leaving &&
-      unit.owner === owner &&
-      unit.lv < 3 &&
-      !!unit.catalog.species?.includes('不死');
+      unit.owner === owner && unit.lv < 3 && !!unit.catalog.species?.includes('不死');
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '刻の再動', '味方の【不死】ユニットのレベル+1');
+    await System.show(stack, '刻の再動', '【不死】のレベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
@@ -30,8 +27,7 @@ export const effects: CardEffects = {
 
   onBreakSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const targets = owner.field.filter(unit => !unit.leaving && unit.lv > 1);
+    const targets = self.owner.field.filter(unit => !unit.leaving && unit.lv > 1);
     if (!targets.length) return;
     await System.show(stack, '嘆きの棺', '味方全体のレベルを1にする');
     for (const unit of targets) Effect.clock(stack, self, unit, 1 - unit.lv);

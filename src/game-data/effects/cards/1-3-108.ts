@@ -12,7 +12,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.target !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.lv < 3;
+    const filter = (unit: Unit) => unit.lv < 3;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
     await System.show(stack, 'カウンター・クロック', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
@@ -30,7 +30,7 @@ export const effects: CardEffects = {
     if (stack.core.getTurnPlayer() !== owner.opponent) return;
     const filter = (unit: Unit) => !unit.leaving && unit.owner === owner;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '浮き輪をあげるっ！', '味方1体の行動権を回復');
+    await System.show(stack, '浮き輪をあげるっ！', '行動権を回復');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

@@ -12,13 +12,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner.opponent || self.lv > 2) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '眠竜の言葉なき詩', '敵1体の行動権を消費');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '眠竜の言葉なき詩', '行動権を消費');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, self, target, false);
@@ -26,18 +25,16 @@ export const effects: CardEffects = {
 
   onTurnEnd: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if (stack.source !== owner.opponent || self.lv >= 3) return;
+    if (stack.source !== self.owner.opponent || self.lv >= 3) return;
     await System.show(stack, '眠竜の言葉なき詩', 'レベル+1');
     Effect.clock(stack, self, self, 1);
   },
 
   onClockupSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const targets = owner.opponent.field.filter(unit => !unit.active && !unit.leaving);
+    const targets = self.owner.opponent.field.filter(unit => !unit.active);
     if (self.lv !== 3 || !targets.length) return;
-    await System.show(stack, 'ホーリーボルト', '行動済みの敵全体を消滅');
+    await System.show(stack, 'ホーリーボルト', '行動済ユニットを全て消滅');
     for (const unit of targets) Effect.delete(stack, self, unit);
   },
 };

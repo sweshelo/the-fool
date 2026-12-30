@@ -9,23 +9,38 @@ export const effects: CardEffects = {
   onBreakSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const effects = [owner, owner.opponent].map(player => {
-      const filter = (unit: Unit) => unit.owner === player && !unit.leaving && unit.lv < 3;
-      return {
+    // 破壊された自身はまだフィールドにいるため、離脱中のユニットを除く
+    const ownFilter = (unit: Unit) => unit.owner === owner && !unit.leaving && unit.lv < 3;
+    const opponentFilter = (unit: Unit) => unit.owner === owner.opponent && unit.lv < 3;
+    await EffectHelper.combine(stack, [
+      {
         title: '熱血応援歌',
-        description: player === owner ? '味方1体のレベル+1' : '敵1体のレベル+1',
-        condition: EffectHelper.isUnitSelectable(stack.core, filter, owner),
+        description: '自ユニットのレベル+1',
+        condition: EffectHelper.isUnitSelectable(stack.core, ownFilter, owner),
         effect: async () => {
           const [target] = await EffectHelper.pickUnit(
             stack,
             owner,
-            filter,
-            'レベルを上げるユニットを選択してください'
+            ownFilter,
+            'レベルを上げる味方ユニットを選択してください'
           );
           Effect.clock(stack, self, target, 1);
         },
-      };
-    });
-    await EffectHelper.combine(stack, effects);
+      },
+      {
+        title: '熱血応援歌',
+        description: '相手ユニットのレベル+1',
+        condition: EffectHelper.isUnitSelectable(stack.core, opponentFilter, owner),
+        effect: async () => {
+          const [target] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            opponentFilter,
+            'レベルを上げる敵ユニットを選択してください'
+          );
+          Effect.clock(stack, self, target, 1);
+        },
+      },
+    ]);
   },
 };

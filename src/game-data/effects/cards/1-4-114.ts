@@ -12,10 +12,9 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner) return;
-    const filter = (unit: Unit) =>
-      !unit.leaving && unit.owner === owner.opponent && unit.currentBP >= 8000;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.currentBP >= 8000;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '虚無への狂想曲', 'BP8000以上の敵1体を破壊');
+    await System.show(stack, '虚無への狂想曲', 'BP8000以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
@@ -29,9 +28,9 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent && unit.lv < 3;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.lv < 3;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '角笛の音色', '敵1体のレベル+1');
+    await System.show(stack, '角笛の音色', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

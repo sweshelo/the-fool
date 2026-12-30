@@ -12,17 +12,17 @@ async function killingShow(stack: StackWithCard<Unit>) {
     !EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)
   )
     return;
-  await System.show(stack, 'キリング・ショー', '味方と敵1体ずつに[相手の手札枚数×1000]ダメージ');
+  await System.show(stack, 'キリング・ショー', 'お互いのユニットに[対戦相手の手札×1000]ダメージ');
   const [own] = await EffectHelper.pickUnit(
     stack,
     owner,
-    unit => unit.owner === owner && !unit.leaving,
+    'owns',
     'ダメージを与える味方ユニットを選択してください'
   );
   const [opponent] = await EffectHelper.pickUnit(
     stack,
     owner,
-    unit => unit.owner === owner.opponent && !unit.leaving,
+    'opponents',
     'ダメージを与える敵ユニットを選択してください'
   );
   Effect.damage(stack, self, own, damage);

@@ -10,7 +10,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.lv > 1;
+    const filter = (unit: Unit) => unit.lv > 1;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
     await System.show(stack, '渾身激賞歌', 'レベルを1にする');
     const [target] = await EffectHelper.pickUnit(
