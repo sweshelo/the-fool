@@ -13,26 +13,29 @@ export const effects: CardEffects = {
   // 召喚時効果
   onDriveSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
     const opponent = stack.processing.owner.opponent;
-
-    await System.show(
-      stack,
-      '天上剣技・心眼の太刀',
-      'トリガーゾーンを公開\n1枚選んでデッキに戻す\n【天使】に【破壊効果耐性】と【次元干渉／コスト3】を付与'
-    );
-
-    // 相手のトリガーゾーンにカードがある場合、1枚選んでデッキに戻す
-    if (opponent.trigger.length > 0) {
-      const [selectedCard] = await EffectHelper.selectCard(
-        stack,
-        stack.processing.owner,
-        opponent.trigger,
-        'デッキに戻すカードを選択',
-        1
-      );
-
-      // 選んだカードをデッキに戻す
-      Effect.move(stack, stack.processing, selectedCard, 'deck');
-    }
+    await EffectHelper.combine(stack, [
+      {
+        title: '天上剣技・心眼の太刀',
+        description: 'トリガーゾーンを公開\n1枚選んでデッキに戻す',
+        effect: async () => {
+          const [selectedCard] = await EffectHelper.selectCard(
+            stack,
+            stack.processing.owner,
+            opponent.trigger,
+            'デッキに戻すカードを選択してください',
+            1
+          );
+          // 選んだカードをデッキに戻す
+          Effect.move(stack, stack.processing, selectedCard, 'deck');
+        },
+        condition: opponent.trigger.length > 0,
+      },
+      {
+        title: '天上剣技・心眼の太刀',
+        description: '【天使】に【破壊効果耐性】と【次元干渉／コスト3】を付与',
+        effect: () => {},
+      },
+    ]);
   },
 
   // フィールド効果: 天使ユニットに破壊効果耐性と次元干渉/コスト3を与える
