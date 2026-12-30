@@ -20,7 +20,7 @@ export const effects: CardEffects = {
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,
-          unit => unit.owner === owner && !unit.leaving,
+          'owns',
           '行動権を回復するユニットを選択してください'
         );
         Effect.activate(stack, stack.processing, target, true);

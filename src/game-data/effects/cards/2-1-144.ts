@@ -9,9 +9,8 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     stack.processing.owner.opponent.field.length >= 3,
   onAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ブービートラップ', '敵全体の基本BP-2000');
-    for (const unit of owner.opponent.field) {
+    for (const unit of stack.processing.owner.opponent.field) {
       Effect.modifyBP(stack, stack.processing, unit, -2000, { isBaseBP: true });
     }
   },
