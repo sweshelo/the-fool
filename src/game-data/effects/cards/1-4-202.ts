@@ -10,13 +10,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner || stack.core.round % 2 === 0 || !owner.opponent.hand.length) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '地走りの早業', '[相手の手札枚数×2000]ダメージ');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '地走りの早業', '[対戦相手の手札×2000]ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, owner.opponent.hand.length * 2000);

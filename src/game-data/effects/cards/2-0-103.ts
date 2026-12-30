@@ -12,13 +12,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'owns', owner)) return;
     await System.show(stack, '紅き契り', 'BP+2000\n【狂戦士】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'owns',
       '【狂戦士】を与えるユニットを選択してください'
     );
     Effect.modifyBP(stack, self, target, 2000, { event: 'turnEnd', count: 1 });
@@ -29,13 +28,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
     await System.show(stack, '最後の最後まで', '5000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '5000ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, 5000);

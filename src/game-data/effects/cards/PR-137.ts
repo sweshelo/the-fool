@@ -12,7 +12,7 @@ export const effects: CardEffects = {
     if (!(stack.target instanceof Unit) || stack.target.owner !== owner) return;
     const filter = (unit: Unit) => !unit.leaving && unit.owner === owner;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, 'さざ波の囁き', '味方1体に【不屈】を与える');
+    await System.show(stack, 'さざ波の囁き', '【不屈】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

@@ -24,7 +24,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'キング・ドッカーンッ！',
-      '敵全体に[【珍獣】×500]ダメージ\n自身以外の味方の【珍獣】を破壊'
+      '敵全体に[【珍獣】×500]ダメージ\n自身以外の【珍獣】を破壊'
     );
     const beasts = owner.field.filter(unit => unit.catalog.species?.includes('珍獣'));
     for (const unit of owner.opponent.field) Effect.damage(stack, self, unit, beasts.length * 500);

@@ -10,10 +10,9 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner || stack.core.round % 2 !== 0) return;
-    const filter = (unit: Unit) =>
-      !unit.leaving && unit.owner === owner.opponent && unit.catalog.cost <= 3;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.catalog.cost <= 3;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '折られし牙', 'コスト3以下の敵1体を手札に戻す');
+    await System.show(stack, '折られし牙', 'コスト3以下のユニットを手札に戻す');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

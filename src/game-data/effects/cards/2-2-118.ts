@@ -11,12 +11,10 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (stack.source !== owner) return;
-    if (owner.hand.length >= stack.core.room.rule.player.max.hand) return;
-    const cards = owner.deck.filter(
-      card => card instanceof Unit && card.catalog.species?.includes('侍')
+    if (stack.source !== owner || owner.hand.length >= stack.core.room.rule.player.max.hand) return;
+    const [card] = EffectHelper.random(
+      owner.deck.filter(card => card instanceof Unit && card.catalog.species?.includes('侍'))
     );
-    const [card] = EffectHelper.random(cards);
     if (!card) return;
     await System.show(stack, '剣世を往く', '【侍】ユニットを1枚手札に加える');
     Effect.move(stack, self, card, 'hand');
@@ -24,10 +22,14 @@ export const effects: CardEffects = {
 
   onBlockSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, '信頼の剣', 'BP+[【侍】×1000]');
-    const count = owner.field.filter(unit => unit.catalog.species?.includes('侍')).length;
-    Effect.modifyBP(stack, self, self, count * 1000, { event: 'turnEnd', count: 1 });
+    Effect.modifyBP(
+      stack,
+      self,
+      self,
+      self.owner.field.filter(unit => unit.catalog.species?.includes('侍')).length * 1000,
+      { event: 'turnEnd', count: 1 }
+    );
   },
 };

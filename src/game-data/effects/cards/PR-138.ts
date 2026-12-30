@@ -10,11 +10,10 @@ export const effects: CardEffects = {
   // 対戦相手のターン開始時、対戦相手のCPを+1する。
   onDrive: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (
       !(stack.target instanceof Unit) ||
       stack.target === self ||
-      stack.target.owner !== owner ||
+      stack.target.owner !== self.owner ||
       EffectHelper.presence(stack, stack.target) !== 'present'
     )
       return;
@@ -26,7 +25,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner.opponent) return;
-    await System.show(stack, 'チャージ', '相手のCP+1');
+    await System.show(stack, 'チャージ', '対戦相手のCP+1');
     Effect.modifyCP(stack, self, owner.opponent, 1);
   },
 };

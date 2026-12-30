@@ -15,18 +15,18 @@ export const effects: CardEffects = {
       !EffectHelper.isUnitSelectable(stack.core, 'owns', owner)
     )
       return;
-    await System.show(stack, 'コンバットマーチ', '敵と味方1体ずつの基本BP+1000');
+    await System.show(stack, 'コンバットマーチ', 'お互いのユニットの基本BP+1000');
     const [opponent] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '基本BPを+1000する敵ユニットを選択してください'
     );
     Effect.modifyBP(stack, self, opponent, 1000, { isBaseBP: true });
     const [own] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '基本BPを+1000する味方ユニットを選択してください'
     );
     Effect.modifyBP(stack, self, own, 1000, { isBaseBP: true });
