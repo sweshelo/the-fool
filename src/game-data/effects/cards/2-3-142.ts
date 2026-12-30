@@ -13,13 +13,21 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onAttack: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    const cost = stack.processing.lv === 3 ? 25 : 50;
-    await System.show(stack, 'ジョーカーファング', `ジョーカーゲージ-${cost}%\n敵1体を破壊`);
-    Effect.modifyJokerGauge(stack, stack.processing, owner, -cost);
+    switch (stack.processing.lv) {
+      case 1:
+      case 2:
+        await System.show(stack, 'ジョーカーファング', 'ジョーカーゲージ-50%\nユニットを破壊');
+        Effect.modifyJokerGauge(stack, stack.processing, owner, -50);
+        break;
+      case 3:
+        await System.show(stack, 'ジョーカーファング', 'ジョーカーゲージ-25%\nユニットを破壊');
+        Effect.modifyJokerGauge(stack, stack.processing, owner, -25);
+        break;
+    }
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, stack.processing, target);

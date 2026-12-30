@@ -13,18 +13,27 @@ export const effects: CardEffects = {
     (stack.processing.lv === 3 ||
       stack.core.players.flatMap(player => player.field).some(unit => unit !== stack.target)),
   onAttack: async (stack: StackWithCard) => {
-    const lv = stack.processing.lv;
-    const damage = 1000 + (lv - 1) * 2000;
-    await System.show(
-      stack,
-      'リッパー・サイクロン',
-      lv === 3
-        ? 'アタックしたユニット以外に5000ダメージ\nこのカードを手札に戻す'
-        : `アタックしたユニット以外に${damage}ダメージ`
-    );
-    for (const unit of stack.core.players.flatMap(player => player.field)) {
-      if (unit !== stack.target) Effect.damage(stack, stack.processing, unit, damage);
+    const targets = stack.core.players
+      .flatMap(player => player.field)
+      .filter(unit => unit !== stack.target);
+    switch (stack.processing.lv) {
+      case 1:
+        await System.show(stack, 'リッパー・サイクロン', 'アタックしたユニット以外に1000ダメージ');
+        targets.forEach(unit => Effect.damage(stack, stack.processing, unit, 1000));
+        break;
+      case 2:
+        await System.show(stack, 'リッパー・サイクロン', 'アタックしたユニット以外に3000ダメージ');
+        targets.forEach(unit => Effect.damage(stack, stack.processing, unit, 3000));
+        break;
+      case 3:
+        await System.show(
+          stack,
+          'リッパー・サイクロン',
+          'アタックしたユニット以外に5000ダメージ\nこのカードを手札に戻す'
+        );
+        targets.forEach(unit => Effect.damage(stack, stack.processing, unit, 5000));
+        Effect.bounce(stack, stack.processing, stack.processing, 'hand');
+        break;
     }
-    if (lv === 3) Effect.bounce(stack, stack.processing, stack.processing, 'hand');
   },
 };

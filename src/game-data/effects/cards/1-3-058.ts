@@ -9,21 +9,21 @@ export const effects: CardEffects = {
     const owner = stack.processing.owner;
     return (
       stack.source === owner &&
-      owner.opponent.field.filter(unit => !unit.active && !unit.leaving).length >= 2 &&
+      owner.opponent.field.filter(unit => !unit.active).length >= 2 &&
       EffectHelper.isUnitSelectable(
         stack.core,
-        unit => unit.owner === owner.opponent && !unit.active && !unit.leaving,
+        unit => unit.owner === owner.opponent && !unit.active,
         owner
       )
     );
   },
   onAttack: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '聖騎士の雷槍', '行動済みの敵に5000ダメージ');
+    await System.show(stack, '聖騎士の雷槍', '行動済ユニットに5000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.active && !unit.leaving,
+      unit => unit.owner === owner.opponent && !unit.active,
       '5000ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, stack.processing, target, 5000);

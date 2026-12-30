@@ -12,7 +12,7 @@ export const effects: CardEffects = {
       stack.source === owner &&
       EffectHelper.isUnitSelectable(
         stack.core,
-        unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 2,
+        unit => unit.owner === owner.opponent && unit.catalog.cost <= 2,
         owner
       )
     );
@@ -23,7 +23,7 @@ export const effects: CardEffects = {
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 2,
+      unit => unit.owner === owner.opponent && unit.catalog.cost <= 2,
       '手札に戻すユニットを選択してください'
     );
     Effect.bounce(stack, stack.processing, target, 'hand');
@@ -35,7 +35,7 @@ export const effects: CardEffects = {
       stack.source === owner &&
       EffectHelper.isUnitSelectable(
         stack.core,
-        unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 4,
+        unit => unit.owner === owner.opponent && unit.catalog.cost <= 4,
         owner
       )
     );
@@ -46,7 +46,7 @@ export const effects: CardEffects = {
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 4,
+      unit => unit.owner === owner.opponent && unit.catalog.cost <= 4,
       '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, stack.processing, target, false);

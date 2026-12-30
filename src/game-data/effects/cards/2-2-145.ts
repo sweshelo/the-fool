@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // 2-2-145 合戦の鬨
@@ -10,12 +10,10 @@ export const effects: CardEffects = {
   checkDrive: stack =>
     stack.source === stack.processing.owner &&
     stack.target instanceof Unit &&
-    EffectHelper.presence(stack, stack.target) === 'present' &&
     stack.target.catalog.cost >= 5,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '合戦の鬨', '味方全体の基本BP+2000');
-    for (const unit of owner.field) {
+    for (const unit of stack.processing.owner.field) {
       Effect.modifyBP(stack, stack.processing, unit, 2000, { isBaseBP: true });
     }
   },
@@ -23,11 +21,10 @@ export const effects: CardEffects = {
   checkAttack: stack =>
     stack.source === stack.processing.owner &&
     stack.target instanceof Unit &&
-    EffectHelper.presence(stack, stack.target) === 'present' &&
     stack.target.catalog.cost >= 5,
   onAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '合戦の鬨', '味方全体に【貫通】を与える');
-    for (const unit of owner.field) Effect.keyword(stack, stack.processing, unit, '貫通');
+    for (const unit of stack.processing.owner.field)
+      Effect.keyword(stack, stack.processing, unit, '貫通');
   },
 };

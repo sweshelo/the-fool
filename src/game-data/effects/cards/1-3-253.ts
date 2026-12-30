@@ -9,11 +9,7 @@ export const effects: CardEffects = {
     const owner = stack.processing.owner;
     return (
       stack.source === owner &&
-      EffectHelper.isUnitSelectable(
-        stack.core,
-        unit => unit.owner === owner && !unit.leaving && !unit.active,
-        owner
-      )
+      EffectHelper.isUnitSelectable(stack.core, unit => unit.owner === owner && !unit.active, owner)
     );
   },
   onAttack: async (stack: StackWithCard) => {
@@ -22,7 +18,7 @@ export const effects: CardEffects = {
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving && !unit.active,
+      unit => unit.owner === owner && !unit.active,
       '行動権を回復するユニットを選択してください'
     );
     Effect.activate(stack, stack.processing, target, true);
