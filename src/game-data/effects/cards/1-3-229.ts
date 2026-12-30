@@ -16,14 +16,13 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) => unit.owner === owner && !unit.leaving;
-    if (!isOutnumbered(self) || !EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!isOutnumbered(self) || !EffectHelper.isUnitSelectable(stack.core, 'owns', owner)) return;
 
     await System.show(stack, 'レイクエイド', '基本BP+2000\n味方全体に【秩序の盾】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'owns',
       '基本BPを+2000するユニットを選択してください'
     );
     Effect.modifyBP(stack, self, target, 2000, { isBaseBP: true });

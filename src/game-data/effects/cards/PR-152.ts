@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 import { PermanentEffect } from '../engine/permanent';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
@@ -12,23 +12,29 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const count = owner.field.filter(unit => unit.catalog.species?.includes('戦士')).length;
-    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.leaving;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
-    await System.show(
-      stack,
-      '強襲の鏑矢＆即妙の陣',
-      '[【戦士】×1]体の行動権を消費\n味方全体のBP+[敵の行動済ユニット×1000]'
-    );
-    const targets = await EffectHelper.pickUnit(
-      stack,
-      owner,
-      filter,
-      '行動権を消費するユニットを選択してください',
-      count
-    );
-    targets.forEach(unit => Effect.activate(stack, self, unit, false));
+    await EffectHelper.combine(stack, [
+      {
+        title: '強襲の鏑矢',
+        description: '[【戦士】×1]体の行動権を消費',
+        condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
+        effect: async () => {
+          const targets = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'opponents',
+            '行動権を消費するユニットを選択してください',
+            owner.field.filter(unit => unit.catalog.species?.includes('戦士')).length
+          );
+          targets.forEach(unit => Effect.activate(stack, self, unit, false));
+        },
+      },
+      {
+        title: '即妙の陣',
+        description: '味方全体のBP+[敵の行動済ユニット×1000]',
+        effect: () => {}, // BP補正は fieldEffect で適用
+      },
+    ]);
   },
 
   fieldEffect: stack => {

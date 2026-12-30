@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test';
 
 const { System, Effect, applyEffectsToCatalog } = await import('@/game-data/effects');
 const { createTestContext, createUnit } = await import('@/package/core/testing');
@@ -119,7 +119,7 @@ test('遊撃サジタリウスは戦士より対象が少ない場合、加護�
   expect(self.currentBP).toBe(7000);
 });
 
-test('遊撃サジタリウスは選択対象がいなくても行動済みの敵を数える', async () => {
+test('遊撃サジタリウスは選択対象がいなくても即妙の陣を表示し、行動済みの敵を数える', async () => {
   const { core, owner, opponent } = setup();
   const base = createUnit(owner, '1-1-075');
   owner.field.push(base);
@@ -129,7 +129,15 @@ test('遊撃サジタリウスは選択対象がいなくても行動済みの�
   const stack = new Stack({ type: '_messageReceived', source: opponent, core });
   Effect.keyword(stack, warded, warded, '加護');
   const self = new Evolve(owner, 'PR-152');
-  await core.drive(owner, self, base);
+  const show = spyOn(System, 'show');
+  try {
+    await core.drive(owner, self, base);
+    expect(show.mock.calls.map(([, title, description]) => [title, description])).toEqual([
+      ['即妙の陣', '味方全体のBP+[敵の行動済ユニット×1000]'],
+    ]);
+  } finally {
+    show.mockRestore();
+  }
   expect(self.currentBP).toBe(7000);
 });
 
