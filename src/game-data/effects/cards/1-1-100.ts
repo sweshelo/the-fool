@@ -25,7 +25,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner === owner.opponent && !unit.leaving,
-      'ダメージを与えあうユニットを選択'
+      'ダメージを与えあうユニットを選択してください'
     );
 
     // 先にダメージを受けた側も、受ける前のBPで反撃する。
