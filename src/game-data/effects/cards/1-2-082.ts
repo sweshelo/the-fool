@@ -9,16 +9,16 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit => unit.owner === stack.processing.owner.opponent && !unit.leaving && unit.lv <= 1,
+      unit => unit.owner === stack.processing.owner.opponent && unit.lv <= 1,
       stack.processing.owner
     ),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, 'ハードフレイム', 'レベル1以下の敵1体に8000ダメージ');
+    await System.show(stack, 'ハードフレイム', 'レベル1以下に8000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.lv <= 1,
+      unit => unit.owner === owner.opponent && unit.lv <= 1,
       '8000ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, stack.processing, target, 8000);

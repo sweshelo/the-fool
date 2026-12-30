@@ -10,9 +10,8 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.processing.owner.field.some(unit => unit.catalog.color === Color.GREEN),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '猛犬注意！', '味方全体の基本BP+3000\n全ユニットに3000ダメージ');
-    for (const unit of owner.field) {
+    for (const unit of stack.processing.owner.field) {
       Effect.modifyBP(stack, stack.processing, unit, 3000, { isBaseBP: true });
     }
     for (const unit of stack.core.players.flatMap(player => player.field))

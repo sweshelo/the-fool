@@ -10,11 +10,11 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '強さの代償', '2ライフダメージ\n敵1体に6000ダメージ');
+    await System.show(stack, '強さの代償', '2ライフダメージ\n6000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '6000ダメージを与えるユニットを選択してください'
     );
     Effect.modifyLife(stack, stack.processing, owner, -2);

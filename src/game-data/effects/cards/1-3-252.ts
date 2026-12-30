@@ -8,9 +8,8 @@ export const effects: CardEffects = {
   checkDrive: stack =>
     stack.source === stack.processing.owner && stack.processing.owner.opponent.field.length > 0,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '災厄の火蜂', 'ランダムな敵2体に5000ダメージ');
-    for (const unit of EffectHelper.random(owner.opponent.field, 2))
+    await System.show(stack, '災厄の火蜂', 'ランダムで2体に5000ダメージ');
+    for (const unit of EffectHelper.random(stack.processing.owner.opponent.field, 2))
       Effect.damage(stack, stack.processing, unit, 5000);
   },
 };

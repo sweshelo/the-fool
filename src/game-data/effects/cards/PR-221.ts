@@ -12,15 +12,22 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.processing.owner.opponent.field.some(unit => unit.lv <= stack.processing.lv),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    const lv = stack.processing.lv;
-    const damage = 1000 + lv * 2000;
-    await System.show(
-      stack,
-      'ブラッディ・レイン',
-      `敵のレベル${lv}以下のユニットに${damage}ダメージ`
+    const targets = stack.processing.owner.opponent.field.filter(
+      unit => unit.lv <= stack.processing.lv
     );
-    for (const unit of owner.opponent.field.filter(unit => unit.lv <= lv))
-      Effect.damage(stack, stack.processing, unit, damage);
+    switch (stack.processing.lv) {
+      case 1:
+        await System.show(stack, 'ブラッディ・レイン', '敵全体のレベル1以下に3000ダメージ');
+        targets.forEach(unit => Effect.damage(stack, stack.processing, unit, 3000));
+        break;
+      case 2:
+        await System.show(stack, 'ブラッディ・レイン', '敵全体のレベル2以下に5000ダメージ');
+        targets.forEach(unit => Effect.damage(stack, stack.processing, unit, 5000));
+        break;
+      case 3:
+        await System.show(stack, 'ブラッディ・レイン', '敵全体のレベル3以下に7000ダメージ');
+        targets.forEach(unit => Effect.damage(stack, stack.processing, unit, 7000));
+        break;
+    }
   },
 };
