@@ -12,18 +12,13 @@ export const effects: CardEffects = {
     const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
 
-    switch (stack.target.catalog.cost) {
-      case 0:
-      case 1:
-      case 2:
-        await System.show(stack, 'ジャックポット', '相手はカードを1枚引く');
-        EffectTemplate.draw(owner.opponent, stack.core);
-        break;
-      default:
-        await System.show(stack, 'ジャックポット', 'カードを2枚引く');
-        EffectTemplate.draw(owner, stack.core);
-        EffectTemplate.draw(owner, stack.core);
-        break;
+    if (stack.target.catalog.cost <= 2) {
+      await System.show(stack, 'ジャックポット', '相手はカードを1枚引く');
+      EffectTemplate.draw(owner.opponent, stack.core);
+    } else {
+      await System.show(stack, 'ジャックポット', 'カードを2枚引く');
+      EffectTemplate.draw(owner, stack.core);
+      EffectTemplate.draw(owner, stack.core);
     }
   },
 };
