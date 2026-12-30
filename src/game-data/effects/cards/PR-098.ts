@@ -11,11 +11,24 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner && stack.processing.owner.deck.length > 0,
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    const rate = stack.processing.lv === 3 ? 200 : 100;
-    await System.show(stack, '大自然の仲間達', `味方全体の基本BP+[デッキ枚数×${rate}]`);
-    const value = owner.deck.length * rate;
-    for (const unit of owner.field) {
-      Effect.modifyBP(stack, stack.processing, unit, value, { isBaseBP: true });
+    switch (stack.processing.lv) {
+      case 1:
+      case 2:
+        await System.show(stack, '大自然の仲間達', '味方全体の基本BP+[デッキ枚数×100]');
+        for (const unit of owner.field) {
+          Effect.modifyBP(stack, stack.processing, unit, owner.deck.length * 100, {
+            isBaseBP: true,
+          });
+        }
+        break;
+      case 3:
+        await System.show(stack, '大自然の仲間達', '味方全体の基本BP+[デッキ枚数×200]');
+        for (const unit of owner.field) {
+          Effect.modifyBP(stack, stack.processing, unit, owner.deck.length * 200, {
+            isBaseBP: true,
+          });
+        }
+        break;
     }
   },
 };

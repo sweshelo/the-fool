@@ -12,9 +12,8 @@ export const effects: CardEffects = {
     stack.target.catalog.cost <= 1 &&
     stack.processing.owner.field.some(unit => unit.catalog.cost >= 2),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '漢の憩い場', '味方のコスト2以上のユニットのBP+3000');
-    for (const unit of owner.field.filter(unit => unit.catalog.cost >= 2)) {
+    await System.show(stack, '漢の憩い場', 'コスト2以上のユニットのBP+3000');
+    for (const unit of stack.processing.owner.field.filter(unit => unit.catalog.cost >= 2)) {
       Effect.modifyBP(stack, stack.processing, unit, 3000, { event: 'turnEnd', count: 1 });
     }
   },
