@@ -21,11 +21,10 @@ export const effects: CardEffects = {
   },
 
   onBattle: async (stack: StackWithCard<Unit>) => {
-    const owner = stack.processing.owner;
     const battle = EffectHelper.battleUnits(stack);
-    const purple = owner.purple ?? 0;
+    const purple = stack.processing.owner.purple ?? 0;
     if (!battle?.own.catalog.species?.includes('侍') || !purple) return;
-    await System.show(stack, '紫影陣', '戦闘中の味方の基本BP+[紫ゲージ×500]');
+    await System.show(stack, '紫影陣', '基本BP+[紫ゲージ×500]');
     Effect.modifyBP(stack, stack.processing, battle.own, purple * 500, { isBaseBP: true });
   },
 };

@@ -10,9 +10,9 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if ((owner.purple ?? 0) < 1) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.lv >= 2;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '月夜の誘惑', 'レベル2以上の敵1体を破壊\n紫ゲージ-1');
+    await System.show(stack, '月夜の誘惑', 'レベル2以上のユニットを破壊\n紫ゲージ-1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

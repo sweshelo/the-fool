@@ -14,7 +14,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '消滅効果耐性＆ダークウォーク',
-      '【消滅効果耐性】を得る\n紫ゲージ3以上でBP+2000と【不屈】'
+      '対戦相手の効果によって消滅しない\n紫ゲージが3以上の場合BP+2000\n【不屈】を得る'
     );
     Effect.keyword(stack, self, self, '消滅効果耐性');
   },

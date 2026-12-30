@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if ((owner.purple ?? 0) < 3 || !owner.opponent.field.length) return;
-    await System.show(stack, '魔炎弾', 'ランダムな敵3体に5000ダメージ\n紫ゲージ-3');
+    await System.show(stack, '魔炎弾', 'ランダムで3体に5000ダメージ\n紫ゲージ-3');
     for (const unit of EffectHelper.random(owner.opponent.field, 3))
       Effect.damage(stack, self, unit, 5000);
     await Effect.modifyPurple(stack, self, owner, -3);
@@ -29,8 +29,7 @@ export const effects: CardEffects = {
 
   onTurnEnd: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if (stack.source !== owner) return;
+    if (stack.source !== self.owner) return;
     await System.show(stack, '竜魔人の覚醒', '基本BP+2000');
     Effect.modifyBP(stack, self, self, 2000, { isBaseBP: true });
   },

@@ -20,9 +20,8 @@ export const effects: CardEffects = {
 
   onWinSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, '腐界に響く雄叫び', '紫ゲージ+1');
-    await Effect.modifyPurple(stack, self, owner, 1);
+    await Effect.modifyPurple(stack, self, self.owner, 1);
   },
 };

@@ -10,14 +10,13 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '不屈', '【不屈】を得る');
+    await System.show(stack, '不屈', 'ターン終了時に行動権を回復');
     Effect.keyword(stack, self, self, '不屈');
   },
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if ((owner.purple ?? 0) < 2) return;
+    if ((self.owner.purple ?? 0) < 2) return;
     await System.show(stack, '猛き衝動', 'BP+2000\n【貫通】を得る');
     Effect.modifyBP(stack, self, self, 2000, { event: 'turnEnd', count: 1 });
     Effect.keyword(stack, self, self, '貫通', { event: 'turnEnd', count: 1 });

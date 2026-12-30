@@ -10,7 +10,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '不屈', '【不屈】を得る');
+    await System.show(stack, '不屈', 'ターン終了時に行動権を回復');
     Effect.keyword(stack, self, self, '不屈');
   },
 
@@ -20,7 +20,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle || battle.own.currentBP >= battle.opponent.currentBP || (owner.purple ?? 0) < 2)
       return;
-    await System.show(stack, '姉御肌', '戦闘中の敵を破壊\n紫ゲージ-2');
+    await System.show(stack, '姉御肌', '戦闘中の相手ユニットを破壊\n紫ゲージ-2');
     Effect.break(stack, self, battle.opponent);
     await Effect.modifyPurple(stack, self, owner, -2);
   },
