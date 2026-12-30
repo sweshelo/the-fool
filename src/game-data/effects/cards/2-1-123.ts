@@ -11,13 +11,12 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const purple = owner.purple ?? 0;
     if (!purple) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '切り捨て御免', '敵1体に[紫ゲージ×1000]ダメージ');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '切り捨て御免', '[紫ゲージ×1000]ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, purple * 1000);

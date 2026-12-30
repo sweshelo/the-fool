@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '豊作祈願',
-      '紫ゲージ+1\nお互いのトリガーゾーンのカードをランダムで1枚破壊\n自分のカードを破壊した場合さらに紫ゲージ+1'
+      '紫ゲージ+1\nお互いのトリガーゾーンからランダムで1枚破壊\n自分のカードを破壊した場合追加で紫ゲージ+1'
     );
     await Effect.modifyPurple(stack, self, owner, 1);
     const [own] = EffectHelper.random(owner.trigger);

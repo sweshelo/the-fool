@@ -27,13 +27,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const purple = owner.purple ?? 0;
-    if (
-      !purple ||
-      !(stack.target instanceof Unit) ||
-      stack.target.owner !== owner ||
-      EffectHelper.presence(stack, stack.target) !== 'leaving'
-    )
-      return;
+    if (!purple || !(stack.target instanceof Unit) || stack.target.owner !== owner) return;
     await System.show(stack, '魂魄継承', '味方全体の基本BP+[紫ゲージ×100]');
     for (const unit of owner.field)
       Effect.modifyBP(stack, self, unit, purple * 100, { isBaseBP: true });

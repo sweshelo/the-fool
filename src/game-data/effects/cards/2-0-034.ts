@@ -10,13 +10,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if ((owner.purple ?? 0) < 1) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '空間迷宮', '敵1体を手札に戻す\n紫ゲージ-1');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '空間迷宮', 'ユニットを手札に戻す\n紫ゲージ-1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '手札に戻すユニットを選択してください'
     );
     Effect.bounce(stack, self, target, 'hand');

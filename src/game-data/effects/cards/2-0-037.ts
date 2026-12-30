@@ -10,9 +10,9 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner && unit.active;
+    const filter = (unit: Unit) => unit.owner === owner && unit.active;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '激情の音色', '味方1体の基本BP+1000\n行動権を消費\n紫ゲージ+1');
+    await System.show(stack, '激情の音色', '基本BP+1000\n行動権を消費\n紫ゲージ+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

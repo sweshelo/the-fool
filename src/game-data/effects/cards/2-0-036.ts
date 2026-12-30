@@ -14,23 +14,31 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const bonus = owner.opponent.field.some(unit => unit.lv >= 2);
-    await System.show(stack, '歌舞伎閻舞', bonus ? '紫ゲージ+2' : '紫ゲージ+1');
-    await Effect.modifyPurple(stack, self, owner, 1);
-    if (bonus) await Effect.modifyPurple(stack, self, owner, 1);
+    await EffectHelper.combine(stack, [
+      {
+        title: '歌舞伎閻舞',
+        description: '紫ゲージ+1',
+        effect: () => Effect.modifyPurple(stack, self, owner, 1),
+      },
+      {
+        title: '歌舞伎閻舞',
+        description: '追加で紫ゲージ+1',
+        condition: owner.opponent.field.some(unit => unit.lv >= 2),
+        effect: () => Effect.modifyPurple(stack, self, owner, 1),
+      },
+    ]);
   },
 
   onPlayerAttack: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.target !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, 'カウンター・クロック', 'ユニット1体のレベル+1');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'all', owner)) return;
+    await System.show(stack, 'カウンター・クロック', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'all',
       'レベルを上げるユニットを選択してください'
     );
     Effect.clock(stack, self, target, 1);
@@ -38,9 +46,8 @@ export const effects: CardEffects = {
 
   onClockupSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, '大見得斬り', '紫ゲージ+1');
-    await Effect.modifyPurple(stack, self, owner, 1);
+    await Effect.modifyPurple(stack, self, self.owner, 1);
   },
 };

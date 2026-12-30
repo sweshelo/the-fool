@@ -14,7 +14,11 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '貫通＆固着＆破壊効果耐性', '【貫通】【固着】【破壊効果耐性】を得る');
+    await System.show(
+      stack,
+      '貫通＆固着＆破壊効果耐性',
+      'ブロックを貫通してプレイヤーにダメージを与える\n手札に戻らない\n対戦相手の効果によって破壊されない'
+    );
     Effect.keyword(stack, self, self, '貫通');
     Effect.keyword(stack, self, self, '固着');
     Effect.keyword(stack, self, self, '破壊効果耐性');
