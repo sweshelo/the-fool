@@ -2,7 +2,10 @@ import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
+// 1-1-100 早撃ち勝負
 export const effects: CardEffects = {
+  // ■早撃ち勝負
+  // あなたのユニットがフィールドに出た時、対戦相手のユニットを1体選ぶ。それらはお互いのユニットに等しいBPダメージを与えあう。
   checkDrive: stack => {
     const owner = stack.processing.owner;
     return (

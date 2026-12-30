@@ -1,4 +1,6 @@
 import type { CardEffects } from '../schema/types';
 
-// ガンスネークは効果を持たないユニット
-export const effects: CardEffects = {};
+// 1-1-075 ガンスネーク
+export const effects: CardEffects = {
+  // 効果テキストなし
+};

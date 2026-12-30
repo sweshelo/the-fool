@@ -2,7 +2,10 @@ import { Effect, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { battleUnits } from './shared/battle';
 
+// 1-0-074 英雄の剣
 export const effects: CardEffects = {
+  // ■英雄の剣
+  // あなたのユニットが戦闘した時、ターン終了時までそれのBPを+2000する。
   checkBattle: stack => !!battleUnits(stack),
   onBattle: async (stack: StackWithCard) => {
     const battle = battleUnits(stack);

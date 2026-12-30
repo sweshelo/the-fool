@@ -1,4 +1,6 @@
 import type { CardEffects } from '../schema/types';
 
-// ダーティークローは効果を持たないユニット
-export const effects: CardEffects = {};
+// 1-1-002 ダーティークロー
+export const effects: CardEffects = {
+  // 効果テキストなし
+};
