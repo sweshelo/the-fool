@@ -8,9 +8,8 @@ export const effects: CardEffects = {
   checkTurnStart: stack =>
     stack.source === stack.processing.owner && stack.processing.owner.field.length === 1,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ソロ活動', '基本BP+3000\n【不屈】を与える');
-    const [unit] = owner.field;
+    const [unit] = stack.processing.owner.field;
     if (!unit) return;
     Effect.modifyBP(stack, stack.processing, unit, 3000, { isBaseBP: true });
     Effect.keyword(stack, stack.processing, unit, '不屈');

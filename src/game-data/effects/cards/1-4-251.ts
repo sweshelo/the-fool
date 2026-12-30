@@ -13,17 +13,16 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '戦慄の赤い眼',
-      '味方1体を破壊\nそのBP以下の敵全体に【防御禁止】を与える'
+      '自ユニットを破壊\n破壊したユニットのBP以下の敵全体に【防御禁止】を与える'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '破壊するユニットを選択してください'
     );
-    const bp = target.currentBP;
     Effect.break(stack, stack.processing, target);
-    for (const unit of owner.opponent.field.filter(unit => unit.currentBP <= bp))
+    for (const unit of owner.opponent.field.filter(unit => unit.currentBP <= target.currentBP))
       Effect.keyword(stack, stack.processing, unit, '防御禁止', { event: 'turnEnd', count: 1 });
   },
 };

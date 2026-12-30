@@ -9,9 +9,8 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.processing.owner.opponent.field.some(unit => unit.currentBP > 3000),
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '安らぎの炎', '敵全体にBP3000になるようダメージ');
-    for (const unit of owner.opponent.field.filter(unit => unit.currentBP > 3000))
+    for (const unit of stack.processing.owner.opponent.field.filter(unit => unit.currentBP > 3000))
       Effect.damage(stack, stack.processing, unit, unit.currentBP - 3000);
   },
 };

@@ -9,8 +9,7 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit =>
-        unit.owner === stack.processing.owner.opponent && !unit.leaving && unit.currentBP >= 8000,
+      unit => unit.owner === stack.processing.owner.opponent && unit.currentBP >= 8000,
       stack.processing.owner
     ),
   onTurnStart: async (stack: StackWithCard) => {
@@ -18,12 +17,12 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'ホワイトアウト',
-      'BP8000以上の敵1体を破壊\nインターセプトカードを1枚引く'
+      'BP8000以上のユニットを破壊\nインターセプトカードを1枚引く'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.currentBP >= 8000,
+      unit => unit.owner === owner.opponent && unit.currentBP >= 8000,
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, stack.processing, target);

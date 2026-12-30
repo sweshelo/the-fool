@@ -12,9 +12,8 @@ export const effects: CardEffects = {
       .flatMap(player => player.field)
       .filter(unit => unit.catalog.color === Color.YELLOW).length >= 4,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '黄金色の世界', '味方全体に【加護】と【次元干渉／コスト3】を与える');
-    for (const unit of owner.field) {
+    for (const unit of stack.processing.owner.field) {
       Effect.keyword(stack, stack.processing, unit, '加護');
       Effect.keyword(stack, stack.processing, unit, '次元干渉', { cost: 3 });
     }
