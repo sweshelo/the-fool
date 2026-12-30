@@ -13,14 +13,13 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     switch (stack.target.lv) {
       case 1:
       case 2:
         await System.show(stack, '封札の煌浄光', '【呪縛】を与える\nトリガーカードを1枚引く');
         Effect.keyword(stack, stack.processing, stack.target, '呪縛');
-        EffectTemplate.reinforcements(stack, owner, { type: ['trigger'] });
+        EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['trigger'] });
         break;
       case 3:
         await System.show(stack, '封札の煌浄光', 'ユニットを消滅');

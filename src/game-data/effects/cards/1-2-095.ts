@@ -11,10 +11,9 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
-    await System.show(stack, 'ポイズンリーフ', '基本BP-2000\n相手のCP-1');
+    await System.show(stack, 'ポイズンリーフ', '基本BP-2000\n対戦相手のCP-1');
     Effect.modifyBP(stack, stack.processing, stack.target, -2000, { isBaseBP: true });
-    Effect.modifyCP(stack, stack.processing, owner.opponent, -1);
+    Effect.modifyCP(stack, stack.processing, stack.processing.owner.opponent, -1);
   },
 };

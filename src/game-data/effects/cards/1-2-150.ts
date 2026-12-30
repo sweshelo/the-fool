@@ -13,7 +13,6 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     switch (stack.target.lv) {
       case 1:
@@ -28,7 +27,7 @@ export const effects: CardEffects = {
       case 3:
         await System.show(stack, '封札の聖王具', '基本BP-8000\nカードを1枚引く');
         Effect.modifyBP(stack, stack.processing, stack.target, -8000, { isBaseBP: true });
-        EffectTemplate.draw(owner, stack.core);
+        EffectTemplate.draw(stack.processing.owner, stack.core);
         break;
     }
   },

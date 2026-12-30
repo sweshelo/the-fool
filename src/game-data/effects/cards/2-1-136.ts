@@ -14,11 +14,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
-    await System.show(
-      stack,
-      '緊急措置',
-      '[手札枚数×1000]ダメージ\n破壊した場合は相手に1ライフダメージ'
-    );
+    await System.show(stack, '緊急措置', '[手札×1000]ダメージ\n破壊した場合1ライフダメージ');
     if (Effect.damage(stack, stack.processing, stack.target, owner.hand.length * 1000)) {
       Effect.modifyLife(stack, stack.processing, owner.opponent, -1);
     }

@@ -12,9 +12,9 @@ export const effects: CardEffects = {
     stack.target.lv >= 2 &&
     stack.processing.owner.opponent.hand.some(card => card instanceof Unit && card.lv >= 2),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ブルーホール', '相手は手札のレベル2以上のユニットカードを全て捨てる');
-    const cards = owner.opponent.hand.filter(card => card instanceof Unit && card.lv >= 2);
-    for (const card of cards) Effect.break(stack, stack.processing, card);
+    stack.processing.owner.opponent.hand
+      .filter(card => card instanceof Unit && card.lv >= 2)
+      .forEach(card => Effect.break(stack, stack.processing, card));
   },
 };
