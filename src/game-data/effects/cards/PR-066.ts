@@ -14,7 +14,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '基本BPを上げるユニットを選択'
+      '基本BPを上げるユニットを選択してください'
     );
     Effect.modifyBP(stack, self, target, 2000, { isBaseBP: true });
     Effect.modifyBP(stack, self, self, -1000, { isBaseBP: true });

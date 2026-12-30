@@ -24,7 +24,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'owns',
-      '行動権を残すユニットを選択'
+      '行動権を残すユニットを選択してください'
     );
 
     // それ以外の全てのユニットの行動権を消費

@@ -27,7 +27,7 @@ export const effects = {
       stack,
       owner,
       'opponents',
-      '10000ダメージを与えるユニットを選択',
+      '10000ダメージを与えるユニットを選択してください',
       1
     );
     Effect.damage(stack, stack.processing, target, 10000);

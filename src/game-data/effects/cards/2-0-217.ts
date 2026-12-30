@@ -12,7 +12,12 @@ export const effects: CardEffects = {
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
     await System.show(stack, 'これが小物の生き様よ！', '自身以外の味方1体を破壊\n紫ゲージ+2');
-    const [target] = await EffectHelper.pickUnit(stack, owner, filter, '破壊するユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '破壊するユニットを選択してください'
+    );
     Effect.break(stack, self, target);
     if (target.leaving?.destination === 'trash') await Effect.modifyPurple(stack, self, owner, 2);
   },

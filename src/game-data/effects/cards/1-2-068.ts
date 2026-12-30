@@ -28,7 +28,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      '消滅させるユニットを選択',
+      '消滅させるユニットを選択してください',
       maxCount
     );
 

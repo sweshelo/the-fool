@@ -9,7 +9,7 @@ export const effects = {
         stack,
         stack.processing.owner,
         stack.processing.owner.hand,
-        '消滅させるカードを選択して下さい'
+        '消滅させるカードを選択してください'
       );
       Effect.delete(stack, stack.processing, target);
       EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['trigger'] });
@@ -23,7 +23,7 @@ export const effects = {
         stack,
         stack.processing.owner,
         'owns',
-        '対象を選択して下さい'
+        '対象を選択してください'
       );
       Effect.modifyBP(stack, stack.processing, target, 2000, { isBaseBP: true });
       Effect.keyword(stack, stack.processing, target, '加護');

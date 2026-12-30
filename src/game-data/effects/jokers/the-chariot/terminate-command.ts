@@ -14,7 +14,13 @@ export const effects: CardEffects = {
     await System.show(stack, 'ターミネートコマンド', '【貫通】付与\n基本BP+2000');
 
     // 自分のユニットを2体まで選ぶ
-    const targets = await EffectHelper.pickUnit(stack, owner, 'owns', '強化するユニットを選択', 2);
+    const targets = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'owns',
+      '強化するユニットを選択してください',
+      2
+    );
 
     // 選んだユニットに【貫通】を与え、基本BPを+2000する
     targets.forEach(unit => {

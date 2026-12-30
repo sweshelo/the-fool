@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       opponent.trash,
-      '対戦相手の手札に加えるカードを選択',
+      '対戦相手の手札に加えるカードを選択してください',
       2
     );
 

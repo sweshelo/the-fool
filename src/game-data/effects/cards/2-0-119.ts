@@ -23,7 +23,7 @@ const effect = async (stack: StackWithCard<Unit>): Promise<void> => {
       stack,
       stack.processing.owner,
       targetsFilter,
-      '基本BPを下げるユニットを選択'
+      '基本BPを下げるユニットを選択してください'
     );
 
     Effect.modifyBP(stack, stack.processing, target, -bpReduction, { isBaseBP: true });

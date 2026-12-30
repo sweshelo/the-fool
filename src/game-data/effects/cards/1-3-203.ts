@@ -29,7 +29,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '【防御禁止】を与えるユニットを選択'
+        '【防御禁止】を与えるユニットを選択してください'
       );
       Effect.keyword(stack, stack.processing, target, '防御禁止');
     }

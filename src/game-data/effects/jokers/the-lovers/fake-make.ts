@@ -20,7 +20,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.hand,
-      'コピーするカードを選択'
+      'コピーするカードを選択してください'
     );
 
     // 選んだカードを手札に作成する（コピー）

@@ -29,7 +29,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '基本BPを-5000するユニットを選択'
+        '基本BPを-5000するユニットを選択してください'
       );
 
       // BPを-5000

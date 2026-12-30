@@ -18,7 +18,7 @@ export const effects = {
       stack,
       stack.processing.owner,
       stack.processing.owner.opponent.trash,
-      '消滅させるカードを選択して下さい',
+      '消滅させるカードを選択してください',
       3
     );
     targets.forEach(card => Effect.delete(stack, stack.processing, card));

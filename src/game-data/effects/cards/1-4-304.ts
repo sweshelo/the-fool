@@ -28,7 +28,7 @@ const effect = async (stack: StackWithCard<Unit>) => {
           stack,
           owner,
           owner.hand,
-          '捨てるカードを選択',
+          '捨てるカードを選択してください',
           1
         );
 
@@ -95,7 +95,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      'ダメージを与えるユニットを選択'
+      'ダメージを与えるユニットを選択してください'
     );
 
     // 2000ダメージを与える

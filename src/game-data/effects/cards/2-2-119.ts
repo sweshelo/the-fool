@@ -27,7 +27,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           'opponents',
-          '【強制防御】を与えるユニットを選択して下さい'
+          '【強制防御】を与えるユニットを選択してください'
         );
 
         // 選んだユニットに【強制防御】を与える

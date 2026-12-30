@@ -20,7 +20,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      'レベルを上げるユニットを選択',
+      'レベルを上げるユニットを選択してください',
       2
     );
 

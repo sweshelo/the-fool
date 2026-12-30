@@ -46,7 +46,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          '基本BPを下げるユニットを選択して下さい'
+          '基本BPを下げるユニットを選択してください'
         );
         Effect.modifyBP(
           stack,

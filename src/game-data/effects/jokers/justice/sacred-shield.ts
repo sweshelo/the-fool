@@ -21,7 +21,12 @@ export const effects: CardEffects = {
 
     // 自分のユニットを1体選ぶ
     const filter = (unit: Unit) => unit.owner.id === stack.processing.owner.id;
-    const [target] = await EffectHelper.pickUnit(stack, owner, filter, '強化するユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '強化するユニットを選択してください'
+    );
 
     // 基本BPを+2000する
     Effect.modifyBP(stack, stack.processing, target, 2000, { isBaseBP: true });

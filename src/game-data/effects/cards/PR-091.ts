@@ -22,7 +22,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          'ダメージを与えるユニットを選択',
+          'ダメージを与えるユニットを選択してください',
           1
         );
         Effect.damage(stack, stack.processing, target, damage, 'effect');

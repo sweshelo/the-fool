@@ -28,7 +28,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '行動権を消費するユニットを選択'
+      '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, stack.processing, target, false);
   },
@@ -50,7 +50,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '【呪縛】を付与するユニットを選択'
+      '【呪縛】を付与するユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '呪縛');
   },

@@ -10,7 +10,7 @@ const onLost = async (stack: StackWithCard<Unit>) => {
       stack,
       stack.processing.owner,
       filter,
-      'ダメージを与えるユニットを選択して下さい'
+      'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, stack.processing, target, 3000);
   }

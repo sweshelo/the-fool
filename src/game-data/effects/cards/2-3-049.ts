@@ -20,7 +20,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          '対象を選択して下さい'
+          '対象を選択してください'
         );
         Effect.keyword(stack, stack.processing, target, '呪縛');
         break;
@@ -31,7 +31,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          '対象を選択して下さい'
+          '対象を選択してください'
         );
         Effect.keyword(stack, stack.processing, target, '呪縛');
         Effect.activate(stack, stack.processing, target, false);
@@ -43,7 +43,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          '対象を選択して下さい'
+          '対象を選択してください'
         );
         Effect.delete(stack, stack.processing, target);
         break;

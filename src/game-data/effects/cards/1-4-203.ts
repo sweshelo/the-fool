@@ -24,7 +24,7 @@ const activateHousenkaNoMai = async (
     stack,
     owner,
     filter,
-    'ダメージを与えるユニットを選択'
+    'ダメージを与えるユニットを選択してください'
   );
 
   if (!selectedUnit) {

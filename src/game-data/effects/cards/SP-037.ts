@@ -17,7 +17,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             'owns',
-            '行動権を回復するユニットを選んでください',
+            '行動権を回復するユニットを選択してください',
             1
           )
         : [];
@@ -27,7 +27,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             'opponents',
-            '行動権を消費するユニットを選んでください',
+            '行動権を消費するユニットを選択してください',
             1
           )
         : [];

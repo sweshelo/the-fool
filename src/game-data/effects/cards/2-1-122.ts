@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【防御禁止】を与えるユニットを選択'
+      '【防御禁止】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '防御禁止', { event: 'turnEnd', count: 1 });
     await Effect.modifyPurple(stack, self, owner, -1);

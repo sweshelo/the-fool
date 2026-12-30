@@ -20,7 +20,12 @@ export const effects: CardEffects = {
     await System.show(stack, 'スターライト', '手札に戻す');
 
     // 対戦相手のコスト5以下のユニットを1体選ぶ
-    const [target] = await EffectHelper.pickUnit(stack, owner, filter, '手札に戻すユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '手札に戻すユニットを選択してください'
+    );
 
     // 手札に戻す
     Effect.bounce(stack, stack.processing, target, 'hand');

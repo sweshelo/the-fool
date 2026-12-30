@@ -25,7 +25,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.hand,
-      'コストを-1するカードを選択'
+      'コストを-1するカードを選択してください'
     );
 
     // コストを-1する

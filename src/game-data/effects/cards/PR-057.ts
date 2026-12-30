@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.deck,
-      '手札に加えるカードを選択',
+      '手札に加えるカードを選択してください',
       Math.min(owner.deck.length, 2)
     );
     cards.forEach(card => Effect.move(stack, stack.processing, card, 'hand'));

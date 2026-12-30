@@ -16,7 +16,7 @@ async function driveEffect(stack: StackWithCard): Promise<void> {
       stack,
       owner,
       filter,
-      '2000ダメージを与えるユニットを選択'
+      '2000ダメージを与えるユニットを選択してください'
     );
 
     if (target) {

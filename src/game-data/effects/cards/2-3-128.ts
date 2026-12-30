@@ -18,7 +18,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        '基本BPを減少するユニットを選択'
+        '基本BPを減少するユニットを選択してください'
       );
       Effect.modifyBP(stack, stack.processing, target, -stack.processing.bp - grow, {
         isBaseBP: true,

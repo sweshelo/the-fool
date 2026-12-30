@@ -45,7 +45,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          '手札に戻すユニットを選択して下さい'
+          '手札に戻すユニットを選択してください'
         );
         Effect.modifyCP(stack, stack.processing, stack.processing.owner, -1);
         Effect.bounce(stack, stack.processing, target, 'hand');
@@ -58,7 +58,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'owns',
-          '【沈黙効果耐性】を与えるユニットを選択して下さい'
+          '【沈黙効果耐性】を与えるユニットを選択してください'
         );
         Effect.keyword(stack, stack.processing, target, '沈黙効果耐性');
         break;

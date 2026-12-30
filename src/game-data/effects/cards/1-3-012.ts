@@ -32,7 +32,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             filter,
-            '行動権を消費するユニットを選択'
+            '行動権を消費するユニットを選択してください'
           );
 
           if (target) {

@@ -16,7 +16,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      '破壊するユニットを選択して下さい'
+      '破壊するユニットを選択してください'
     );
     if (!target) return;
 
@@ -54,14 +54,14 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       undeadFilter,
-      '破壊するユニットを選択して下さい'
+      '破壊するユニットを選択してください'
     );
 
     const [opponentTarget] = await EffectHelper.pickUnit(
       stack,
       stack.processing.owner,
       opponentFilter,
-      '破壊するユニットを選択して下さい'
+      '破壊するユニットを選択してください'
     );
 
     if (undeadTarget) Effect.break(stack, stack.processing, undeadTarget, 'effect');

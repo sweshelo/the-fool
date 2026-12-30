@@ -13,7 +13,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.hand,
-      '捨てるカードを2枚選択',
+      '捨てるカードを2枚選択してください',
       2
     );
     if (cards.length !== 2) return;

@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       ownUnitsFilter,
-      '破壊するユニットを2体選択',
+      '破壊するユニットを2体選択してください',
       2
     );
 

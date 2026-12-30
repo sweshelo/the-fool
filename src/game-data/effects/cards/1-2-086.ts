@@ -24,7 +24,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       getYellowFilter(stack.processing),
-      '手札に戻すユニットを選択'
+      '手札に戻すユニットを選択してください'
     );
     [stack.target, target].forEach(unit => {
       if (unit instanceof Unit) Effect.bounce(stack, stack.processing, unit, 'hand');

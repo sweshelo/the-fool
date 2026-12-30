@@ -25,7 +25,12 @@ export class EffectTemplate {
     if (!EffectHelper.isUnitSelectable(stack.core, filter, self.owner)) return;
 
     await System.show(stack, 'ダメージブレイク', `行動済ユニットに${amount}ダメージ`);
-    const [target] = await EffectHelper.pickUnit(stack, self.owner, filter, '行動済ユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      self.owner,
+      filter,
+      '行動済ユニットを選択してください'
+    );
     Effect.damage(stack, self, target, amount);
   }
 
@@ -39,7 +44,7 @@ export class EffectTemplate {
       stack,
       self.owner,
       'opponents',
-      '行動権を消費するユニットを選択'
+      '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, self, target, false);
   }

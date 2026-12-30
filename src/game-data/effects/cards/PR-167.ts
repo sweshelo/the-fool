@@ -28,7 +28,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '【加護】を与えるユニットを1体選択して下さい'
+        '【加護】を与えるユニットを1体選択してください'
       );
 
       //【加護】を与える

@@ -32,7 +32,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         owner.hand,
-        '捨てるカードを選択して下さい'
+        '捨てるカードを選択してください'
       );
 
       // カードを捨てる

@@ -32,7 +32,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          'ライジングストーム'
+          '消滅させる行動済ユニットを選択してください'
         );
 
         // 機械ユニットのレベルを+1する
@@ -109,7 +109,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '【加護】を与えるユニットを選択して下さい',
+          '【加護】を与えるユニットを選択してください',
           2
         );
 

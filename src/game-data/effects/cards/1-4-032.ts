@@ -77,7 +77,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '基本BPを-3000するユニットを選択'
+          '基本BPを-3000するユニットを選択してください'
         );
 
         // 基本BPを-3000する

@@ -52,7 +52,7 @@ export const effects: CardEffects = {
             stack,
             stack.processing.owner,
             filter,
-            '手札に戻すユニットを選択',
+            '手札に戻すユニットを選択してください',
             2
           );
 

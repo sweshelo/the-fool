@@ -27,7 +27,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       candidates,
-      '【特殊召喚】するユニットを選択'
+      '【特殊召喚】するユニットを選択してください'
     );
 
     // 【特殊召喚】する

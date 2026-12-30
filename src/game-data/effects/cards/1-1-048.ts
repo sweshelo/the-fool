@@ -42,7 +42,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         'opponents',
-        '行動権を消費するユニットを選択'
+        '行動権を消費するユニットを選択してください'
       );
 
       // 行動権を消費

@@ -25,7 +25,7 @@ export const effects: CardEffects = {
               stack,
               owner,
               'opponents',
-              'レベルを+1するユニットを選択',
+              'レベルを+1するユニットを選択してください',
               2
             )
           ).forEach(unit => Effect.clock(stack, stack.processing, unit, 1));

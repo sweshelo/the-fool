@@ -25,7 +25,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           cards,
-          '手札に加えるカードを選択して下さい',
+          '手札に加えるカードを選択してください',
           1
         );
         if (selected) {

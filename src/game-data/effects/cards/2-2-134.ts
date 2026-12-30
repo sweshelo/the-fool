@@ -36,7 +36,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         triggerCards,
-        '手札に戻すカードを選択'
+        '手札に戻すカードを選択してください'
       );
 
       Effect.bounce(stack, stack.processing, selectedCard, 'hand');
@@ -48,7 +48,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         triggerCards,
-        '手札に戻すカードを選択'
+        '手札に戻すカードを選択してください'
       );
 
       Effect.bounce(stack, stack.processing, selectedCard, 'hand');

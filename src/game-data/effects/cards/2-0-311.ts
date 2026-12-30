@@ -30,7 +30,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      '行動権を消費するユニットを選んでください'
+      '行動権を消費するユニットを選択してください'
     );
 
     if (!target) return;

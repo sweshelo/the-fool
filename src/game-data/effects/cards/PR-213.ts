@@ -31,13 +31,13 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'owns',
-        '【狂戦士】【強制防御】を与えるユニットを選択'
+        '【狂戦士】【強制防御】を与えるユニットを選択してください'
       )),
       ...(await EffectHelper.pickUnit(
         stack,
         stack.processing.owner,
         'opponents',
-        '【狂戦士】【強制防御】を与えるユニットを選択'
+        '【狂戦士】【強制防御】を与えるユニットを選択してください'
       )),
     ].forEach(unit => {
       Effect.keyword(stack, stack.processing, unit, '強制防御');

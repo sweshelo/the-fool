@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.delete,
-      '手札に加えるカードを選択'
+      '手札に加えるカードを選択してください'
     );
 
     Effect.move(stack, stack.processing, selectedCard, 'hand');

@@ -49,7 +49,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         targetsFilter,
-        `破壊するレベル${targetLevel}以上のユニットを選択`
+        `破壊するレベル${targetLevel}以上のユニットを選択してください`
       );
 
       // Destroy it

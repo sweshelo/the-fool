@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【呪縛】を付与するユニットを選択'
+      '【呪縛】を付与するユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '呪縛');
   },

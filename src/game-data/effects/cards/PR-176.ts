@@ -22,14 +22,14 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'owns',
-        'ダメージを与えるユニットを選択して下さい'
+        'ダメージを与えるユニットを選択してください'
       );
 
       const [opponentTarget] = await EffectHelper.pickUnit(
         stack,
         stack.processing.owner,
         'opponents',
-        'ダメージを与えるユニットを選択して下さい'
+        'ダメージを与えるユニットを選択してください'
       );
 
       Effect.damage(stack, stack.processing, myTarget, 1000);
@@ -67,7 +67,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           handUnits,
-          'レベルを上げるユニットを選択',
+          'レベルを上げるユニットを選択してください',
           1
         );
         if (target instanceof Unit) {
@@ -82,7 +82,7 @@ export const effects: CardEffects = {
             stack,
             stack.processing.owner,
             'owns',
-            'レベルを上げるユニットを選択'
+            'レベルを上げるユニットを選択してください'
           );
           Effect.clock(stack, stack.processing, target, 1);
         }

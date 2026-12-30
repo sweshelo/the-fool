@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【スピードムーブ】を与えるユニットを選択'
+      '【スピードムーブ】を与えるユニットを選択してください'
     );
     Effect.speedMove(stack, target);
     await Effect.modifyPurple(stack, self, owner, -2);

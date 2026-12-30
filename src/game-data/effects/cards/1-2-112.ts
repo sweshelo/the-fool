@@ -25,7 +25,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '行動権を消費し【呪縛】を与えるユニットを選択'
+        '行動権を消費し【呪縛】を与えるユニットを選択してください'
       );
 
       if (target) {

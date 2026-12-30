@@ -43,7 +43,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         'opponents',
-        '消滅させるユニットを選択して下さい',
+        '消滅させるユニットを選択してください',
         1
       );
       if (target) {
