@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       processing.owner,
       unit => unit.owner === processing.owner && !unit.leaving,
-      '破壊する味方ユニットを2体選択',
+      '破壊する味方ユニットを2体選択してください',
       2
     );
     for (const ally of allies) Effect.break(stack, processing, ally);

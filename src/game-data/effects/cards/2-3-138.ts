@@ -20,7 +20,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner === owner.opponent && !unit.leaving,
-      '能力を与えるユニットを選択'
+      '能力を与えるユニットを選択してください'
     );
     const keywords: KeywordEffect[] = ['攻撃禁止', '進化禁止', '撤退禁止'];
     for (const keyword of keywords) {
