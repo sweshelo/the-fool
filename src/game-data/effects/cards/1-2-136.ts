@@ -12,12 +12,11 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, '黒影王の巨手', '味方1体を消滅\n戦闘相手のBP-4000');
-    const owner = stack.processing.owner;
+    await System.show(stack, '黒影王の巨手', '自ユニットを消滅\n戦闘中の相手ユニットのBP-4000');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner && !unit.leaving,
+      stack.processing.owner,
+      'owns',
       '消滅させるユニットを選択してください'
     );
     Effect.delete(stack, stack.processing, target);

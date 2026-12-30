@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, '阿鼻叫喚', '戦闘相手を破壊');
+    await System.show(stack, '阿鼻叫喚', '戦闘中の相手ユニットを破壊');
     Effect.break(stack, stack.processing, battle.opponent);
   },
 };

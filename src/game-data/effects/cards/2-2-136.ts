@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // あなたのユニットが戦闘した時、戦闘中のお互いのユニットに5000ダメージを与える。
   checkBattle: stack => !!EffectHelper.battleUnits(stack),
   onBattle: async (stack: StackWithCard) => {
-    await System.show(stack, 'レッドゾーン', '戦闘中の両ユニットに5000ダメージ');
+    await System.show(stack, 'レッドゾーン', '戦闘中のお互いのユニットに5000ダメージ');
     for (const unit of [stack.source, stack.target]) {
       if (unit instanceof Unit) Effect.damage(stack, stack.processing, unit, 5000);
     }

@@ -1,4 +1,4 @@
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // 2-1-040 スタン・ショック
@@ -11,13 +11,18 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    const blocking = battle.opponent === stack.target;
-    await System.show(
-      stack,
-      'スタン・ショック',
-      blocking ? '戦闘相手の行動権を消費\n【呪縛】を与える' : '戦闘相手の行動権を消費'
-    );
-    Effect.activate(stack, stack.processing, battle.opponent, false);
-    if (blocking) Effect.keyword(stack, stack.processing, battle.opponent, '呪縛');
+    await EffectHelper.combine(stack, [
+      {
+        title: 'スタン・ショック',
+        description: '戦闘中の相手ユニットの行動権を消費',
+        effect: () => Effect.activate(stack, stack.processing, battle.opponent, false),
+      },
+      {
+        title: 'スタン・ショック',
+        description: '【呪縛】を与える',
+        condition: battle.opponent === stack.target,
+        effect: () => Effect.keyword(stack, stack.processing, battle.opponent, '呪縛'),
+      },
+    ]);
   },
 };

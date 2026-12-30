@@ -14,7 +14,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, '神速の居合切り', '戦闘相手を破壊');
+    await System.show(stack, '神速の居合切り', '戦闘中の相手ユニットを破壊');
     Effect.break(stack, stack.processing, battle.opponent);
   },
 };

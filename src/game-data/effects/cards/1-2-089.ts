@@ -10,7 +10,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, 'クイックターン', '戦闘中の味方を手札に戻す');
+    await System.show(stack, 'クイックターン', '戦闘中の自ユニットを手札に戻す');
     Effect.bounce(stack, stack.processing, battle.own, 'hand');
   },
 };
