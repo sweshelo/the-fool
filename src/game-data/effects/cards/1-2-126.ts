@@ -1,7 +1,10 @@
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
+// 1-2-126 力の暴走
 export const effects: CardEffects = {
+  // ■力の暴走
+  // 対戦相手のターン開始時、お互いのユニットを1体ずつ選ぶ。それらのレベルを+1する。
   checkTurnStart: stack => {
     const owner = stack.processing.owner;
     return (

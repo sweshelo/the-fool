@@ -1,7 +1,10 @@
 import { Effect, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
+// 1-3-122 呪われた財宝
 export const effects: CardEffects = {
+  // ■呪われた財宝
+  // 対戦相手のターン終了時、あなたのフィールドにユニットが0体以下の場合、対戦相手の全てのユニットに【呪縛】を与える。
   checkTurnEnd: stack => {
     const owner = stack.processing.owner;
     return (

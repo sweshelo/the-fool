@@ -8,7 +8,10 @@ function beasts(stack: StackWithCard) {
   );
 }
 
+// 1-2-065 ファンシー・ワールド
 export const effects: CardEffects = {
+  // ■ファンシー・ワールド
+  // 対戦相手のターン開始時、フィールドにいる全てのユニットをお互いのプレイヤーのデッキから消滅させる。
   checkTurnStart: stack =>
     stack.source.id === stack.processing.owner.opponent.id &&
     stack.core.players.some(player => player.field.length > 0),
@@ -26,6 +29,7 @@ export const effects: CardEffects = {
     for (const card of targets) Effect.delete(stack, stack.processing, card);
   },
 
+  // あなたのユニットがフィールドに出た時、全ての【珍獣】ユニットを破壊する。
   checkDrive: stack => stack.source.id === stack.processing.owner.id && beasts(stack).length > 0,
   onDrive: async (stack: StackWithCard) => {
     await System.show(stack, 'ファンシー・ワールド', '全ての【珍獣】を破壊');
