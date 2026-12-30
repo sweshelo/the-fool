@@ -10,13 +10,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '静寂の槍衾', '敵1体に【沈黙】を与える');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '静寂の槍衾', '【沈黙】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '【沈黙】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '沈黙', { event: 'turnEnd', count: 1 });

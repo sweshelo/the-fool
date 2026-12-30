@@ -12,22 +12,22 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '不滅', '【不滅】を得る');
+    await System.show(stack, '不滅', 'ダメージを受けない');
     Effect.keyword(stack, self, self, '不滅');
   },
 
   onAttack: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
 
-    if (stack.source !== owner.opponent) return;
-    const active = self.active;
-    if (Math.random() >= (active ? 0.8 : 0.1)) return;
-    await System.show(
-      stack,
-      active ? '攻撃回避' : '捕縛行動',
-      active ? '行動権を消費' : '行動権を回復'
-    );
-    Effect.activate(stack, self, self, !active);
+    if (stack.source !== self.owner.opponent) return;
+    if (self.active) {
+      if (Math.random() >= 0.8) return;
+      await System.show(stack, '攻撃回避', '行動権を消費');
+      Effect.activate(stack, self, self, false);
+    } else {
+      if (Math.random() >= 0.1) return;
+      await System.show(stack, '捕縛行動', '行動権を回復');
+      Effect.activate(stack, self, self, true);
+    }
   },
 };

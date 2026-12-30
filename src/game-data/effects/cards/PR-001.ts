@@ -10,35 +10,31 @@ export const effects: CardEffects = {
   // このユニットがアタックした時、対戦相手のユニットを1体選ぶ。それに4000ダメージを与える。
   // このユニットが破壊された時、あなたのユニットを1体選ぶ。それに【スピードムーブ】を与える。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
-
     await System.show(stack, 'スピードムーブ', '行動制限の影響を受けない');
-    Effect.speedMove(stack, self);
+    Effect.speedMove(stack, stack.processing);
   },
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
     await System.show(stack, '執行官の裁き', '4000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '4000ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, 4000);
   },
 
   onBreakSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
-    const owner = self.owner;
+    const owner = stack.processing.owner;
 
     const filter = (unit: Unit) => !unit.leaving && unit.owner === owner;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '執行官の裁き', '味方1体に【スピードムーブ】を与える');
+    await System.show(stack, '執行官の裁き', '【スピードムーブ】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

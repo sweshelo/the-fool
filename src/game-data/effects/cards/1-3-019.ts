@@ -9,8 +9,7 @@ export const effects: CardEffects = {
   // このユニットがフィールドに出た時、あなたはインターセプトカードを1枚引く。
   // このユニットがプレイヤーアタックに成功した時、対戦相手のレベル2以上のユニットを1体選ぶ。それを破壊する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
-    const owner = self.owner;
+    const owner = stack.processing.owner;
     if (owner.opponent.hand.length > 2) return;
     await System.show(stack, '妖艶なささやき', 'インターセプトカードを1枚引く');
     EffectTemplate.reinforcements(stack, owner, { type: ['intercept'] });
@@ -20,9 +19,9 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (owner.opponent.hand.length > 2) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.lv >= 2;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '妖艶なささやき', 'レベル2以上の敵1体を破壊');
+    await System.show(stack, '妖艶なささやき', 'レベル2以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

@@ -15,16 +15,19 @@ export const effects: CardEffects = {
       !stack.source.catalog.species?.includes('忍者')
     )
       return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
     await System.show(stack, '忍法・風魔手裏剣', '[【忍者】×1000]ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       'ダメージを与えるユニットを選択してください'
     );
-    const count = owner.field.filter(unit => unit.catalog.species?.includes('忍者')).length;
-    Effect.damage(stack, self, target, count * 1000);
+    Effect.damage(
+      stack,
+      self,
+      target,
+      owner.field.filter(unit => unit.catalog.species?.includes('忍者')).length * 1000
+    );
   },
 };

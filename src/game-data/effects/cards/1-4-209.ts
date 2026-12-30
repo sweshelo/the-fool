@@ -17,13 +17,12 @@ export const effects: CardEffects = {
       !stack.target.catalog.species?.includes('昆虫')
     )
       return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, 'ターボドレイン', '敵1体と自身の行動権を消費');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, 'ターボドレイン', '相手ユニットと自身の行動権を消費');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, self, target, false);

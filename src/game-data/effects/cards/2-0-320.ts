@@ -1,5 +1,5 @@
 import type { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // 2-0-320 アイラ・ブラン
@@ -10,16 +10,26 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (owner.field.filter(unit => unit.catalog.species?.includes('天使')).length < 3) return;
-    await System.show(stack, 'あ～そぼっ♪', 'CP+1\n味方1体の基本BP+3000');
-    Effect.modifyCP(stack, self, owner, 1);
-    if (!EffectHelper.isUnitSelectable(stack.core, 'owns', owner)) return;
-    const [target] = await EffectHelper.pickUnit(
-      stack,
-      owner,
-      unit => unit.owner === owner && !unit.leaving,
-      '基本BPを+3000するユニットを選択してください'
-    );
-
-    Effect.modifyBP(stack, self, target, 3000, { isBaseBP: true });
+    await EffectHelper.combine(stack, [
+      {
+        title: 'あ～そぼっ♪',
+        description: 'CP+1',
+        effect: () => Effect.modifyCP(stack, self, owner, 1),
+      },
+      {
+        title: 'あ～そぼっ♪',
+        description: '基本BP+3000',
+        condition: EffectHelper.isUnitSelectable(stack.core, 'owns', owner),
+        effect: async () => {
+          const [target] = await EffectHelper.pickUnit(
+            stack,
+            owner,
+            'owns',
+            '基本BPを+3000するユニットを選択してください'
+          );
+          Effect.modifyBP(stack, self, target, 3000, { isBaseBP: true });
+        },
+      },
+    ]);
   },
 };

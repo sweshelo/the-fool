@@ -11,7 +11,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '狂戦士', '【狂戦士】を得る');
+    await System.show(stack, '狂戦士', 'ターン開始時に強制的にアタックする');
     Effect.keyword(stack, self, self, '狂戦士');
   },
 
@@ -19,13 +19,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
     await System.show(stack, '流浪のガンマン', '2000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '2000ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, 2000);
