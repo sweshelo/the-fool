@@ -129,7 +129,7 @@ for (const id of ['2-0-065', '2-0-370', '2-0-147', '2-0-149', '2-2-148']) {
   });
 }
 test('毒の煙霧は味方の攻撃時にレベル2以上の敵を破壊して1枚引く', async () => {
-  const { owner, own, opponent, other, resolve } = setupIntercept('2-0-068', '2-0-031', '1-0-009');
+  const { owner, own, opponent, other, resolve } = setupIntercept('2-0-068', '2-0-029', '1-0-009');
   owner.purple = 3;
   owner.deck.push(createUnit(owner));
   await resolve('attack', owner, own);
