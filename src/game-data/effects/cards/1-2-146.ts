@@ -11,12 +11,11 @@ export const effects: CardEffects = {
     stack.target.owner === stack.processing.owner &&
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onClockup: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '黒炎浸蝕', '敵1体を破壊');
+    await System.show(stack, '黒炎浸蝕', 'ユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      stack.processing.owner,
+      'opponents',
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, stack.processing, target);

@@ -1,6 +1,6 @@
 import { Unit } from '@/package/core/class/card';
 import { Color } from '@/submodule/suit/constant/color';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // PR-157 バックドラフト
@@ -10,7 +10,6 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.target.catalog.color === Color.RED &&
     stack.core.players.flatMap(player => player.field).some(unit => !unit.leaving),
   onBreak: async (stack: StackWithCard) => {

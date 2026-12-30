@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // 1-3-062 恨みの眼差し
@@ -9,13 +9,11 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.processing.owner.opponent.hand.length <= 2 &&
-    stack.processing.owner.opponent.field.some(unit => !unit.leaving && unit.lv >= 2),
+    stack.processing.owner.opponent.field.some(unit => unit.lv >= 2),
   onBreak: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '恨みの眼差し', 'レベル2以上の敵全体を破壊');
-    for (const unit of owner.opponent.field.filter(unit => !unit.leaving && unit.lv >= 2))
+    await System.show(stack, '恨みの眼差し', 'レベル2以上の敵ユニットを全て破壊');
+    for (const unit of stack.processing.owner.opponent.field.filter(unit => unit.lv >= 2))
       Effect.break(stack, stack.processing, unit);
   },
 };

@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import { Effect, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // 2-0-227 はにわの洞窟
@@ -12,7 +12,6 @@ export const effects: CardEffects = {
     return (
       target instanceof Unit &&
       target.owner === owner &&
-      EffectHelper.presence(stack, target) === 'leaving' &&
       stack.option?.type === 'break' &&
       stack.option.cause === 'battle' &&
       owner.hand.length < stack.core.room.rule.player.max.hand &&
@@ -20,11 +19,12 @@ export const effects: CardEffects = {
     );
   },
   onBreak: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, 'はにわの洞窟', '破壊されたユニットと同じカードを3枚まで手札に加える');
     const { catalogId } = stack.target;
-    const cards = owner.deck.filter(card => card.catalogId === catalogId).slice(0, 3);
-    for (const card of cards) Effect.move(stack, stack.processing, card, 'hand');
+    stack.processing.owner.deck
+      .filter(card => card.catalogId === catalogId)
+      .slice(0, 3)
+      .forEach(card => Effect.move(stack, stack.processing, card, 'hand'));
   },
 };

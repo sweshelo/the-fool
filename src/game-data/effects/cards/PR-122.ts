@@ -9,15 +9,13 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.option?.type === 'break' &&
     stack.option.cause === 'battle' &&
     stack.source instanceof Unit &&
-    stack.source.owner === stack.processing.owner.opponent &&
     EffectHelper.presence(stack, stack.source) === 'present',
   onBreak: async (stack: StackWithCard) => {
     if (!(stack.source instanceof Unit)) return;
-    await System.show(stack, '隠された悪意', '戦闘した敵を破壊');
+    await System.show(stack, '隠された悪意', '戦闘した相手ユニットを破壊');
     Effect.break(stack, stack.processing, stack.source);
   },
 };

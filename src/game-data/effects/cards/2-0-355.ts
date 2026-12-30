@@ -9,11 +9,10 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner),
   onBreak: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '残留思念', '味方1体にターン終了時まで【不滅】を与える');
+    await System.show(stack, '残留思念', '【不滅】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

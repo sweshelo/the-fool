@@ -13,11 +13,10 @@ export const effects: CardEffects = {
     stack.option?.type === 'break' &&
     stack.option.cause === 'battle' &&
     stack.source instanceof Unit &&
-    stack.source.owner === stack.processing.owner.opponent &&
     EffectHelper.presence(stack, stack.source) !== 'gone',
   onBreak: async (stack: StackWithCard) => {
     if (!(stack.target instanceof Unit) || !(stack.source instanceof Unit)) return;
-    await System.show(stack, '脱出装置', '戦闘した両ユニットを手札に戻す');
+    await System.show(stack, '脱出装置', '戦闘したお互いのユニットを手札に戻す');
     Effect.bounce(stack, stack.processing, stack.target, 'hand');
     Effect.bounce(stack, stack.processing, stack.source, 'hand');
   },

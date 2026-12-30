@@ -9,11 +9,10 @@ export const effects: CardEffects = {
   checkOverclock: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    stack.processing.owner.opponent.field.some(unit => !unit.leaving && !unit.active),
+    stack.processing.owner.opponent.field.some(unit => !unit.active),
   onOverclock: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ジャイアントスパーク', '行動済の敵全体に7000ダメージ');
-    for (const unit of owner.opponent.field.filter(unit => !unit.leaving && !unit.active))
+    for (const unit of stack.processing.owner.opponent.field.filter(unit => !unit.active))
       Effect.damage(stack, stack.processing, unit, 7000);
   },
 };

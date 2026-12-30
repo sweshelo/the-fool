@@ -9,22 +9,20 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.core.getTurnPlayer() === stack.processing.owner.opponent &&
     EffectHelper.isBreakByEffect(stack) &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit =>
-        unit.owner === stack.processing.owner.opponent && !unit.leaving && unit.catalog.cost <= 4,
+      unit => unit.owner === stack.processing.owner.opponent && unit.catalog.cost <= 4,
       stack.processing.owner
     ),
   onBreak: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, 'ヴァルキリーの祈り', 'コスト4以下の敵1体を消滅');
+    await System.show(stack, 'ヴァルキリーの祈り', 'コスト4以下のユニットを消滅');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 4,
+      unit => unit.owner === owner.opponent && unit.catalog.cost <= 4,
       '消滅させるユニットを選択してください'
     );
     Effect.delete(stack, stack.processing, target);
