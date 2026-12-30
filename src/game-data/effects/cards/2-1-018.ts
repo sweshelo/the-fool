@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // ■サポーター／珍獣
   // あなたの【珍獣】ユニットのBPを+［あなたのフィールドの【珍獣】×1000］する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, 'サポーター／珍獣', '味方の【珍獣】のBP+[味方の【珍獣】×1000]');
+    await System.show(stack, 'サポーター／珍獣', '【珍獣】のBP+[【珍獣】×1000]');
   },
 
   fieldEffect: stack => {

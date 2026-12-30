@@ -9,7 +9,7 @@ export const effects: CardEffects = {
   // ■浄化された魂
   // このユニットがブロックした時、ターン終了時までこのユニットのBPを+［あなたの捨札の数×500］する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, 'サポーター／戦士', '味方の【戦士】のBP+2000');
+    await System.show(stack, 'サポーター／戦士', '【戦士】のBP+2000');
   },
 
   fieldEffect: stack => EffectTemplate.supporter(stack, '戦士', 2000),

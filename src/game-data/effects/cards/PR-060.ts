@@ -13,9 +13,13 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    const filter = (unit: Unit) => unit.owner === owner && unit !== self && !unit.leaving;
+    const filter = (unit: Unit) => unit.owner === owner && unit !== self;
     await EffectHelper.combine(stack, [
-      { title: 'サポーター／舞姫', description: '味方の【舞姫】のBP+1000', effect: () => {} }, // BP補正はfieldEffectで適用
+      {
+        title: 'サポーター／舞姫',
+        description: '【舞姫】のBP+1000',
+        effect: () => {}, // BP補正は fieldEffect で適用
+      },
       {
         title: 'ドジッ娘のおせっかい',
         description: '自身以外の味方2体の行動権を消費\nライフ+1',
@@ -30,9 +34,8 @@ export const effects: CardEffects = {
             '行動権を消費するユニットを選択してください',
             2
           );
-          if (targets.length !== 2) return;
           for (const unit of targets) Effect.activate(stack, self, unit, false);
-          if (owner.life.current < 8) Effect.modifyLife(stack, self, owner, 1);
+          Effect.modifyLife(stack, self, owner, 1);
         },
       },
     ]);

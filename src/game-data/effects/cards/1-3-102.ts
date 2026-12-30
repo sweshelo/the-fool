@@ -10,7 +10,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '固着＆サポーター／巨人', '【固着】を得る\n味方の【巨人】のBP+1000');
+    await System.show(stack, '固着＆サポーター／巨人', '手札に戻らない\n【巨人】のBP+1000');
     Effect.keyword(stack, self, self, '固着');
   },
 

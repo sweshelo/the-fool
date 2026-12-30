@@ -9,7 +9,7 @@ export const effects: CardEffects = {
   // ■サポーター／悪魔
   // あなたの【悪魔】ユニットのBPを+1000する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, 'サポーター／悪魔', '味方の【悪魔】のBP+1000');
+    await System.show(stack, 'サポーター／悪魔', '【悪魔】のBP+1000');
   },
 
   fieldEffect: stack => EffectTemplate.supporter(stack, '悪魔', 1000),
@@ -18,13 +18,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.target !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, 'カウンター・クロック', 'ユニット1体のレベル+1');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'all', owner)) return;
+    await System.show(stack, 'カウンター・クロック', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'all',
       'レベルを上げるユニットを選択してください'
     );
     Effect.clock(stack, self, target, 1);

@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // ■不屈の騎士道精神
   // あなたのフィールドの【戦士】ユニットのBPを+1000し、【不屈】を与える。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, '不屈の騎士道精神', '味方の【戦士】のBP+1000\n【不屈】を与える');
+    await System.show(stack, '不屈の騎士道精神', '【戦士】のBP+1000\n【不屈】を与える');
   },
 
   fieldEffect: stack => {

@@ -28,9 +28,8 @@ export const effects: CardEffects = {
 
   onDrive: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (
-      stack.source !== owner.opponent ||
+      stack.source !== self.owner.opponent ||
       !(stack.target instanceof Unit) ||
       EffectHelper.presence(stack, stack.target) !== 'present'
     )
