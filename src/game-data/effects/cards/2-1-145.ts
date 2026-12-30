@@ -11,13 +11,12 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
-    await System.show(stack, '野生のカン', '味方1体の基本BP+[登場したユニットのコスト×1000]');
+    await System.show(stack, '野生のカン', '基本BP+[フィールドに出たユニットのコスト×1000]');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner && !unit.leaving,
+      stack.processing.owner,
+      'owns',
       '基本BPを上げるユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, target, stack.target.catalog.cost * 1000, {

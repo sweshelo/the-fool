@@ -9,10 +9,9 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     stack.processing.owner.opponent.field.length >= 4,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '大寒波', '全ユニットを破壊\n1ライフダメージ');
-    for (const unit of [...owner.opponent.field, ...owner.field])
+    for (const unit of stack.core.players.flatMap(player => player.field))
       Effect.break(stack, stack.processing, unit);
-    Effect.modifyLife(stack, stack.processing, owner, -1);
+    Effect.modifyLife(stack, stack.processing, stack.processing.owner, -1);
   },
 };

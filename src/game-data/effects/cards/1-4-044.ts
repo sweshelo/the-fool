@@ -12,10 +12,9 @@ export const effects: CardEffects = {
     EffectHelper.presence(stack, stack.target) === 'present' &&
     stack.processing.owner.opponent.field.length >= 2,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
-    await System.show(stack, '裏切りの刃', 'ランダムな敵1体に[登場したユニットのBP]ダメージ');
-    const [target] = EffectHelper.random(owner.opponent.field);
+    await System.show(stack, '裏切りの刃', 'ランダムで1体に[フィールドに出たユニットのBP]ダメージ');
+    const [target] = EffectHelper.random(stack.processing.owner.opponent.field);
     if (target) Effect.damage(stack, stack.processing, target, stack.target.currentBP);
   },
 };

@@ -11,11 +11,19 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     stack.core.players.flatMap(player => player.field).some(unit => unit !== stack.target),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '不意打ち', '登場したユニット以外に[敵ユニット数×1000]ダメージ');
-    const damage = owner.opponent.field.length * 1000;
+    await System.show(
+      stack,
+      '不意打ち',
+      'フィールドに出たユニット以外に[敵ユニット数×1000]ダメージ'
+    );
     for (const unit of stack.core.players.flatMap(player => player.field)) {
-      if (unit !== stack.target) Effect.damage(stack, stack.processing, unit, damage);
+      if (unit !== stack.target)
+        Effect.damage(
+          stack,
+          stack.processing,
+          unit,
+          stack.processing.owner.opponent.field.length * 1000
+        );
     }
   },
 };

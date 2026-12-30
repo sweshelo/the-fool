@@ -13,13 +13,16 @@ export const effects: CardEffects = {
     EffectHelper.presence(stack, stack.target) === 'present' &&
     EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
-    await System.show(stack, 'カメレオンアーマー', '味方1体の基本BPを登場したユニットのBPにする');
+    await System.show(
+      stack,
+      'カメレオンアーマー',
+      '基本BPをフィールドに出たユニットのBPと同じにする'
+    );
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner && !unit.leaving,
+      stack.processing.owner,
+      'owns',
       '基本BPを変更するユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, target, stack.target.currentBP - target.bp, {

@@ -9,8 +9,8 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     stack.processing.owner.opponent.field.length >= 4,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ヘブン・ガイド', '敵全体の行動権を消費');
-    for (const unit of owner.opponent.field) Effect.activate(stack, stack.processing, unit, false);
+    for (const unit of stack.processing.owner.opponent.field)
+      Effect.activate(stack, stack.processing, unit, false);
   },
 };

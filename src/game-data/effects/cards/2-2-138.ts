@@ -9,9 +9,8 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     stack.processing.owner.field.some(unit => unit.hasKeyword('呪縛')),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '救出劇', '味方全体の【呪縛】を解除\n解除した味方の行動権を回復');
-    for (const unit of owner.field.filter(unit => unit.hasKeyword('呪縛'))) {
+    await System.show(stack, '救出劇', '味方全体の【呪縛】を除去\n除去したユニットの行動権を回復');
+    for (const unit of stack.processing.owner.field.filter(unit => unit.hasKeyword('呪縛'))) {
       Effect.removeKeyword(stack, unit, '呪縛');
       Effect.activate(stack, stack.processing, unit, true);
     }
