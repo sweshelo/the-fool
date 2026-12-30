@@ -27,10 +27,12 @@ export const effects: CardEffects = {
         await Effect.summon(stack, self, target);
         break;
       }
-      default:
-        if (!EffectHelper.isBreakByEffect(stack)) return;
+      case 'damage':
+      case 'effect': {
         await System.show(stack, 'パープルチャージ', '紫ゲージ+2');
         await Effect.modifyPurple(stack, self, owner, 2);
+        break;
+      }
     }
   },
 };

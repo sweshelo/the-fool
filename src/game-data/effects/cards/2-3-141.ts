@@ -16,9 +16,10 @@ export const effects: CardEffects = {
     !!EffectHelper.battleUnits(stack) &&
     stack.processing.owner.field.some(unit => unit.catalog.species?.includes('戦士')),
   onBattle: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '全軍突撃', '味方の【戦士】のBP+3000');
-    for (const unit of owner.field.filter(unit => unit.catalog.species?.includes('戦士')))
+    await System.show(stack, '全軍突撃', '【戦士】のBP+3000');
+    for (const unit of stack.processing.owner.field.filter(unit =>
+      unit.catalog.species?.includes('戦士')
+    ))
       Effect.modifyBP(stack, stack.processing, unit, 3000, { event: 'turnEnd', count: 1 });
   },
 
@@ -28,9 +29,8 @@ export const effects: CardEffects = {
     stack.processing.owner.field.some(unit => unit.catalog.species?.includes('戦士')) &&
     stack.processing.owner.deck.some(isCandidate),
   onTurnEnd: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '全軍突撃', 'デッキからコスト3以下の【戦士】を【特殊召喚】');
-    const [target] = EffectHelper.random(owner.deck.filter(isCandidate));
+    const [target] = EffectHelper.random(stack.processing.owner.deck.filter(isCandidate));
     if (target) await Effect.summon(stack, stack.processing, target);
   },
 };

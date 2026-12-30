@@ -19,7 +19,6 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.option?.type === 'break' &&
     stack.option.cause === 'battle' &&
     stack.processing.owner.field.length < stack.core.room.rule.player.max.field &&
@@ -29,7 +28,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '託された魂',
-      '破壊された味方と同じ種族でそのコスト以下のユニットを【特殊召喚】'
+      '破壊されたユニットのコスト以下で同じ種族のユニットを【特殊召喚】'
     );
     const [target] = EffectHelper.random(candidates(stack.target));
     if (target) await Effect.summon(stack, stack.processing, target);

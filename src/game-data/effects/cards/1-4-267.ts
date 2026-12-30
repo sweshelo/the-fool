@@ -16,13 +16,12 @@ export const effects: CardEffects = {
     stack.processing.owner.field.length <= 4 &&
     stack.processing.owner.deck.some(isCandidate),
   onWin: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(
       stack,
       '叩き上げの執念',
       'デッキからコスト3以下の緑属性ユニットを【特殊召喚】'
     );
-    const [target] = EffectHelper.random(owner.deck.filter(isCandidate));
+    const [target] = EffectHelper.random(stack.processing.owner.deck.filter(isCandidate));
     if (target) await Effect.summon(stack, stack.processing, target);
   },
 };

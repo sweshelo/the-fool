@@ -14,7 +14,6 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.target.catalog.species?.includes('獣') === true &&
     stack.processing.owner.field.length < stack.core.room.rule.player.max.field &&
     stack.processing.owner.deck.some(isCandidate),
@@ -23,7 +22,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '威嚇行動',
-      'デッキからコスト2以下の【獣】を【特殊召喚】\n敵全体にターン終了時まで【攻撃禁止】を与える'
+      'デッキからコスト2以下の【獣】を【特殊召喚】\n敵全体に【攻撃禁止】を与える'
     );
     const [target] = EffectHelper.random(owner.deck.filter(isCandidate));
     if (!target || !(await Effect.summon(stack, stack.processing, target))) return;
