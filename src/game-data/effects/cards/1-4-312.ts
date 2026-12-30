@@ -10,7 +10,7 @@ export const effects: CardEffects = {
   // ■漆黒の筋肉
   // あなたのユニットがブロックした時、対戦相手のユニット1体を選ぶ。それに【沈黙】を与える。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, 'COOLマッスル', '味方の【巨人】が4体以上なら【不滅】を得る');
+    await System.show(stack, 'COOLマッスル', '【巨人】が4体以上の場合【不滅】を得る');
   },
 
   fieldEffect: stack => {
@@ -28,13 +28,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (!(stack.target instanceof Unit) || stack.target.owner !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '漆黒の筋肉', '敵1体に【沈黙】を与える');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '漆黒の筋肉', '【沈黙】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '【沈黙】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '沈黙');

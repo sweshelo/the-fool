@@ -1,5 +1,5 @@
 import type { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper } from '..';
 import { PermanentEffect } from '../engine/permanent';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
@@ -13,13 +13,26 @@ export const effects: CardEffects = {
   // このユニットのBPは+［あなたの受けているライフダメージ×1000］される。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const low = (self.owner.purple ?? 0) <= 2;
-    await System.show(
-      stack,
-      low ? '黄泉がえり＆奇々怪々' : 'さとり＆奇々怪々',
-      `【${low ? '不屈' : '無我の境地'}】を得る\nBP+[ライフダメージ×1000]`
-    );
-    if (low) Effect.keyword(stack, self, self, '不屈');
+    const purple = self.owner.purple ?? 0;
+    await EffectHelper.combine(stack, [
+      {
+        title: '黄泉がえり',
+        description: '【不屈】を得る',
+        condition: purple <= 2,
+        effect: () => Effect.keyword(stack, self, self, '不屈'),
+      },
+      {
+        title: 'さとり',
+        description: '【無我の境地】を得る',
+        condition: purple >= 3,
+        effect: () => {}, // キーワードは fieldEffect で付与
+      },
+      {
+        title: '奇々怪々',
+        description: 'BP+[ライフダメージ×1000]',
+        effect: () => {}, // BP補正は fieldEffect で適用
+      },
+    ]);
   },
 
   fieldEffect: stack => {

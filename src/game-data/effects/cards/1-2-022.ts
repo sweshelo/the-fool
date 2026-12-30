@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // ■巨大なる剛神
   // このユニットのBPは対戦相手の行動権消費状態のユニット1体につき+3000される。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, '巨大なる剛神', 'BP+[行動済の敵の数×3000]');
+    await System.show(stack, '巨大なる剛神', 'BP+[敵の行動済ユニット×3000]');
   },
 
   fieldEffect: stack => {

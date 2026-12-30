@@ -16,7 +16,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '消滅効果耐性＆闘士／巨人',
-      '【消滅効果耐性】を得る\nBP+[味方の【巨人】×1000]'
+      '対戦相手の効果によって消滅しない\nBP+[【巨人】×1000]'
     );
     Effect.keyword(stack, self, self, '消滅効果耐性');
   },
@@ -47,7 +47,7 @@ export const effects: CardEffects = {
       !stack.target.catalog.species?.includes('巨人')
     )
       return;
-    await System.show(stack, '呼応する闘志', '味方の【巨人】のBP+1000');
+    await System.show(stack, '呼応する闘志', '【巨人】のBP+1000');
     for (const unit of owner.field.filter(unit => unit.catalog.species?.includes('巨人')))
       Effect.modifyBP(stack, self, unit, 1000, { event: 'turnEnd', count: 1 });
   },

@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // ■孤高の侍
   // あなたのフィールドにいるユニットが1体の時、このユニットのBPを+3000し、【不屈】を持つ。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, '孤高の侍', '味方が自身のみならBP+3000\n【不屈】を得る');
+    await System.show(stack, '孤高の侍', '味方が自身のみの場合BP+3000\n【不屈】を得る');
   },
 
   fieldEffect: stack => {

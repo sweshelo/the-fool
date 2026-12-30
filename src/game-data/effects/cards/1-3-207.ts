@@ -11,14 +11,12 @@ export const effects: CardEffects = {
   // ■神罰の執行人
   // このユニットがアタックした時、対戦相手のジョーカーゲージを5%減少させる。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
-
     await System.show(
       stack,
       'スピードムーブ＆闘士／悪魔',
-      '行動制限の影響を受けない\nBP+[味方の【悪魔】×1000]'
+      '行動制限の影響を受けない\nBP+[【悪魔】×1000]'
     );
-    Effect.speedMove(stack, self);
+    Effect.speedMove(stack, stack.processing);
   },
 
   fieldEffect: stack => {
@@ -40,9 +38,8 @@ export const effects: CardEffects = {
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, '神罰の執行人', '相手のジョーカーゲージ-5%');
-    Effect.modifyJokerGauge(stack, self, owner.opponent, -5);
+    Effect.modifyJokerGauge(stack, self, self.owner.opponent, -5);
   },
 };
