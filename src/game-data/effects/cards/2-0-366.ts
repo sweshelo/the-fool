@@ -9,16 +9,15 @@ export const effects: CardEffects = {
   checkBreak: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     (stack.processing.owner.purple ?? 0) >= 3 &&
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onBreak: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '力の爪痕', '敵1体を破壊\nカードを1枚引く');
+    await System.show(stack, '力の爪痕', 'ユニットを破壊\nカードを1枚引く');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, stack.processing, target);

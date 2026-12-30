@@ -13,20 +13,18 @@ export const effects: CardEffects = {
       : EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner)),
   onAttack: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    const all = (owner.purple ?? 0) >= 3;
-    await System.show(
-      stack,
-      'ラベンダーの大地',
-      all ? '味方全体の行動権を回復' : '味方1体の行動権を回復'
-    );
-    const targets = all
-      ? owner.field
-      : await EffectHelper.pickUnit(
-          stack,
-          owner,
-          unit => unit.owner === owner && !unit.leaving,
-          '行動権を回復するユニットを選択してください'
-        );
-    for (const unit of targets) Effect.activate(stack, stack.processing, unit, true);
+    if ((owner.purple ?? 0) >= 3) {
+      await System.show(stack, 'ラベンダーの大地', '味方全体の行動権を回復');
+      for (const unit of owner.field) Effect.activate(stack, stack.processing, unit, true);
+    } else {
+      await System.show(stack, 'ラベンダーの大地', '行動権を回復');
+      const [target] = await EffectHelper.pickUnit(
+        stack,
+        owner,
+        'owns',
+        '行動権を回復するユニットを選択してください'
+      );
+      Effect.activate(stack, stack.processing, target, true);
+    }
   },
 };

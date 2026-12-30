@@ -13,17 +13,17 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
     const damage = (owner.purple ?? 0) >= 3 ? 6000 : 3000;
-    await System.show(stack, 'ヴィランズ・オンスロート', `味方1体と敵1体に${damage}ダメージ`);
+    await System.show(stack, 'ヴィランズ・オンスロート', `お互いのユニットに${damage}ダメージ`);
     const [own] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       'ダメージを与える味方ユニットを選択してください'
     );
     const [opponent] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       'ダメージを与える敵ユニットを選択してください'
     );
     Effect.damage(stack, stack.processing, own, damage);

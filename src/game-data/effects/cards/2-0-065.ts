@@ -12,10 +12,9 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, '魔装の騎士', '基本BP+2000\nカードを1枚引く');
     Effect.modifyBP(stack, stack.processing, stack.target, 2000, { isBaseBP: true });
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(stack.processing.owner, stack.core);
   },
 };

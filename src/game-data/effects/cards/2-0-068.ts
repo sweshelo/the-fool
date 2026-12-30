@@ -10,16 +10,16 @@ export const effects: CardEffects = {
     (stack.processing.owner.purple ?? 0) >= 3 &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit => unit.owner === stack.processing.owner.opponent && !unit.leaving && unit.lv >= 2,
+      unit => unit.owner === stack.processing.owner.opponent && unit.lv >= 2,
       stack.processing.owner
     ),
   onAttack: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '毒の煙霧', 'レベル2以上の敵1体を破壊\nカードを1枚引く');
+    await System.show(stack, '毒の煙霧', 'レベル2以上のユニットを破壊\nカードを1枚引く');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.lv >= 2,
+      unit => unit.owner === owner.opponent && unit.lv >= 2,
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, stack.processing, target);

@@ -12,12 +12,17 @@ export const effects: CardEffects = {
     stack.target.owner === stack.processing.owner &&
     (stack.processing.owner.purple ?? 0) >= 1,
   onBlock: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, '絶対防衛戦線', 'BP+[紫ゲージ×2000]');
-    Effect.modifyBP(stack, stack.processing, stack.target, (owner.purple ?? 0) * 2000, {
-      event: 'turnEnd',
-      count: 1,
-    });
+    Effect.modifyBP(
+      stack,
+      stack.processing,
+      stack.target,
+      (stack.processing.owner.purple ?? 0) * 2000,
+      {
+        event: 'turnEnd',
+        count: 1,
+      }
+    );
   },
 };

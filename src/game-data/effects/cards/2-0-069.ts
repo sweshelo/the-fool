@@ -10,8 +10,12 @@ export const effects: CardEffects = {
   onBattle: async (stack: StackWithCard) => {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
-    const amount = (stack.processing.owner.purple ?? 0) >= 3 ? 4000 : 2000;
-    await System.show(stack, '魔人の羽化', `BP+${amount}`);
-    Effect.modifyBP(stack, stack.processing, battle.own, amount, { event: 'turnEnd', count: 1 });
+    if ((stack.processing.owner.purple ?? 0) >= 3) {
+      await System.show(stack, '魔人の羽化', 'BP+4000');
+      Effect.modifyBP(stack, stack.processing, battle.own, 4000, { event: 'turnEnd', count: 1 });
+    } else {
+      await System.show(stack, '魔人の羽化', 'BP+2000');
+      Effect.modifyBP(stack, stack.processing, battle.own, 2000, { event: 'turnEnd', count: 1 });
+    }
   },
 };

@@ -10,13 +10,14 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner && stack.processing.owner.opponent.field.length > 0,
   onAttack: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    const all = (owner.purple ?? 0) >= 3;
-    await System.show(
-      stack,
-      '月想の眠り姫',
-      all ? '敵全体の行動権を消費' : 'ランダムな敵2体の行動権を消費'
-    );
-    const targets = all ? owner.opponent.field : EffectHelper.random(owner.opponent.field, 2);
-    for (const unit of targets) Effect.activate(stack, stack.processing, unit, false);
+    if ((owner.purple ?? 0) >= 3) {
+      await System.show(stack, '月想の眠り姫', '敵全体の行動権を消費');
+      for (const unit of owner.opponent.field)
+        Effect.activate(stack, stack.processing, unit, false);
+    } else {
+      await System.show(stack, '月想の眠り姫', 'ランダムで2体の行動権を消費');
+      for (const unit of EffectHelper.random(owner.opponent.field, 2))
+        Effect.activate(stack, stack.processing, unit, false);
+    }
   },
 };

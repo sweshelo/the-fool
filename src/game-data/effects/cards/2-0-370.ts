@@ -14,10 +14,9 @@ export const effects: CardEffects = {
     EffectHelper.presence(stack, stack.target) === 'present' &&
     stack.target.catalog.color === Color.PURPLE,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, '暗黒世界の瘴気', '【加護】を与える\nカードを1枚引く');
     Effect.keyword(stack, stack.processing, stack.target, '加護');
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(stack.processing.owner, stack.core);
   },
 };

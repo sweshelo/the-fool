@@ -10,8 +10,7 @@ export const effects: CardEffects = {
     (stack.processing.owner.purple ?? 0) >= 3 &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit =>
-        unit.owner === stack.processing.owner.opponent && !unit.leaving && unit.catalog.cost <= 3,
+      unit => unit.owner === stack.processing.owner.opponent && unit.catalog.cost <= 3,
       stack.processing.owner
     ),
   onDrive: async (stack: StackWithCard) => {
@@ -19,12 +18,12 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'フェアウェル・ソング',
-      'コスト3以下の敵1体の行動権を消費\nカードを1枚引く'
+      'コスト3以下のユニットの行動権を消費\nカードを1枚引く'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 3,
+      unit => unit.owner === owner.opponent && unit.catalog.cost <= 3,
       '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, stack.processing, target, false);

@@ -11,11 +11,11 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, 'ダブル・シュリンカー', '敵1体のBPを1/2にする\nカードを1枚引く');
+    await System.show(stack, 'ダブル・シュリンカー', 'BPを1/2にする\nカードを1枚引く');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       'BPを1/2にするユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, target, -target.currentBP / 2, {
