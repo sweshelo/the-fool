@@ -9,8 +9,8 @@ export const effects: CardEffects = {
     stack.target === stack.processing.owner.opponent &&
     stack.processing.owner.opponent.field.length > 0,
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ジェノサイドストーム', '敵全体に4000ダメージ');
-    for (const unit of owner.opponent.field) Effect.damage(stack, stack.processing, unit, 4000);
+    for (const unit of stack.processing.owner.opponent.field)
+      Effect.damage(stack, stack.processing, unit, 4000);
   },
 };

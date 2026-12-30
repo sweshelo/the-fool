@@ -9,12 +9,11 @@ export const effects: CardEffects = {
     stack.target === stack.processing.owner.opponent &&
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '光速の一閃', '行動権を消費\n【呪縛】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      stack.processing.owner,
+      'opponents',
       '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, stack.processing, target, false);

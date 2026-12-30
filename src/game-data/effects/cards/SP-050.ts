@@ -9,8 +9,7 @@ export const effects: CardEffects = {
     stack.target === stack.processing.owner.opponent &&
     stack.processing.owner.life.current < stack.processing.owner.life.max,
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ホーリーブラッド', 'ライフ+1');
-    Effect.modifyLife(stack, stack.processing, owner, 1);
+    Effect.modifyLife(stack, stack.processing, stack.processing.owner, 1);
   },
 };

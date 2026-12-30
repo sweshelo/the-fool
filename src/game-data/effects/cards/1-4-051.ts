@@ -11,7 +11,6 @@ export const effects: CardEffects = {
     stack.source instanceof Unit &&
     EffectHelper.presence(stack, stack.source) === 'present',
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.source instanceof Unit)) return;
     await System.show(
       stack,
@@ -19,6 +18,7 @@ export const effects: CardEffects = {
       'アタックしたユニットを手札に戻す\n敵全体に1000ダメージ'
     );
     Effect.bounce(stack, stack.processing, stack.source, 'hand');
-    for (const unit of owner.opponent.field) Effect.damage(stack, stack.processing, unit, 1000);
+    for (const unit of stack.processing.owner.opponent.field)
+      Effect.damage(stack, stack.processing, unit, 1000);
   },
 };

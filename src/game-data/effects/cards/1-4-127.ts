@@ -21,8 +21,7 @@ export const effects: CardEffects = {
     stack.target === stack.processing.owner.opponent &&
     stack.processing.owner.opponent.joker.gauge > 0,
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'リフレイン', '相手のジョーカーゲージ-5%');
-    Effect.modifyJokerGauge(stack, stack.processing, owner.opponent, -5);
+    Effect.modifyJokerGauge(stack, stack.processing, stack.processing.owner.opponent, -5);
   },
 };
