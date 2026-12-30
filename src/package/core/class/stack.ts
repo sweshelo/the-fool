@@ -456,15 +456,17 @@ export class Stack implements IStack {
       owner.field = owner.field.filter(unit => unit.id !== target.id);
       target.reset();
 
-      // コピーまたはウィルスは移動させない (ゲームから除外)
-      if (target.isCopy || target.catalog.species?.includes('ウィルス')) return;
-
       const actualDestination =
         destination === 'hand' && owner.hand.length >= this.core.room.rule.player.max.hand
           ? 'trash'
           : destination;
       if (actualDestination !== 'hand' && actualDestination !== 'trigger') target.delta = []; // 手札領域でない場合はDeltaを完全に除去する
       this.core.fieldEffectUnmount(target);
+
+      // コピーまたはウィルスは移動させない (ゲームから除外)
+      if (target.isCopy || target.catalog.species?.includes('ウィルス')) return;
+
+      // フィールド以外で存在するコピー or ウィルス以外は、実際の転送先へ転送
       owner[actualDestination].push(target);
     }
   }
