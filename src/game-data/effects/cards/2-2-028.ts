@@ -10,7 +10,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '加護', '【加護】を得る');
+    await System.show(stack, '加護', '効果に選ばれない');
     Effect.keyword(stack, self, self, '加護');
   },
 
@@ -21,7 +21,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    await System.show(stack, '起動・永遠の悪夢', '手札を1枚選んで捨てる\n敵1体に3000ダメージ');
+    await System.show(stack, '起動・永遠の悪夢', '手札を1枚選んで捨てる\n3000ダメージ');
     const [discard] = await EffectHelper.selectCard(
       stack,
       owner,
@@ -32,7 +32,7 @@ export const effects: CardEffects = {
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, 3000);

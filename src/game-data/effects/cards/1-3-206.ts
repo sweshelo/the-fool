@@ -10,9 +10,8 @@ export const effects: CardEffects = {
   // このユニットがフィールドでレベル3にクロックアップした時、あなたのフィールドに【ドラゴン】ユニットが4体以上いる場合、対戦相手の全てのユニットに8000ダメージを与える。
   onDrive: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (
-      stack.source !== owner ||
+      stack.source !== self.owner ||
       !(stack.target instanceof Unit) ||
       stack.target === self ||
       !stack.target.catalog.species?.includes('ドラゴン')

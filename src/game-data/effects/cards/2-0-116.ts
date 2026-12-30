@@ -11,13 +11,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (!EffectHelper.combo(stack.core, self, GREEN_COMBO(1))) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '連撃・深緑の戒め', '敵1体に【攻撃禁止】を与える');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '連撃・深緑の戒め', '【攻撃禁止】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '【攻撃禁止】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '攻撃禁止');

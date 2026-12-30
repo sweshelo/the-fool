@@ -15,7 +15,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '固着', '【固着】を得る');
+    await System.show(stack, '固着', '手札に戻らない');
     Effect.keyword(stack, self, self, '固着');
   },
 
@@ -23,10 +23,7 @@ export const effects: CardEffects = {
     PermanentEffect.mount(self, {
       targets: ['self'],
       effectCode: '巨魔の大壷',
-      condition: () =>
-        self.owner.hand.includes(self) &&
-        self.owner.opponent.field.length >= 2 &&
-        !self.owner.field.length,
+      condition: () => self.owner.opponent.field.length >= 2 && !self.owner.field.length,
       effect: (target, source) => Effect.modifyCost(target, -2, { source }),
     });
   },
@@ -35,13 +32,12 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner) return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, 'ダメージブレイク', '敵1体に1000ダメージ');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, 'ダメージブレイク', '1000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, 1000);
