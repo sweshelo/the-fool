@@ -10,7 +10,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
-    await System.show(stack, '黄陽剣', '戦闘相手を手札に戻す\n自身の行動権を消費');
+    await System.show(stack, '黄陽剣', '戦闘中の相手ユニットを手札に戻す\n自身の行動権を消費');
     Effect.bounce(stack, self, battle.opponent, 'hand');
     Effect.activate(stack, self, self, false);
   },

@@ -14,7 +14,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '不滅', '【不滅】を得る');
+    await System.show(stack, '不滅', 'ダメージを受けない');
     Effect.keyword(stack, self, self, '不滅');
   },
 
@@ -39,11 +39,11 @@ export const effects: CardEffects = {
       !EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)
     )
       return;
-    await System.show(stack, '飽食の腐敗竜', '味方1体を破壊\n敵1体を破壊');
+    await System.show(stack, '飽食の腐敗竜', '自ユニットを破壊\n相手ユニットを破壊');
     const [own] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '破壊する味方ユニットを選択してください'
     );
 
@@ -51,7 +51,7 @@ export const effects: CardEffects = {
     const [opponent] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '破壊する敵ユニットを選択してください'
     );
 

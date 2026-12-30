@@ -10,7 +10,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '無我の境地', '【無我の境地】を得る');
+    await System.show(stack, '無我の境地', '対戦相手の効果によって行動権を消費しない');
     Effect.keyword(stack, self, self, '無我の境地');
   },
 

@@ -15,7 +15,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '次元干渉／コスト3＆神託',
-      'コスト3以上にブロックされない\n【神託】を得る'
+      'コスト3以上にブロックされない\n奇跡を発動すると【神託】は取り除かれる'
     );
     Effect.keyword(stack, self, self, '次元干渉', { cost: 3 });
     Effect.keyword(stack, self, self, '神託');

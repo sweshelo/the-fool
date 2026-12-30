@@ -17,13 +17,12 @@ export const effects: CardEffects = {
       owner.opponent.cp.current !== 0
     )
       return;
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
-    await System.show(stack, '呪いの拷問具', '敵1体を破壊');
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
+    await System.show(stack, '呪いの拷問具', 'ユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'opponents',
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, self, target);

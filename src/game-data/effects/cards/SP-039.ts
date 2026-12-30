@@ -10,7 +10,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
 
-    await System.show(stack, '不屈', '【不屈】を得る');
+    await System.show(stack, '不屈', 'ターン終了時に行動権を回復');
     Effect.keyword(stack, self, self, '不屈');
   },
 
