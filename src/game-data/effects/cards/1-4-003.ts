@@ -15,19 +15,19 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const colors = owner.field.map(unit => unit.catalog.color);
-    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.leaving;
 
     await EffectHelper.combine(stack, [
       {
         title: 'エレメント・レオ',
         description: '【呪縛】を与える',
         condition:
-          colors.includes(Color.YELLOW) && EffectHelper.isUnitSelectable(stack.core, filter, owner),
+          colors.includes(Color.YELLOW) &&
+          EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
         effect: async () => {
           const [target] = await EffectHelper.pickUnit(
             stack,
             owner,
-            filter,
+            'opponents',
             '【呪縛】を与えるユニットを選択してください'
           );
           Effect.keyword(stack, self, target, '呪縛');

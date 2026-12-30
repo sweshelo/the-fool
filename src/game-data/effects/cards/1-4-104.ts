@@ -15,26 +15,25 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const colors = owner.field.map(unit => unit.catalog.color);
-    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.leaving;
 
     await EffectHelper.combine(stack, [
       {
         title: 'エレメント・サジタリウス',
         description: 'インターセプトカードを1枚引く',
-        condition:
-          colors.includes(Color.BLUE) && owner.hand.length < stack.core.room.rule.player.max.hand,
+        condition: colors.includes(Color.BLUE),
         effect: () => EffectTemplate.reinforcements(stack, owner, { type: ['intercept'] }),
       },
       {
         title: 'エレメント・サジタリウス',
-        description: 'お互いにBPダメージ',
+        description: '自身のBP分のダメージを与えあう',
         condition:
-          colors.includes(Color.GREEN) && EffectHelper.isUnitSelectable(stack.core, filter, owner),
+          colors.includes(Color.GREEN) &&
+          EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
         effect: async () => {
           const [target] = await EffectHelper.pickUnit(
             stack,
             owner,
-            filter,
+            'opponents',
             'ダメージを与えあうユニットを選択してください'
           );
           const counterDamage = target.currentBP;
