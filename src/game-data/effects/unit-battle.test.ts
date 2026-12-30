@@ -123,17 +123,28 @@ test('爆撃獣カーバンくんは劣勢の味方のために自身を破壊�
   expect(other.currentBP).toBe(6000);
 });
 
-test('芳春のウズメは戦闘する緑属性だけを強化しONI番長は異なる2体にダメージを与える', async () => {
+test('芳春のウズメは戦闘する緑属性の味方だけを強化する', async () => {
   const { core, owner, opponent } = setup();
   const self = createUnit(owner, 'PR-077');
-  const own = createUnit(owner, '1-3-030');
-  const oni = createUnit(opponent, '1-3-002');
-  owner.field.push(self, own, createUnit(owner, '1-0-009'));
-  opponent.field.push(oni);
-  await new Stack({ type: 'battle', source: own, target: oni, core }).resolve(core);
-  expect(own.bp).toBe(6000);
-  expect(oni.bp).toBe(2000);
-  expect(owner.field.filter(unit => unit.currentBP === unit.bp)).toHaveLength(1);
+  const green = createUnit(owner, '1-3-030');
+  const red = createUnit(owner, '1-0-009');
+  const other = createUnit(opponent, '1-3-030');
+  owner.field.push(self, green, red);
+  opponent.field.push(other);
+  await new Stack({ type: 'battle', source: red, target: other, core }).resolve(core);
+  expect([green.bp, red.bp]).toEqual([5000, 6000]);
+  await new Stack({ type: 'battle', source: green, target: other, core }).resolve(core);
+  expect([green.bp, other.bp]).toEqual([6000, 5000]);
+});
+
+test('ONI番長は劣勢時に異なる敵2体に3000ダメージを与える', async () => {
+  const { core, owner, opponent } = setup();
+  const oni = createUnit(owner, '1-3-002');
+  const other = createUnit(opponent, '1-0-009');
+  owner.field.push(oni);
+  opponent.field.push(other, createUnit(opponent, '1-1-002'), createUnit(opponent, '1-0-007'));
+  await new Stack({ type: 'battle', source: oni, target: other, core }).resolve(core);
+  expect(opponent.field.map(unit => unit.bp - unit.currentBP).sort()).toEqual([0, 3000, 3000]);
 });
 
 test('ドラゴンゾンビはブロックで行動権を消費し、各ターンの終了で異なる効果を使う', async () => {
