@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test';
+import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test';
 import type { Stack as GameStack } from '@/package/core/class/stack';
 
 const { System, Effect, applyEffectsToCatalog, getCardEffect } =
@@ -112,6 +112,24 @@ for (const [id, speciesId] of new Map([
     expect(ally.currentBP).toBe(ally.bp);
   });
 }
+
+test('援軍の候補がなくても両効果を一度に表示し、後から登場した珍獣も強化する', async () => {
+  const { core, owner } = setup();
+  owner.deck.push(createUnit(owner, '1-0-009'));
+  const show = spyOn(System, 'show');
+  try {
+    await core.drive(owner, createUnit(owner, 'SP-060'));
+    expect(show.mock.calls.map(([, title, description]) => [title, description])).toEqual([
+      ['援軍／珍獣＆サポーター／珍獣', '【珍獣】ユニットを1枚引く\n味方の【珍獣】のBP+1000'],
+    ]);
+  } finally {
+    show.mockRestore();
+  }
+  expect(owner.hand).toHaveLength(0);
+  const beast = createUnit(owner, '1-0-014');
+  await core.drive(owner, beast);
+  expect(beast.currentBP).toBe(beast.bp + 1000);
+});
 
 test('ＩＺＯは自身の攻撃時に限り捨札の侍2枚でBP+4000し、ターン終了時に戻る', async () => {
   const { owner, resolve } = setup();

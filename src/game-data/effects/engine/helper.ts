@@ -2,6 +2,7 @@ import type { Card, Evolve, Unit } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Core } from '@/package/core';
 import type { Stack } from '@/package/core/class/stack';
+import type { StackWithCard } from '../schema/types';
 import {
   helperExceptSelf,
   helperRandom,
@@ -18,6 +19,7 @@ import {
   helperIsEvolve,
   helperCombine,
   helperCombo,
+  helperBattleUnits,
   helperPresence,
   type UnitPickFilter,
   type Choice,
@@ -321,6 +323,11 @@ export class EffectHelper {
    */
   static combo(core: Core, self: Unit, condition: ComboCheckCondition) {
     return helperCombo(core, self, condition);
+  }
+
+  /** 戦闘中の両者を効果の所有者から見た own と opponent で返す。片方でも離脱中なら対象外。 */
+  static battleUnits(stack: StackWithCard): { own: Unit; opponent: Unit } | undefined {
+    return helperBattleUnits(stack);
   }
 
   /**

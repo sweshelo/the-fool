@@ -14,4 +14,5 @@ export { helperIsUnit } from './isUnit';
 export { helperIsEvolve } from './isEvolve';
 export { helperCombine } from './combine';
 export { helperCombo, type ComboCheckCondition } from './combo';
+export { helperBattleUnits } from './battleUnits';
 export { helperPresence, type Presence } from './presence';
