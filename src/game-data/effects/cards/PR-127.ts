@@ -32,7 +32,12 @@ export const effects: CardEffects = {
     await System.show(stack, '滅王の暴虐', '手札を1枚捨てる');
 
     // 手札を1枚選んで捨てる
-    const [target] = await EffectHelper.selectCard(stack, owner, owner.hand, '捨てるカードを選択');
+    const [target] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      owner.hand,
+      '捨てるカードを選択してください'
+    );
     Effect.break(stack, stack.processing, target);
   },
 };

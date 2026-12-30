@@ -24,7 +24,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【防御禁止】を与えるユニットを選択',
+      '【防御禁止】を与えるユニットを選択してください',
       2
     );
 

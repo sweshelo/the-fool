@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       player,
       player.hand,
-      '捨てるカードを2枚選んでください',
+      '捨てるカードを2枚選択してください',
       2
     );
 

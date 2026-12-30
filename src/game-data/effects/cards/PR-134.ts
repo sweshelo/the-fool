@@ -34,7 +34,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       getClownFilter(stack.processing),
-      '行動権を回復するユニットを選択'
+      '行動権を回復するユニットを選択してください'
     );
 
     // 行動権を回復する
@@ -65,7 +65,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'owns',
-      '行動権を回復するユニットを選択'
+      '行動権を回復するユニットを選択してください'
     );
 
     Effect.activate(stack, stack.processing, target, true);

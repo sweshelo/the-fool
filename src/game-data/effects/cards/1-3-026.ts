@@ -27,7 +27,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '破壊するユニットを選択して下さい'
+        '破壊するユニットを選択してください'
       );
       Effect.break(stack, stack.processing, target);
     }

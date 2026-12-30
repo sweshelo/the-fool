@@ -26,7 +26,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         getBpReducedUnitsFilter(stack.processing),
-        '破壊するユニットを選択'
+        '破壊するユニットを選択してください'
       );
       Effect.modifyCP(stack, self, owner, -1);
       Effect.break(stack, self, target, 'effect');
@@ -45,7 +45,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        'レベルを上げるユニットを選択'
+        'レベルを上げるユニットを選択してください'
       );
       Effect.clock(stack, self, target, 2);
     }

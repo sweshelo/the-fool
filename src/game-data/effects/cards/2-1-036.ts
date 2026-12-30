@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'owns',
-      '破壊する自分のユニットを選択'
+      '破壊する自分のユニットを選択してください'
     );
 
     const damage = selectedUnit.currentBP;

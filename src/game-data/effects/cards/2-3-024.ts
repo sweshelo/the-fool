@@ -17,7 +17,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       intercepts,
-      'レベルを+1するカードを選んで下さい',
+      'レベルを+1するカードを選択してください',
       1
     );
     target.lv = Math.min(target.lv + 1, 3);
@@ -43,7 +43,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'ダメージを与えるユニットを選択して下さい',
+        'ダメージを与えるユニットを選択してください',
         1
       );
       if (target) Effect.damage(stack, stack.processing, target, 2000, 'effect');

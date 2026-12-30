@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.hand,
-      'レベルを上げるカードを選択'
+      'レベルを上げるカードを選択してください'
     );
 
     // レベルを+2する

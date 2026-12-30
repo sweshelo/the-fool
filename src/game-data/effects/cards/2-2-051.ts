@@ -41,7 +41,7 @@ export const effects: CardEffects = {
           stack,
           opponent,
           opponent.hand,
-          '捨てるカードを選択'
+          '捨てるカードを選択してください'
         );
         Effect.break(stack, self, card);
         break;
@@ -52,7 +52,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '破壊するユニットを選択'
+          '破壊するユニットを選択してください'
         );
         Effect.break(stack, self, target);
         break;

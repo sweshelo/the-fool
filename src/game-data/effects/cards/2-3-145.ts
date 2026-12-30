@@ -30,7 +30,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       clownFilter,
-      '【複製】する【道化師】ユニットを選択'
+      '【複製】する【道化師】ユニットを選択してください'
     );
 
     // 複製する

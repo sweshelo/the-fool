@@ -23,14 +23,14 @@ export const effects: CardEffects = {
         stack,
         owner,
         'owns',
-        '1000ダメージを与えるユニットを選択'
+        '1000ダメージを与えるユニットを選択してください'
       );
 
       const [opponentTarget] = await EffectHelper.pickUnit(
         stack,
         owner,
         'opponents',
-        '1000ダメージを与えるユニットを選択'
+        '1000ダメージを与えるユニットを選択してください'
       );
 
       // 選択したユニットに1000ダメージ

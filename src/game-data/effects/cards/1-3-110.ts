@@ -52,7 +52,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '手札に戻すユニットを選択'
+        '手札に戻すユニットを選択してください'
       );
 
       if (target) {
@@ -89,7 +89,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             filter,
-            `ダメージを与えるユニットを選択`
+            `ダメージを与えるユニットを選択してください`
           );
 
           if (target) {

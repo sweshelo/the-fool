@@ -15,7 +15,7 @@ export const effects: CardEffects = {
       stack,
       self.owner,
       onField,
-      'BPを入れ替えるユニットを選択',
+      'BPを入れ替えるユニットを選択してください',
       2
     );
     if (!second) return;

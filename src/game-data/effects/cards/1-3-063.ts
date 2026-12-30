@@ -18,7 +18,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       stack.processing.owner.hand,
-      '消滅させるカードを選択して下さい'
+      '消滅させるカードを選択してください'
     );
     Effect.delete(stack, stack.processing, target);
     EffectHelper.repeat(2, () =>

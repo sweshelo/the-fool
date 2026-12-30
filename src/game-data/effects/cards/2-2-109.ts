@@ -37,7 +37,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'all',
-      'レベルを下げるユニットを選択して下さい',
+      'レベルを下げるユニットを選択してください',
       1
     );
     Effect.clock(stack, stack.processing, target, -1);

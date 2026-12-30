@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       opponent.trigger,
-      '破壊するカードを選択'
+      '破壊するカードを選択してください'
     );
 
     Effect.break(stack, stack.processing, target);

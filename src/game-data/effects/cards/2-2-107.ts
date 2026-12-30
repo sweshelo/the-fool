@@ -48,7 +48,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '【複製】する【機械】ユニットを選択'
+          '【複製】する【機械】ユニットを選択してください'
         );
 
         await Effect.clone(stack, stack.processing, choice, stack.processing.owner);

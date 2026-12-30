@@ -26,7 +26,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      '【強制防御】を付与し、行動権を回復するユニットを選択して下さい'
+      '【強制防御】を付与し、行動権を回復するユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '強制防御');
     Effect.activate(stack, stack.processing, target, true);

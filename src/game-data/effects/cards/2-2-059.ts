@@ -29,7 +29,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '【オーバーヒート】と1500ダメージを与えるユニットを選択'
+      '【オーバーヒート】と1500ダメージを与えるユニットを選択してください'
     );
 
     // オーバーヒートを与える

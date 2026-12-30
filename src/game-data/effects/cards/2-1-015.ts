@@ -54,7 +54,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '【沈黙】とデスカウンター[1]を与えるユニットを選択'
+          '【沈黙】とデスカウンター[1]を与えるユニットを選択してください'
         );
 
         // 沈黙とデスカウンターを付与

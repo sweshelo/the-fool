@@ -19,7 +19,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             'opponents',
-            'ダメージを与えるユニットを選択'
+            'ダメージを与えるユニットを選択してください'
           );
           const destroyed = Effect.damage(stack, self, target, 1000, 'effect');
           if (destroyed) {

@@ -27,7 +27,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '1000ダメージを与えるユニットを選択'
+        '1000ダメージを与えるユニットを選択してください'
       );
 
       if (target) {
@@ -56,7 +56,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '【防御禁止】を与えるユニットを選択'
+        '【防御禁止】を与えるユニットを選択してください'
       );
 
       if (target) {

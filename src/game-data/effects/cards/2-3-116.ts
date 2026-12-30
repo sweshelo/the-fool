@@ -10,8 +10,18 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     await System.show(stack, '起動・レシプロペンタクル', 'お互いのユニット1体ずつのBP+2000');
-    const [ally] = await EffectHelper.pickUnit(stack, owner, 'owns', 'BPを上げる味方を選択');
-    const [enemy] = await EffectHelper.pickUnit(stack, owner, 'opponents', 'BPを上げる敵を選択');
+    const [ally] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'owns',
+      'BPを上げる味方を選択してください'
+    );
+    const [enemy] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'opponents',
+      'BPを上げる敵を選択してください'
+    );
     for (const target of [ally, enemy])
       Effect.modifyBP(stack, self, target, 2000, { event: 'turnEnd', count: 1 });
   },
@@ -28,7 +38,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '効果を与えるユニットを選択'
+      '効果を与えるユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '進化禁止');
     Effect.keyword(stack, self, target, '撤退禁止');

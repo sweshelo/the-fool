@@ -39,7 +39,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          'アージェント・アンガー'
+          'デッキに戻す敵ユニットを選択してください'
         );
 
         // 選択されたユニットをデッキに戻す

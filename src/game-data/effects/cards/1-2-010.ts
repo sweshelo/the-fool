@@ -59,7 +59,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         insectFilter,
-        '破壊する【昆虫】ユニットを選択'
+        '破壊する【昆虫】ユニットを選択してください'
       );
 
       if (hasOpponents) {
@@ -67,7 +67,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           opponentFilter,
-          'ダメージを与えるユニットを選択'
+          'ダメージを与えるユニットを選択してください'
         );
         Effect.damage(stack, stack.processing, damageUnit, 5000, 'effect');
       }

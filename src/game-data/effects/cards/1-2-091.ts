@@ -38,7 +38,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '破壊する自分のユニットを選択'
+        '破壊する自分のユニットを選択してください'
       );
 
       // 選択したユニットを破壊

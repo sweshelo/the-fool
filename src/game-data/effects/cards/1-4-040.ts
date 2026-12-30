@@ -16,7 +16,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         stack.processing.owner.hand,
-        '捨てるカードを選択',
+        '捨てるカードを選択してください',
         1
       );
       Effect.break(stack, stack.processing, card);

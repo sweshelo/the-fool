@@ -26,7 +26,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'owns',
-      'BPを入れ替えるユニットを選択'
+      'BPを入れ替えるユニットを選択してください'
     );
 
     // 入れ替え前の表示BPを保持

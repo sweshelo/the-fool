@@ -34,7 +34,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      'デッキに戻すユニットを選択'
+      'デッキに戻すユニットを選択してください'
     );
 
     const targetCost = target.catalog.cost;

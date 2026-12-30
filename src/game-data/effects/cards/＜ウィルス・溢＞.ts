@@ -22,7 +22,7 @@ export const effects: CardEffects = {
         stack,
         opponent,
         unit => unit.owner.id === stack.processing.owner.id,
-        'レベルを+1するユニットを選択'
+        'レベルを+1するユニットを選択してください'
       );
       Effect.clock(stack, stack.processing, target, 1);
     }

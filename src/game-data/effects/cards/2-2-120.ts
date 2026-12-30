@@ -30,7 +30,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         'opponents',
-        '破壊するユニットを選択'
+        '破壊するユニットを選択してください'
       );
       const bp = target.currentBP;
       Effect.break(stack, self, target, 'effect');

@@ -20,7 +20,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         'opponents',
-        '沈黙を与えるユニットを選択'
+        '沈黙を与えるユニットを選択してください'
       );
       Effect.keyword(stack, self, target, '沈黙');
     }

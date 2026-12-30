@@ -19,7 +19,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '行動権を消費するユニットを選択'
+      '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, self, target, false);
   },
@@ -32,7 +32,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '手札に戻すユニットを選択'
+      '手札に戻すユニットを選択してください'
     );
     Effect.bounce(stack, self, target);
   },

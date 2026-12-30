@@ -15,7 +15,7 @@ async function spiritAttackEffect(stack: StackWithCard<Unit>): Promise<void> {
       stack,
       stack.processing.owner,
       filter,
-      '行動権を消費するユニットを選択'
+      '行動権を消費するユニットを選択してください'
     );
     if (!target) return;
 

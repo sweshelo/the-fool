@@ -25,7 +25,7 @@ const effect = async (stack: StackWithCard<Unit>) => {
         stack,
         stack.processing.owner,
         'owns',
-        '消滅させる自分のユニットを選択'
+        '消滅させる自分のユニットを選択してください'
       );
     }
 
@@ -34,7 +34,7 @@ const effect = async (stack: StackWithCard<Unit>) => {
         stack,
         stack.processing.owner,
         'opponents',
-        '消滅させる相手のユニットを選択'
+        '消滅させる相手のユニットを選択してください'
       );
     }
 
@@ -65,7 +65,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        '消滅させる相手のユニットを選択'
+        '消滅させる相手のユニットを選択してください'
       );
 
       Effect.delete(stack, stack.processing, target);

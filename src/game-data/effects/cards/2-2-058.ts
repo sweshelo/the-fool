@@ -40,7 +40,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【複製】するユニットを選択'
+      '【複製】するユニットを選択してください'
     );
 
     // 複製する

@@ -34,7 +34,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         'owns',
-        '行動権を回復するユニットを選択'
+        '行動権を回復するユニットを選択してください'
       );
 
       // 行動権を回復

@@ -44,7 +44,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      'スピードムーブを与えるユニットを選択'
+      'スピードムーブを与えるユニットを選択してください'
     );
 
     if (target) {

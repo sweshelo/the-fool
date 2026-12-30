@@ -22,7 +22,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       getAngelFilter(stack.processing),
-      '基本BPを+2000し【強制防御】を付与するユニットを選択'
+      '基本BPを+2000し【強制防御】を付与するユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '強制防御');
     Effect.modifyBP(stack, stack.processing, target, 2000, { isBaseBP: true });

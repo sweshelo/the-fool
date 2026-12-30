@@ -34,7 +34,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         virusFilter,
-        '破壊する【ウィルス】ユニットを選択'
+        '破壊する【ウィルス】ユニットを選択してください'
       );
 
       // Get all opponent units for second destruction
@@ -47,7 +47,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '破壊するユニットを選択'
+          '破壊するユニットを選択してください'
         );
 
         Effect.break(stack, stack.processing, target);

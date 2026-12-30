@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       immortalFilter,
-      '消滅させる【不死】ユニットを選択',
+      '消滅させる【不死】ユニットを選択してください',
       2
     );
 

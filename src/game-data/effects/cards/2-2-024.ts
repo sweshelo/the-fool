@@ -22,7 +22,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       getExceptSelfOwnUnitsFilter(stack.processing),
-      'ニュードチャージ'
+      '手札に戻す味方ユニットを選択してください'
     );
 
     // 選んだユニットを手札に戻す

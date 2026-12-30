@@ -9,7 +9,7 @@ const ability = async (stack: StackWithCard): Promise<void> => {
       stack,
       stack.processing.owner,
       'opponents',
-      '手札に戻すユニットを選んで下さい'
+      '手札に戻すユニットを選択してください'
     );
     Effect.bounce(stack, stack.processing, target, 'hand');
   }

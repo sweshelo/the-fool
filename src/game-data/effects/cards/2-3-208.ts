@@ -16,7 +16,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '手札に作成するユニットを選んでください',
+        '手札に作成するユニットを選択してください',
         1
       );
       Effect.make(stack, stack.processing.owner, target);

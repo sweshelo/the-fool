@@ -27,7 +27,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           candidates,
-          '【特殊召喚】するユニットを選択'
+          '【特殊召喚】するユニットを選択してください'
         );
 
         if (target instanceof Unit) {
@@ -55,7 +55,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'デスカウンター[1]を与えるユニットを選択'
+        'デスカウンター[1]を与えるユニットを選択してください'
       );
 
       // デスカウンターを与える

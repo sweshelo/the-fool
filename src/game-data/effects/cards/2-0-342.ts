@@ -32,7 +32,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      'BPを+7000する自分のユニットを選択'
+      'BPを+7000する自分のユニットを選択してください'
     );
 
     // BPを+7000（ターン終了時まで）

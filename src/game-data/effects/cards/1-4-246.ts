@@ -27,7 +27,7 @@ export const effects = {
       stack,
       stack.processing.owner,
       stack.processing.owner.hand,
-      '捨てるカードを選んで下さい'
+      '捨てるカードを選択してください'
     );
     Effect.break(stack, stack.processing, stack.target);
     Effect.break(stack, stack.processing, sacrifice);

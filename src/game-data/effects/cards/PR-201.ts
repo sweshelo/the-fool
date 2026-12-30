@@ -14,7 +14,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'owns',
-        '【複製】し破壊するカードを選択して下さい'
+        '【複製】し破壊するカードを選択してください'
       );
       await Effect.clone(stack, stack.processing, target, stack.processing.owner);
       Effect.break(stack, stack.processing, target, 'effect');

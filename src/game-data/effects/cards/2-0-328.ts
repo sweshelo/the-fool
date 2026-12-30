@@ -14,7 +14,12 @@ export const effects: CardEffects = {
     const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.leaving;
     if (count < 5 || !EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
     await System.show(stack, '異端のエレメント', '敵1体を破壊');
-    const [target] = await EffectHelper.pickUnit(stack, owner, filter, '破壊するユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '破壊するユニットを選択してください'
+    );
     Effect.break(stack, self, target);
   },
 };

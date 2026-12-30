@@ -12,7 +12,12 @@ export const effects: CardEffects = {
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
     await System.show(stack, '聖浄の慈悲', '手札に戻す');
-    const [target] = await EffectHelper.pickUnit(stack, owner, filter, '手札に戻すユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '手札に戻すユニットを選択してください'
+    );
     Effect.bounce(stack, self, target, 'hand');
   },
 
@@ -29,7 +34,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '手札に戻すユニットを選択'
+      '手札に戻すユニットを選択してください'
     );
     Effect.bounce(stack, self, target, 'hand');
   },

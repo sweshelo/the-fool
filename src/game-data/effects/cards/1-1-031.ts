@@ -32,7 +32,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'owns',
-      '5000ダメージを与える自分のユニットを選択'
+      '5000ダメージを与える自分のユニットを選択してください'
     );
 
     // 対戦相手のユニットを選択
@@ -40,7 +40,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '5000ダメージを与える相手のユニットを選択'
+      '5000ダメージを与える相手のユニットを選択してください'
     );
 
     // 選んだユニットにダメージを与える

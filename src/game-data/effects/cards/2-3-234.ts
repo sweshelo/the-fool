@@ -30,7 +30,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '消滅させるユニットを選択'
+      '消滅させるユニットを選択してください'
     );
 
     // それを消滅させる

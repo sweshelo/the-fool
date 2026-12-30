@@ -25,7 +25,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'BPを1/2にするユニットを選択'
+        'BPを1/2にするユニットを選択してください'
       );
 
       // BPを半分に減少させる

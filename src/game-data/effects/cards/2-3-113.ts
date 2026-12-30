@@ -23,7 +23,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          'びっくりさせちゃえ！'
+          '消滅させる敵ユニットを選択してください'
         );
 
         // 選択されたユニットの名前を取得

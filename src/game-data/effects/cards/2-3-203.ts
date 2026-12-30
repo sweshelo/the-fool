@@ -17,7 +17,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        'ダメージを与えるユニットを選択',
+        'ダメージを与えるユニットを選択してください',
         1
       );
       Effect.damage(stack, stack.processing, target, damage, 'effect', '墜天の刻印');
@@ -45,7 +45,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '【スピードムーブ】を与えるユニットを選択',
+          '【スピードムーブ】を与えるユニットを選択してください',
           1
         );
         Effect.speedMove(stack, target);

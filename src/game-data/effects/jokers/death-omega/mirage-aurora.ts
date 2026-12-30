@@ -20,7 +20,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '「ブロックされない」効果を与えるユニットを選択'
+      '「ブロックされない」効果を与えるユニットを選択してください'
     );
 
     // 「ブロックされない」効果を与える

@@ -44,7 +44,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '【複製】して破壊するユニットを選択',
+        '【複製】して破壊するユニットを選択してください',
         1
       );
       await Effect.clone(stack, stack.processing, target, stack.processing.owner);

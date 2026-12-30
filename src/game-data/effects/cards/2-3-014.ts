@@ -50,7 +50,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         targets,
-        '捨てる【侍】ユニットを選択'
+        '捨てる【侍】ユニットを選択してください'
       );
 
       // Move it to trash

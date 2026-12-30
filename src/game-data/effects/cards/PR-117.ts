@@ -25,14 +25,14 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         myInsectFilter,
-        '破壊する【昆虫】ユニットを選択'
+        '破壊する【昆虫】ユニットを選択してください'
       );
 
       const [enemyUnit] = await EffectHelper.pickUnit(
         stack,
         stack.processing.owner,
         enemyActedFilter,
-        '消滅させる対戦相手の行動済ユニットを選択'
+        '消滅させる対戦相手の行動済ユニットを選択してください'
       );
 
       // 自分の昆虫ユニットを破壊し、相手の行動済ユニットを消滅させる

@@ -21,7 +21,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        '行動権を消費するユニットを選択して下さい'
+        '行動権を消費するユニットを選択してください'
       );
       Effect.activate(stack, stack.processing, target, false);
       await Effect.modifyPurple(stack, stack.processing, stack.processing.owner, -1);
@@ -34,7 +34,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        '行動権を消費し【呪縛】を付与するユニットを選択して下さい'
+        '行動権を消費し【呪縛】を付与するユニットを選択してください'
       );
       Effect.activate(stack, stack.processing, target, false);
       Effect.keyword(stack, stack.processing, target, '呪縛');
