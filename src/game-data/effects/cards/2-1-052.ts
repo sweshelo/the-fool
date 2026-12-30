@@ -10,9 +10,14 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    const keyword = battle.own === stack.source ? '防御禁止' : '攻撃禁止';
-    await System.show(stack, 'トランスフォーム', `基本BP+3000\n【${keyword}】を与える`);
-    Effect.modifyBP(stack, stack.processing, battle.own, 3000, { isBaseBP: true });
-    Effect.keyword(stack, stack.processing, battle.own, keyword);
+    if (battle.own === stack.source) {
+      await System.show(stack, 'トランスフォーム', '基本BP+3000\n【防御禁止】を与える');
+      Effect.modifyBP(stack, stack.processing, battle.own, 3000, { isBaseBP: true });
+      Effect.keyword(stack, stack.processing, battle.own, '防御禁止');
+    } else {
+      await System.show(stack, 'トランスフォーム', '基本BP+3000\n【攻撃禁止】を与える');
+      Effect.modifyBP(stack, stack.processing, battle.own, 3000, { isBaseBP: true });
+      Effect.keyword(stack, stack.processing, battle.own, '攻撃禁止');
+    }
   },
 };

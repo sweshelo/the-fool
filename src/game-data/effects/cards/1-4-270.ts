@@ -15,7 +15,7 @@ export const effects: CardEffects = {
     stack.target.currentBP < stack.source.currentBP,
   onBlock: async (stack: StackWithCard) => {
     if (!(stack.target instanceof Unit) || !(stack.source instanceof Unit)) return;
-    await System.show(stack, '合気の神技', '戦闘相手とBPを入れ替える');
+    await System.show(stack, '合気の神技', '戦闘中の相手ユニットとBPを入れ替える');
     const diff = stack.source.currentBP - stack.target.currentBP;
     Effect.modifyBP(stack, stack.processing, stack.target, diff, { event: 'turnEnd', count: 1 });
     Effect.modifyBP(stack, stack.processing, stack.source, -diff, { event: 'turnEnd', count: 1 });

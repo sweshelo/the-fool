@@ -1,4 +1,4 @@
-import { Effect, EffectHelper, System } from '..';
+import { Effect, EffectHelper } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 // SP-049 レリックレイダー
@@ -10,14 +10,22 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    const attacking = battle.opponent === stack.source;
-    await System.show(
-      stack,
-      'レリックレイダー',
-      attacking ? '戦闘相手に1000ダメージ\nBP+3000' : '戦闘相手に1000ダメージ'
-    );
-    Effect.damage(stack, stack.processing, battle.opponent, 1000);
-    if (attacking)
-      Effect.modifyBP(stack, stack.processing, battle.own, 3000, { event: 'turnEnd', count: 1 });
+    await EffectHelper.combine(stack, [
+      {
+        title: 'レリックレイダー',
+        description: '戦闘中の相手ユニットに1000ダメージ',
+        effect: () => Effect.damage(stack, stack.processing, battle.opponent, 1000),
+      },
+      {
+        title: 'レリックレイダー',
+        description: 'BP+3000',
+        condition: battle.opponent === stack.source,
+        effect: () =>
+          Effect.modifyBP(stack, stack.processing, battle.own, 3000, {
+            event: 'turnEnd',
+            count: 1,
+          }),
+      },
+    ]);
   },
 };

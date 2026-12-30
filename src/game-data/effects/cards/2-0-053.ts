@@ -21,10 +21,9 @@ export const effects: CardEffects = {
   checkBlock: stack =>
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
-    EffectHelper.presence(stack, stack.target) === 'present' &&
     stack.target.catalog.species?.includes('悪魔'),
   onBlock: async (stack: StackWithCard) => {
-    await System.show(stack, '魔炎の決意', '味方の【悪魔】ユニットのBP+3000');
+    await System.show(stack, '魔炎の決意', '【悪魔】のBP+3000');
     for (const unit of stack.processing.owner.field.filter(unit =>
       unit.catalog.species?.includes('悪魔')
     )) {
