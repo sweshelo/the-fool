@@ -12,8 +12,12 @@ export const effects: CardEffects = {
   onBattle: async (stack: StackWithCard) => {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
-    const value = stack.processing.owner.opponent.hand.length <= 2 ? 1000 : 3000;
-    await System.show(stack, 'パワーイズジャスティス', `BP+${value}`);
-    Effect.modifyBP(stack, stack.processing, battle.own, value, { event: 'turnEnd', count: 1 });
+    if (stack.processing.owner.opponent.hand.length <= 2) {
+      await System.show(stack, 'パワーイズジャスティス', 'BP+1000');
+      Effect.modifyBP(stack, stack.processing, battle.own, 1000, { event: 'turnEnd', count: 1 });
+    } else {
+      await System.show(stack, 'パワーイズジャスティス', 'BP+3000');
+      Effect.modifyBP(stack, stack.processing, battle.own, 3000, { event: 'turnEnd', count: 1 });
+    }
   },
 };

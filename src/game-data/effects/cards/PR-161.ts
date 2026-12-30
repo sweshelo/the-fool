@@ -16,12 +16,10 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     stack.target.owner === stack.processing.owner &&
     stack.target.catalog.color === Color.PURPLE &&
-    EffectHelper.presence(stack, stack.target) === 'leaving' &&
     stack.processing.owner.trash.some(isPurpleIntercept),
   onBreak: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '逢魔が時', '捨札の紫属性インターセプトをランダムで1枚手札に加える');
-    const [target] = EffectHelper.random(owner.trash.filter(isPurpleIntercept));
+    const [target] = EffectHelper.random(stack.processing.owner.trash.filter(isPurpleIntercept));
     if (target) Effect.move(stack, stack.processing, target, 'hand');
   },
 };

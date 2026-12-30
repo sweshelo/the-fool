@@ -10,9 +10,8 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     stack.processing.owner.opponent.hand.length >= 2,
   onAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '邪を映す水鏡', '相手は手札を1枚選んで捨てる');
-    const opponent = owner.opponent;
+    const opponent = stack.processing.owner.opponent;
     const [target] = await EffectHelper.selectCard(
       stack,
       opponent,

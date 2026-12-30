@@ -10,12 +10,11 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onTurnEnd: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, 'グロウウィルス', '敵1体のレベル+1');
+    await System.show(stack, 'グロウウィルス', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      stack.processing.owner,
+      'opponents',
       'レベルを上げるユニットを選択してください'
     );
     Effect.clock(stack, stack.processing, target, 1);

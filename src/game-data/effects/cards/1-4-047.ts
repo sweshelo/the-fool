@@ -18,7 +18,6 @@ export const effects: CardEffects = {
       '捨てるカードを選択してください',
       2
     );
-    if (targets.length !== 2) return;
     for (const card of targets) Effect.break(stack, stack.processing, card);
     EffectHelper.repeat(2, () => EffectTemplate.draw(owner, stack.core));
   },
