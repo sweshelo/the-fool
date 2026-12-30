@@ -17,7 +17,12 @@ export const effects: CardEffects = {
       return;
 
     await System.show(stack, '黄金騎士の威光', 'コスト2以下のユニットを消滅');
-    const [target] = await EffectHelper.pickUnit(stack, owner, filter, '消滅させるユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      filter,
+      '消滅させるユニットを選択してください'
+    );
     Effect.delete(stack, stack.processing, target);
   },
 };

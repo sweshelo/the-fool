@@ -23,7 +23,7 @@ export const effects: CardEffects = {
             stack,
             self.owner,
             filter,
-            '【消滅効果耐性】を与える【侍】を選択'
+            '【消滅効果耐性】を与える【侍】を選択してください'
           );
           Effect.keyword(stack, self, target, '消滅効果耐性');
         },

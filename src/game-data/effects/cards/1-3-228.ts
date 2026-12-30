@@ -16,7 +16,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【攻撃禁止】を与えるユニットを選択'
+      '【攻撃禁止】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '攻撃禁止');
   },
