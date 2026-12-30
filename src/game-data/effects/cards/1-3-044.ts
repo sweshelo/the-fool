@@ -9,17 +9,16 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit =>
-        unit.owner === stack.processing.owner.opponent && !unit.leaving && unit.catalog.cost <= 3,
+      unit => unit.owner === stack.processing.owner.opponent && unit.catalog.cost <= 3,
       stack.processing.owner
     ),
   onTurnStart: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '転換装置', 'コスト3以下の敵1体を破壊\n相手のCP+2');
+    await System.show(stack, '転換装置', 'コスト3以下のユニットを破壊\n対戦相手のCP+2');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving && unit.catalog.cost <= 3,
+      unit => unit.owner === owner.opponent && unit.catalog.cost <= 3,
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, stack.processing, target);

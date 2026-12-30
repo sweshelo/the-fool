@@ -13,9 +13,13 @@ export const effects: CardEffects = {
       stack.processing.owner.opponent.life.current < stack.processing.owner.opponent.life.max),
   onTurnStart: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    const both = owner.life.current >= 4;
-    await System.show(stack, '停滞の楽園', both ? 'お互いのライフ+1' : 'ライフ+1');
-    Effect.modifyLife(stack, stack.processing, owner, 1);
-    if (both) Effect.modifyLife(stack, stack.processing, owner.opponent, 1);
+    if (owner.life.current >= 4) {
+      await System.show(stack, '停滞の楽園', 'お互いのライフ+1');
+      Effect.modifyLife(stack, stack.processing, owner, 1);
+      Effect.modifyLife(stack, stack.processing, owner.opponent, 1);
+    } else {
+      await System.show(stack, '停滞の楽園', 'ライフ+1');
+      Effect.modifyLife(stack, stack.processing, owner, 1);
+    }
   },
 };

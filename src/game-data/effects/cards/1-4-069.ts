@@ -9,12 +9,11 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner.opponent &&
     EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner),
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '目覚める巨兵', 'BP+8000');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner && !unit.leaving,
+      stack.processing.owner,
+      'owns',
       'BPを+8000するユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, target, 8000, { event: 'turnEnd', count: 1 });

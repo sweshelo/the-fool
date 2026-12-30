@@ -9,7 +9,7 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner && stack.processing.owner.field.length >= 3,
   onTurnEnd: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '卒業', '味方全体の基本BP+2000\n味方1体をランダムで消滅');
+    await System.show(stack, '卒業', '味方全体の基本BP+2000\n自ユニットをランダムで消滅');
     for (const unit of owner.field) {
       Effect.modifyBP(stack, stack.processing, unit, 2000, { isBaseBP: true });
     }

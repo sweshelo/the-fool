@@ -13,14 +13,20 @@ export const effects: CardEffects = {
     (stack.processing.owner.opponent.joker.gauge > 0 || stack.processing.lv === 3),
   onTurnStart: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    const lv = stack.processing.lv;
-    const amount = 15 + 5 * lv;
-    await System.show(
-      stack,
-      'アルカナブレイク',
-      `相手のジョーカーゲージ-${amount}%${lv === 3 ? '\nカードを1枚引く' : ''}`
-    );
-    Effect.modifyJokerGauge(stack, stack.processing, owner.opponent, -amount);
-    if (lv === 3) EffectTemplate.draw(owner, stack.core);
+    switch (stack.processing.lv) {
+      case 1:
+        await System.show(stack, 'アルカナブレイク', '相手のジョーカーゲージ-20%');
+        Effect.modifyJokerGauge(stack, stack.processing, owner.opponent, -20);
+        break;
+      case 2:
+        await System.show(stack, 'アルカナブレイク', '相手のジョーカーゲージ-25%');
+        Effect.modifyJokerGauge(stack, stack.processing, owner.opponent, -25);
+        break;
+      case 3:
+        await System.show(stack, 'アルカナブレイク', '相手のジョーカーゲージ-30%\nカードを1枚引く');
+        Effect.modifyJokerGauge(stack, stack.processing, owner.opponent, -30);
+        EffectTemplate.draw(owner, stack.core);
+        break;
+    }
   },
 };
