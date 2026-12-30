@@ -20,13 +20,13 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner === owner && !unit.leaving,
-      'レベルを上げる味方ユニットを選択'
+      'レベルを上げる味方ユニットを選択してください'
     );
     const [enemy] = await EffectHelper.pickUnit(
       stack,
       owner,
       unit => unit.owner === owner.opponent && !unit.leaving,
-      'レベルを上げる敵ユニットを選択'
+      'レベルを上げる敵ユニットを選択してください'
     );
     Effect.clock(stack, stack.processing, ally, 1);
     Effect.clock(stack, stack.processing, enemy, 1);

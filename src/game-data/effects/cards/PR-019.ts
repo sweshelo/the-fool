@@ -15,7 +15,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner === owner.opponent && !unit.leaving,
-      '【呪縛】を与えるユニットを選択'
+      '【呪縛】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '呪縛');
   },
