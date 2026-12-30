@@ -9,7 +9,7 @@ export const effects: CardEffects = {
     !!EffectHelper.battleUnits(stack) &&
     stack.processing.owner.field.some(unit => unit.catalog.species?.includes('珍獣')),
   onBattle: async (stack: StackWithCard) => {
-    await System.show(stack, '突進', '味方の【珍獣】ユニットのBP+3000');
+    await System.show(stack, '突進', '【珍獣】のBP+3000');
     for (const unit of stack.processing.owner.field.filter(unit =>
       unit.catalog.species?.includes('珍獣')
     )) {

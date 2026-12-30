@@ -20,7 +20,6 @@ export const effects: CardEffects = {
       stack.target instanceof Unit &&
       stack.target.owner === owner &&
       stack.target.catalog.species?.includes('獣') &&
-      EffectHelper.presence(stack, stack.target) === 'present' &&
       owner.opponent.field.length > 0
     );
   },

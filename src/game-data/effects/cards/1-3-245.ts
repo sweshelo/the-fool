@@ -14,22 +14,21 @@ export const effects: CardEffects = {
     if (!battle) return;
 
     const { owner, lv } = stack.processing;
-    const players = [];
     switch (lv) {
       case 1:
         await System.show(stack, '闇取引', 'BP+3000\n相手はカードを1枚引く');
-        players.push(owner.opponent);
+        EffectTemplate.draw(owner.opponent, stack.core);
         break;
       case 2:
         await System.show(stack, '闇取引', 'BP+3000\nお互いにカードを1枚引く');
-        players.push(owner, owner.opponent);
+        EffectTemplate.draw(owner, stack.core);
+        EffectTemplate.draw(owner.opponent, stack.core);
         break;
       case 3:
         await System.show(stack, '闇取引', 'BP+3000\nカードを1枚引く');
-        players.push(owner);
+        EffectTemplate.draw(owner, stack.core);
         break;
     }
     Effect.modifyBP(stack, stack.processing, battle.own, 3000, { event: 'turnEnd', count: 1 });
-    players.forEach(player => EffectTemplate.draw(player, stack.core));
   },
 };
