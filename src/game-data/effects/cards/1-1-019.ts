@@ -11,7 +11,8 @@ export const effects: CardEffects = {
       {
         title: '援軍／珍獣',
         description: '【珍獣】ユニットを1枚引く',
-        effect: () => EffectTemplate.randomReinforcements(stack, '珍獣'),
+        effect: () =>
+          EffectTemplate.reinforcements(stack, stack.processing.owner, { species: '珍獣' }),
       },
       {
         title: 'サポーター／珍獣',

@@ -119,17 +119,6 @@ export class EffectTemplate {
     return undefined;
   }
 
-  /** 援軍：指定種族のユニットをデッキからランダムに手札へ加える。 */
-  static randomReinforcements(stack: StackWithCard, species: Species, count = 1): void {
-    const self = stack.processing;
-    const candidates = self.owner.deck.filter(
-      card => card instanceof Unit && card.catalog.species?.includes(species)
-    );
-    for (const card of EffectHelper.random(candidates, count)) {
-      Effect.move(stack, self, card, 'hand');
-    }
-  }
-
   /** サポーター：指定種族の味方のBPを継続的に上げる。fieldEffect から呼び出す。 */
   static supporter(stack: StackWithCard<Unit>, species: Species, bp: number): void {
     const self = stack.processing;

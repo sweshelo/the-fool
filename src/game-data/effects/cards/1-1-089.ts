@@ -1,10 +1,12 @@
 import { Unit } from '@/package/core/class/card';
-import { EffectTemplate, System } from '..';
+import { EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 async function drawDragons(stack: StackWithCard, count: number) {
   await System.show(stack, '竜の胎動', `【ドラゴン】ユニットを${count}枚引く`);
-  EffectTemplate.randomReinforcements(stack, 'ドラゴン', count);
+  EffectHelper.repeat(count, () =>
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { species: 'ドラゴン' })
+  );
 }
 
 // 1-1-089 竜の胎動

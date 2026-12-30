@@ -11,7 +11,8 @@ export const effects: CardEffects = {
       {
         title: '援軍／天使',
         description: '【天使】ユニットを1枚引く',
-        effect: () => EffectTemplate.randomReinforcements(stack, '天使'),
+        effect: () =>
+          EffectTemplate.reinforcements(stack, stack.processing.owner, { species: '天使' }),
       },
       {
         title: 'サポーター／天使',
