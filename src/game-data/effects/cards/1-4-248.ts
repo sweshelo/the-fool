@@ -9,14 +9,14 @@ export const effects: CardEffects = {
   checkPlayerAttack: stack =>
     stack.target === stack.processing.owner && stack.processing.owner.field.length > 0,
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(
       stack,
       '燎原の火炎',
-      '最もBPが高い味方1体をランダムで破壊\n赤属性以外の全ユニットに5000ダメージ'
+      'BPが最も高い自ユニットをランダムで破壊\n赤属性以外の全ユニットに5000ダメージ'
     );
-    const max = Math.max(...owner.field.map(unit => unit.currentBP));
-    const [target] = EffectHelper.random(owner.field.filter(unit => unit.currentBP === max));
+    const field = stack.processing.owner.field;
+    const max = Math.max(...field.map(unit => unit.currentBP));
+    const [target] = EffectHelper.random(field.filter(unit => unit.currentBP === max));
     if (target) Effect.break(stack, stack.processing, target);
     for (const unit of stack.core.players
       .flatMap(player => player.field)

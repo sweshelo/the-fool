@@ -9,16 +9,16 @@ export const effects: CardEffects = {
     stack.target === stack.processing.owner &&
     EffectHelper.isUnitSelectable(
       stack.core,
-      unit => unit.owner === stack.processing.owner && !unit.leaving && unit.lv < 3,
+      unit => unit.owner === stack.processing.owner && unit.lv < 3,
       stack.processing.owner
     ),
   onPlayerAttack: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '絶対者の理', '味方1体をオーバークロック');
+    await System.show(stack, '絶対者の理', 'ユニットをオーバークロック');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving && unit.lv < 3,
+      unit => unit.owner === owner && unit.lv < 3,
       'オーバークロックさせるユニットを選択してください'
     );
     Effect.clock(stack, stack.processing, target, 3 - target.lv);

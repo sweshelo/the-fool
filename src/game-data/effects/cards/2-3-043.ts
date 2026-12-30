@@ -14,20 +14,25 @@ export const effects: CardEffects = {
       ? stack.source instanceof Unit && EffectHelper.presence(stack, stack.source) === 'present'
       : EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner)),
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    if (stack.processing.lv === 1) {
-      if (!(stack.source instanceof Unit)) return;
-      await System.show(stack, 'デス・ハンズ', 'アタックしたユニットを破壊');
-      Effect.break(stack, stack.processing, stack.source);
-    } else {
-      await System.show(stack, 'デス・ハンズ', '敵1体を破壊');
-      const [target] = await EffectHelper.pickUnit(
-        stack,
-        owner,
-        unit => unit.owner === owner.opponent && !unit.leaving,
-        '破壊するユニットを選択してください'
-      );
-      Effect.break(stack, stack.processing, target);
+    switch (stack.processing.lv) {
+      case 1: {
+        if (!(stack.source instanceof Unit)) return;
+        await System.show(stack, 'デス・ハンズ', 'アタックしたユニットを破壊');
+        Effect.break(stack, stack.processing, stack.source);
+        break;
+      }
+      case 2:
+      case 3: {
+        await System.show(stack, 'デス・ハンズ', 'ユニットを破壊');
+        const [target] = await EffectHelper.pickUnit(
+          stack,
+          stack.processing.owner,
+          'opponents',
+          '破壊するユニットを選択してください'
+        );
+        Effect.break(stack, stack.processing, target);
+        break;
+      }
     }
   },
 };

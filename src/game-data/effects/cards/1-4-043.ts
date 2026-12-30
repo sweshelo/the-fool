@@ -9,9 +9,10 @@ export const effects: CardEffects = {
     stack.target === stack.processing.owner &&
     stack.processing.owner.opponent.field.some(unit => unit.hasKeyword('次元干渉')),
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '対空ミサイル', '【次元干渉】を持つ敵全体を破壊');
-    for (const unit of owner.opponent.field.filter(unit => unit.hasKeyword('次元干渉')))
+    for (const unit of stack.processing.owner.opponent.field.filter(unit =>
+      unit.hasKeyword('次元干渉')
+    ))
       Effect.break(stack, stack.processing, unit);
   },
 };

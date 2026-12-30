@@ -8,8 +8,8 @@ export const effects: CardEffects = {
   checkPlayerAttack: stack =>
     stack.target === stack.processing.owner && stack.processing.owner.opponent.field.length > 0,
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '眠りの森', '敵全体に【沈黙】を与える');
-    for (const unit of owner.opponent.field) Effect.keyword(stack, stack.processing, unit, '沈黙');
+    for (const unit of stack.processing.owner.opponent.field)
+      Effect.keyword(stack, stack.processing, unit, '沈黙');
   },
 };

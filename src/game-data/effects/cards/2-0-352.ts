@@ -11,10 +11,9 @@ export const effects: CardEffects = {
     stack.source instanceof Unit &&
     EffectHelper.presence(stack, stack.source) === 'present',
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.source instanceof Unit)) return;
     await System.show(stack, '毒姫の誘惑', 'アタックしたユニットを消滅\nライフ+1');
     Effect.delete(stack, stack.processing, stack.source);
-    Effect.modifyLife(stack, stack.processing, owner, 1);
+    Effect.modifyLife(stack, stack.processing, stack.processing.owner, 1);
   },
 };
