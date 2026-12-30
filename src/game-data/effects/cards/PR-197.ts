@@ -13,7 +13,6 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     const target = stack.target;
     await EffectHelper.combine(stack, [
@@ -27,7 +26,7 @@ export const effects: CardEffects = {
         description: '敵全体の基本BP-3000',
         condition: stack.processing instanceof Intercept && stack.processing.remain === 0,
         effect: () => {
-          for (const unit of owner.opponent.field)
+          for (const unit of stack.processing.owner.opponent.field)
             Effect.modifyBP(stack, stack.processing, unit, -3000, { isBaseBP: true });
         },
       },

@@ -8,14 +8,12 @@ export const effects: CardEffects = {
   // あなたのユニットがフィールドに出た時、それ以外の全てのユニットに1000ダメージを与える。
   checkDrive: stack =>
     stack.source === stack.processing.owner &&
-    stack.core.players
-      .flatMap(player => player.field)
-      .some(unit => unit !== stack.target && !unit.leaving),
+    stack.core.players.flatMap(player => player.field).some(unit => unit !== stack.target),
   onDrive: async (stack: StackWithCard) => {
-    await System.show(stack, 'レイニーブレイズ', '登場した味方以外の全ユニットに1000ダメージ');
+    await System.show(stack, 'レイニーブレイズ', 'フィールドに出たユニット以外に1000ダメージ');
     for (const unit of stack.core.players
       .flatMap(player => player.field)
-      .filter(unit => unit !== stack.target && !unit.leaving))
+      .filter(unit => unit !== stack.target))
       Effect.damage(stack, stack.processing, unit, 1000);
   },
 };
