@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, 'サバイバルプログラム', '戦闘相手の基本BP-5000');
+    await System.show(stack, 'サバイバルプログラム', '戦闘中の相手ユニットの基本BP-5000');
     Effect.modifyBP(stack, stack.processing, battle.opponent, -5000, { isBaseBP: true });
   },
 };

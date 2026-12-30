@@ -10,10 +10,7 @@ export const effects: CardEffects = {
     return battle && battle.own.currentBP === battle.opponent.currentBP;
   },
   onBattle: async (stack: StackWithCard) => {
-    const battle = EffectHelper.battleUnits(stack);
-    if (!battle) return;
-
-    await System.show(stack, 'デッドヒート', '対戦相手に1ライフダメージ');
-    Effect.modifyLife(stack, stack.processing, battle.opponent.owner, -1);
+    await System.show(stack, 'デッドヒート', '1ライフダメージ');
+    Effect.modifyLife(stack, stack.processing, stack.processing.owner.opponent, -1);
   },
 };

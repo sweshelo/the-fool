@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, '小さな木の実', '戦闘相手と同じBPになる');
+    await System.show(stack, '小さな木の実', '戦闘中の相手ユニットと同じBPになる');
     Effect.modifyBP(
       stack,
       stack.processing,

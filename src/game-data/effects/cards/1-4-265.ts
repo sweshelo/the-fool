@@ -11,12 +11,12 @@ export const effects: CardEffects = {
     if (!battle) return;
 
     await System.show(stack, '呉越同舟', 'BP+[種族数×1500]');
-    const species = new Set(
-      stack.processing.owner.field.flatMap(unit => unit.catalog.species ?? [])
+    Effect.modifyBP(
+      stack,
+      stack.processing,
+      battle.own,
+      new Set(stack.processing.owner.field.flatMap(unit => unit.catalog.species ?? [])).size * 1500,
+      { event: 'turnEnd', count: 1 }
     );
-    Effect.modifyBP(stack, stack.processing, battle.own, species.size * 1500, {
-      event: 'turnEnd',
-      count: 1,
-    });
   },
 };

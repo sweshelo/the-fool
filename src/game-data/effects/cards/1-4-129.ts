@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, '盛者必衰', '戦闘相手のBP-7000');
+    await System.show(stack, '盛者必衰', '戦闘中の相手ユニットのBP-7000');
     Effect.modifyBP(stack, stack.processing, battle.opponent, -7000, {
       event: 'turnEnd',
       count: 1,
