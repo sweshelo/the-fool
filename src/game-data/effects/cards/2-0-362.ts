@@ -9,10 +9,11 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.processing.owner.hand.length < stack.core.room.rule.player.max.hand,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '夢は大きく', 'コスト6以上のカードを2枚までランダムで手札に加える');
-    const cards = owner.deck.filter(card => card.catalog.cost >= 6);
-    for (const card of EffectHelper.random(cards, 2))
+    for (const card of EffectHelper.random(
+      stack.processing.owner.deck.filter(card => card.catalog.cost >= 6),
+      2
+    ))
       Effect.move(stack, stack.processing, card, 'hand');
   },
 };

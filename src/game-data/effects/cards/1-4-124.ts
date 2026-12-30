@@ -9,7 +9,7 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner && stack.processing.owner.opponent.cp.current > 0,
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '魔光結集', 'CP+[相手のCP×1]');
+    await System.show(stack, '魔光結集', 'CP+[対戦相手のCP×1]');
     Effect.modifyCP(stack, stack.processing, owner, owner.opponent.cp.current);
   },
 };

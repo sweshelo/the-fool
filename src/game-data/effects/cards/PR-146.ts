@@ -9,12 +9,11 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '小さき命', '基本BP-1000\n【攻撃禁止】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      stack.processing.owner,
+      'opponents',
       '基本BPを-1000するユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, target, -1000, { isBaseBP: true });

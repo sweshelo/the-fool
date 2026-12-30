@@ -10,7 +10,6 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.processing.owner.field.some(unit => unit.catalog.color === Color.YELLOW),
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(
       stack,
       'コード：エニグマ',
@@ -20,6 +19,7 @@ export const effects: CardEffects = {
       Effect.activate(stack, stack.processing, unit, false);
       Effect.keyword(stack, stack.processing, unit, '呪縛');
     }
-    for (const unit of owner.field) Effect.keyword(stack, stack.processing, unit, '不屈');
+    for (const unit of stack.processing.owner.field)
+      Effect.keyword(stack, stack.processing, unit, '不屈');
   },
 };

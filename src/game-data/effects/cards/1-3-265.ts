@@ -10,11 +10,11 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '養分補給', '味方1体の基本BP-2000\n味方1体の基本BP+3000');
+    await System.show(stack, '養分補給', '基本BP-2000\n基本BP+3000');
     const [lower] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '基本BPを-2000するユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, lower, -2000, { isBaseBP: true });

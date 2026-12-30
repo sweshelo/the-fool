@@ -11,17 +11,17 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '表裏の泉', '味方と敵1体ずつの行動権を消費\n【呪縛】を与える');
+    await System.show(stack, '表裏の泉', 'お互いのユニットの行動権を消費\n【呪縛】を与える');
     const [own] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '行動権を消費する味方ユニットを選択してください'
     );
     const [opponent] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '行動権を消費する敵ユニットを選択してください'
     );
     for (const unit of [own, opponent]) {

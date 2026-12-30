@@ -10,11 +10,11 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'owns', stack.processing.owner),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '天啓の幻光', '味方1体に【加護】を与える\n味方全体に【神託】を与える');
+    await System.show(stack, '天啓の幻光', '【加護】を与える\n味方全体に【神託】を与える');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '【加護】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '加護');

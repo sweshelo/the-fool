@@ -13,12 +13,12 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '呪いの贈り物',
-      '敵1体のレベルを3にする\nお互いにインターセプトカードを1枚引く'
+      'レベルを3にする\nお互いにインターセプトカードを1枚引く'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       'レベルを3にするユニットを選択してください'
     );
     Effect.clock(stack, stack.processing, target, 3 - target.lv, true);

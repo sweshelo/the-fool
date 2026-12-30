@@ -8,9 +8,8 @@ export const effects: CardEffects = {
   checkDrive: stack =>
     stack.source === stack.processing.owner && stack.processing.owner.opponent.field.length >= 3,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '方向性の違い', '敵全体の基本BP-1000');
-    for (const unit of owner.opponent.field) {
+    for (const unit of stack.processing.owner.opponent.field) {
       Effect.modifyBP(stack, stack.processing, unit, -1000, { isBaseBP: true });
     }
   },
