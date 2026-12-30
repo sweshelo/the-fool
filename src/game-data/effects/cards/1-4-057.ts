@@ -10,10 +10,9 @@ export const effects: CardEffects = {
     stack.processing.owner.opponent.field.filter(unit => !unit.active).length >= 2 &&
     stack.processing.owner.hand.length < stack.core.room.rule.player.max.hand,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'マジカルハット', 'トリガーカードを2枚引く');
     EffectHelper.repeat(2, () =>
-      EffectTemplate.reinforcements(stack, owner, { type: ['trigger'] })
+      EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['trigger'] })
     );
   },
 };

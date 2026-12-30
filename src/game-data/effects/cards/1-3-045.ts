@@ -4,10 +4,11 @@ import type { CardEffects, StackWithCard } from '../schema/types';
 
 function matchingSpecies({ target, processing }: StackWithCard) {
   if (!(target instanceof Unit)) return [];
-  const field = processing.owner.opponent.field;
   return (
     target.catalog.species?.filter(
-      kind => field.filter(unit => unit.catalog.species?.includes(kind)).length >= 4
+      kind =>
+        processing.owner.opponent.field.filter(unit => unit.catalog.species?.includes(kind))
+          .length >= 4
     ) ?? []
   );
 }
@@ -32,8 +33,7 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.processing.owner.hand.length < stack.core.room.rule.player.max.hand,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '不毛の大地', 'カードを1枚引く');
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(stack.processing.owner, stack.core);
   },
 };

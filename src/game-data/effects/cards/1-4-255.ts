@@ -11,17 +11,17 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onTurnStart: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, 'ミスディレクション', '味方と敵1体ずつを手札に戻す');
+    await System.show(stack, 'ミスディレクション', 'お互いのユニットを手札に戻す');
     const [own] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       '手札に戻す味方ユニットを選択してください'
     );
     const [opponent] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      'opponents',
       '手札に戻す敵ユニットを選択してください'
     );
     Effect.bounce(stack, stack.processing, own, 'hand');

@@ -11,7 +11,11 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
     await System.show(stack, 'デイトレーダー', 'CP+[敵のレベル2以上のユニット数×1]');
-    const count = owner.opponent.field.filter(unit => unit.lv >= 2).length;
-    Effect.modifyCP(stack, stack.processing, owner, count);
+    Effect.modifyCP(
+      stack,
+      stack.processing,
+      owner,
+      owner.opponent.field.filter(unit => unit.lv >= 2).length
+    );
   },
 };
