@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   checkDrive: stack =>
     stack.source === stack.processing.owner && stack.processing.owner.life.current <= 3,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '輝ける明星', '紫ゲージ+4');
-    await Effect.modifyPurple(stack, stack.processing, owner, 4);
+    await Effect.modifyPurple(stack, stack.processing, stack.processing.owner, 4);
   },
 };

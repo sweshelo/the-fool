@@ -11,8 +11,12 @@ export const effects: CardEffects = {
     stack.processing.owner.field.some(unit => unit.catalog.color === Color.PURPLE),
   onDrive: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
-    await System.show(stack, '仮面舞踏会', '紫ゲージ+[味方の紫属性ユニット数×1]');
-    const count = owner.field.filter(unit => unit.catalog.color === Color.PURPLE).length;
-    await Effect.modifyPurple(stack, stack.processing, owner, count);
+    await System.show(stack, '仮面舞踏会', '紫ゲージ+[紫属性ユニット×1]');
+    await Effect.modifyPurple(
+      stack,
+      stack.processing,
+      owner,
+      owner.field.filter(unit => unit.catalog.color === Color.PURPLE).length
+    );
   },
 };

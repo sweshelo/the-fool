@@ -11,19 +11,18 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     !!stack.target.catalog.species?.length,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(
       stack,
       '縄張り争い',
-      '登場したユニットと同じ種族の全ユニットを破壊\n紫ゲージ-3'
+      'フィールドに出たユニットと同じ種族の全ユニットを破壊\n紫ゲージ-3'
     );
     const { species } = stack.target.catalog;
     const targets = stack.core.players
       .flatMap(player => player.field)
-      .filter(unit => !unit.leaving && unit.catalog.species?.some(kind => species?.includes(kind)));
+      .filter(unit => unit.catalog.species?.some(kind => species?.includes(kind)));
     for (const unit of targets) Effect.break(stack, stack.processing, unit);
     if (targets.some(unit => unit.leaving?.destination === 'trash'))
-      await Effect.modifyPurple(stack, stack.processing, owner, -3);
+      await Effect.modifyPurple(stack, stack.processing, stack.processing.owner, -3);
   },
 };

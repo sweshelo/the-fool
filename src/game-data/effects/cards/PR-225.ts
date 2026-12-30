@@ -15,7 +15,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '思い出写真館',
-      '捨札のインターセプトを1枚手札に加え、レベル+1\n紫ゲージ-1'
+      'インターセプトカードを捨札から1枚選んで回収\n回収したカードのレベル+1\n紫ゲージ-1'
     );
     const [target] = await EffectHelper.selectCard(
       stack,

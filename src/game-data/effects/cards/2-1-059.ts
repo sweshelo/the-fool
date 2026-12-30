@@ -8,7 +8,6 @@ export const effects: CardEffects = {
   checkDrive: stack =>
     stack.source === stack.processing.owner && (stack.processing.owner.purple ?? 0) >= 4,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '異端審問', '最も多い属性以外の全ユニットを破壊\n紫ゲージ-4');
     const groups = Map.groupBy(
       stack.core.players.flatMap(player => player.field),
@@ -19,6 +18,6 @@ export const effects: CardEffects = {
       if (units.length === most) continue;
       for (const unit of units) Effect.break(stack, stack.processing, unit);
     }
-    await Effect.modifyPurple(stack, stack.processing, owner, -4);
+    await Effect.modifyPurple(stack, stack.processing, stack.processing.owner, -4);
   },
 };

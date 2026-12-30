@@ -17,8 +17,7 @@ export const effects: CardEffects = {
 
   checkTurnStart: stack => stack.source === stack.processing.owner,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-    await System.show(stack, '大好物', 'インターセプトを1枚引く');
-    EffectTemplate.reinforcements(stack, owner, { type: ['intercept'] });
+    await System.show(stack, '大好物', 'インターセプトカードを1枚引く');
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['intercept'] });
   },
 };

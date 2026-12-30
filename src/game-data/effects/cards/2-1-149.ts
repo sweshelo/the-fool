@@ -14,10 +14,9 @@ export const effects: CardEffects = {
     EffectHelper.presence(stack, stack.target) === 'present' &&
     stack.target.catalog.color === Color.PURPLE,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, '紫黒の追跡者', '【スピードムーブ】を与える\n紫ゲージ-1');
     Effect.speedMove(stack, stack.target);
-    await Effect.modifyPurple(stack, stack.processing, owner, -1);
+    await Effect.modifyPurple(stack, stack.processing, stack.processing.owner, -1);
   },
 };
