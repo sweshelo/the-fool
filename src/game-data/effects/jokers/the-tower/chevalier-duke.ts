@@ -5,7 +5,7 @@ import { Delta } from '@/package/core/class/delta';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     return EffectHelper.isUnitSelectable(core, 'owns', player);
   },
 

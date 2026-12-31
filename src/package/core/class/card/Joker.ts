@@ -23,7 +23,7 @@ export class Joker extends Card {
 
   /**
    * Dynamic property: checks if this joker is available to use
-   * Depends on player's gauge and checkJoker conditions
+   * Depends on player's gauge and canUseJoker conditions
    */
   get isAvailable(): boolean {
     try {
@@ -42,7 +42,7 @@ export class Joker extends Card {
           : false;
 
       const hasEnoughCp = player.cp.current >= this.cost;
-      const meetsConditions = this.catalog.checkJoker?.(player, core) ?? false;
+      const meetsConditions = this.catalog.canUseJoker?.(player, core) ?? false;
 
       return hasEnoughCp && meetsConditions && !hasActivatedJoker && hasJokerGauge;
     } catch {

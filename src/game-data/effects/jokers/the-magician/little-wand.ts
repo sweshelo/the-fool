@@ -3,7 +3,7 @@ import { Effect } from '../../engine/effect';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (_player, _core) => {
+  canUseJoker: (_player, _core) => {
     return true;
   },
 

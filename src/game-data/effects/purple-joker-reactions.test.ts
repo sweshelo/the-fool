@@ -18,6 +18,15 @@ function setup() {
 }
 
 const { Joker } = await import('@/package/core/class/card/Joker');
+const { jokerEffects } = await import('./jokers');
+
+test('実装済みのJOKER本体は使用判定と発動への反応を区別する', () => {
+  for (const [id, effects] of Object.entries(jokerEffects)) {
+    if (!effects) continue;
+    expect(typeof effects.canUseJoker, id).toBe('function');
+    expect(effects.checkJoker, id).toBeUndefined();
+  }
+});
 for (const before of [1, 4, 5])
   test('絶体絶命は相手の紫ゲージを増やす効果に反応する 増加前' + before, async () => {
     const { owner, core, opponent } = setup();
@@ -79,7 +88,9 @@ for (const inHand of [false, true])
     expect(owner.joker.gauge).toBe(0);
     expect(other.active).toBe(false);
     expect(own.active).toBe(false);
+    expect(joker.isAvailable).toBe(true);
     await activate();
+    expect(joker.isAvailable).toBe(false);
     expect(owner.trash).toContain(card);
     expect(owner.joker.gauge).toBe(30);
     expect(own.active).toBe(false);
