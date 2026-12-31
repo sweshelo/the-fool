@@ -10,7 +10,7 @@ export const effects: CardEffects = {
     const owner = stack.processing.owner;
     if (!EffectHelper.isVirusInjectable(owner.opponent)) return;
 
-    await System.show(stack, 'フォース＜ウィルス・貫＞', '＜ウィルス・貫＞を特殊召喚');
+    await System.show(stack, 'フォース＜ウィルス・貫＞', '＜ウィルス・貫＞を【特殊召喚】');
     await EffectTemplate.virusInject(stack, owner.opponent, '＜ウィルス・貫＞');
   },
 };

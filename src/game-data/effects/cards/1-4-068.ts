@@ -12,7 +12,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '神秘の攻具', '＜ウィルス・攻＞を特殊召喚\n相手ユニットの基本BP-2000');
+    await System.show(stack, '神秘の攻具', '＜ウィルス・攻＞を【特殊召喚】\n基本BP-2000');
     await EffectTemplate.virusInject(stack, owner.opponent, '＜ウィルス・攻＞');
     const [target] = await EffectHelper.pickUnit(
       stack,

@@ -16,10 +16,10 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '捕縛の雷光',
-      '＜ウィルス・縛＞を特殊召喚\n相手の行動済ユニットを手札に戻す'
+      '＜ウィルス・縛＞を【特殊召喚】\n行動済ユニットを手札に戻す'
     );
     await EffectTemplate.virusInject(stack, owner.opponent, '＜ウィルス・縛＞');
-    const filter = (unit: Unit) => !unit.leaving && unit.owner === owner.opponent && !unit.active;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.active;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
     const [target] = await EffectHelper.pickUnit(
       stack,

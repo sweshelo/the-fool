@@ -14,7 +14,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'ジェネレイト＜ウィルス・炎＞',
-      '＜ウィルス・炎＞を特殊召喚\n【無我の境地】を得る'
+      '＜ウィルス・炎＞を【特殊召喚】\n【無我の境地】を得る'
     );
     await EffectTemplate.virusInject(stack, owner, '＜ウィルス・炎＞');
     Effect.keyword(stack, self, self, '無我の境地');

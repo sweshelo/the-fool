@@ -15,15 +15,14 @@ export const effects: CardEffects = {
     );
   },
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(
       stack,
       '火炎の咆哮',
-      '＜ウィルス・炎＞を特殊召喚\n登場したユニットに【スピードムーブ】を付与'
+      '＜ウィルス・炎＞を【特殊召喚】\nフィールドに出たユニットに【スピードムーブ】を付与'
     );
-    await EffectTemplate.virusInject(stack, owner.opponent, '＜ウィルス・炎＞');
+    await EffectTemplate.virusInject(stack, stack.processing.owner.opponent, '＜ウィルス・炎＞');
     Effect.speedMove(stack, stack.target);
   },
 };
