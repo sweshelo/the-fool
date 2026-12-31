@@ -25,12 +25,12 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'ビフォーアフター',
-      '味方1体をデッキに戻す\nコスト5以下の紫属性ユニットを【特殊召喚】\nカードを1枚引く'
+      '自ユニットをデッキに戻す\nコスト5以下の紫属性ユニットを【特殊召喚】\nカードを1枚引く'
     );
     const [own] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && !unit.leaving,
+      'owns',
       'デッキに戻すユニットを選択してください'
     );
 
