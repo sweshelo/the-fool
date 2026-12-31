@@ -7,8 +7,7 @@ export const effects: CardEffects = {
   // あなたのユニットがフィールドに出た時、あなたはカードを2枚引く。
   checkDrive: stack => stack.source === stack.processing.owner,
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ハウリング', 'カードを2枚引く');
-    EffectHelper.repeat(2, () => EffectTemplate.draw(owner, stack.core));
+    EffectHelper.repeat(2, () => EffectTemplate.draw(stack.processing.owner, stack.core));
   },
 };

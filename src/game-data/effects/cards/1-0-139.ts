@@ -11,10 +11,9 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(stack, 'ハンティング・アイ', '【貫通】を与える');
-    Effect.keyword(stack, self, stack.target, '貫通');
+    Effect.keyword(stack, stack.processing, stack.target, '貫通');
   },
 };

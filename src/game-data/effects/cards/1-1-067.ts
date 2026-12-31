@@ -4,7 +4,7 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 function canSelect(unit: Unit, owner: Player) {
-  return !unit.leaving && unit.owner === owner.opponent && !unit.active;
+  return unit.owner === owner.opponent && !unit.active;
 }
 
 // 1-1-067 魂砕き

@@ -11,10 +11,9 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(stack, 'ナチュラルフルーツ', '基本BP+2000');
-    Effect.modifyBP(stack, self, stack.target, 2000, { isBaseBP: true });
+    Effect.modifyBP(stack, stack.processing, stack.target, 2000, { isBaseBP: true });
   },
 };

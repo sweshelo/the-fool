@@ -7,16 +7,13 @@ export const effects: CardEffects = {
   // あなたのユニットがフィールドに出た時、対戦相手の全ての行動済ユニットに3000ダメージを与える。
   checkDrive: stack => {
     const owner = stack.processing.owner;
-    return (
-      stack.source === owner && owner.opponent.field.some(unit => !unit.active && !unit.leaving)
-    );
+    return stack.source === owner && owner.opponent.field.some(unit => !unit.active);
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, 'ショックライトニング', '敵の行動済ユニット全体に3000ダメージ');
-    owner.opponent.field
-      .filter(unit => !unit.active && !unit.leaving)
+    await System.show(stack, 'ショックライトニング', '行動済の敵全体に3000ダメージ');
+    self.owner.opponent.field
+      .filter(unit => !unit.active)
       .forEach(unit => Effect.damage(stack, self, unit, 3000));
   },
 };

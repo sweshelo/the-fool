@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '鎮静剤', 'レベル-1');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'all',
       'レベルを下げるユニットを選択してください'
     );

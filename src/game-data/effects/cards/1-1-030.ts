@@ -4,7 +4,7 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 function canSelect(unit: Unit, owner: Player) {
-  return !unit.leaving && unit.owner === owner && unit.catalog.species?.includes('珍獣') === true;
+  return unit.owner === owner && unit.catalog.species?.includes('珍獣') === true;
 }
 
 // 1-1-030 威嚇のオーラ
@@ -21,7 +21,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '威嚇のオーラ', '味方の【珍獣】のレベル+1');
+    await System.show(stack, '威嚇のオーラ', '【珍獣】のレベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

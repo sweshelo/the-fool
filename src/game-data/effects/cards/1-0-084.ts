@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'フォトン・ソード', '行動権を回復');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'owns',
       '行動権を回復するユニットを選択してください'
     );
