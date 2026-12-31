@@ -9,11 +9,10 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) =>
-      unit.owner === owner.opponent && !unit.leaving && unit.currentBP >= 8000;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.currentBP >= 8000;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
-    await System.show(stack, 'デリート', 'BP8000以上を破壊');
+    await System.show(stack, 'デリート', 'BP8000以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

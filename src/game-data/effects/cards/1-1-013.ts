@@ -14,7 +14,7 @@ export const effects: CardEffects = {
     await System.show(stack, 'ロスト', 'お互いに手札を1枚ランダムで捨てる');
     for (const player of [owner, owner.opponent]) {
       const [card] = EffectHelper.random(player.hand);
-      if (card) Effect.handes(stack, self, card);
+      if (card) Effect.break(stack, self, card);
     }
   },
 };

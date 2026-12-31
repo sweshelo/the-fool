@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   // このユニットがプレイヤーアタックに成功した時、あなたのCPを+1する。
   onPlayerAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'チャージ', 'CP+1');
-    Effect.modifyCP(stack, self, owner, 1);
+    Effect.modifyCP(stack, self, self.owner, 1);
   },
 };

@@ -7,8 +7,7 @@ export const effects: CardEffects = {
   // ■援軍／ドラゴン
   // このユニットがフィールドに出た時、【ドラゴン】ユニットのカードを1枚ランダムで手札に加える。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '援軍／ドラゴン', '【ドラゴン】ユニットを1枚引く');
-    EffectTemplate.reinforcements(stack, owner, { species: 'ドラゴン' });
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { species: 'ドラゴン' });
   },
 };

@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     if (!count) return;
     if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
 
-    await System.show(stack, '歌舞伎炎舞', '[味方の【侍】×2000]ダメージ');
+    await System.show(stack, '歌舞伎炎舞', '[【侍】×2000]ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

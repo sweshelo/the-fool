@@ -16,7 +16,7 @@ export const effects: CardEffects = {
     )
       return;
 
-    await System.show(stack, '極楽剣', '手札を2枚捨てる\n戦闘中の相手を手札に戻す');
+    await System.show(stack, '極楽剣', '手札を2枚捨てる\n戦闘中の相手ユニットを手札に戻す');
     const cards = await EffectHelper.selectCard(
       stack,
       owner,
@@ -24,8 +24,7 @@ export const effects: CardEffects = {
       '捨てるカードを選択してください',
       2
     );
-    if (cards.length !== 2) return;
-    cards.forEach(card => Effect.handes(stack, self, card));
+    cards.forEach(card => Effect.break(stack, self, card));
     Effect.bounce(stack, self, stack.source, 'hand');
   },
 };
