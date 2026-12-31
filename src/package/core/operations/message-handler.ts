@@ -20,6 +20,7 @@ import type { Core } from '../index';
 import catalog from '@/game-data/catalog';
 import { System } from '@/game-data/effects';
 import { Stack } from '../class/stack';
+import { Terminate } from '../class/terminate';
 import { Evolve, Unit } from '../class/card';
 import { Intercept } from '../class/card/Intercept';
 import { Trigger } from '../class/card/Trigger';
@@ -32,12 +33,34 @@ import { resolveStack } from './stack-resolver';
 import { MessageHelper } from '../helpers/message';
 import { Joker } from '../class/card/Joker';
 
+const pendingAttacks = new WeakSet<Core>();
+
 /**
  * クライアントからのメッセージを処理する
  * @param core Coreインスタンス
  * @param message メッセージ
  */
 export async function handleMessage(core: Core, message: Message) {
+  // 解決中の再入力は捨てる。Choose / Continue と効果による攻撃はそのまま通す。
+  if (message.payload.type !== 'Attack') return processMessage(core, message);
+  if (pendingAttacks.has(core)) return;
+
+  const { remainingTime } = message.payload;
+  pendingAttacks.add(core);
+  try {
+    core.room.broadcastToAll(MessageHelper.freeze(remainingTime));
+    await processMessage(core, message);
+    core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
+  } catch (e) {
+    // 決着した対戦は解凍しない
+    if (!(e instanceof Terminate)) core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
+    throw e;
+  } finally {
+    pendingAttacks.delete(core);
+  }
+}
+
+async function processMessage(core: Core, message: Message) {
   console.log(
     '[handleMessage] action: %s | payload: %s',
     message.action.type,
@@ -328,8 +351,6 @@ export async function handleMessage(core: Core, message: Message) {
 
     case 'Attack': {
       const payload: AttackPayload = message.payload;
-      const remainingTime = payload.remainingTime;
-      core.room.broadcastToAll(MessageHelper.freeze(remainingTime));
 
       // IUnit -> Unitに変換
       const attacker = core.players
@@ -338,7 +359,6 @@ export async function handleMessage(core: Core, message: Message) {
       if (!attacker) throw new Error('存在しないユニットがアタッカーとして指定されました');
 
       await attack(core, attacker);
-      core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
       break;
     }
 
