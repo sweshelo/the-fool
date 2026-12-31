@@ -7,11 +7,10 @@ export const effects: CardEffects = {
   // あなたのユニットが戦闘した時、それがアタック中だった場合、戦闘中の相手ユニットを破壊する。
   checkBattle: stack => EffectHelper.battleUnits(stack)?.own === stack.source,
   onBattle: async (stack: StackWithCard) => {
-    const self = stack.processing;
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, 'ソウルリーパー', '戦闘相手を破壊');
-    Effect.break(stack, self, battle.opponent);
+    await System.show(stack, 'ソウルリーパー', '戦闘中の相手ユニットを破壊');
+    Effect.break(stack, stack.processing, battle.opponent);
   },
 };

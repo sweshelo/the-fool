@@ -7,11 +7,10 @@ export const effects: CardEffects = {
   // あなたのユニットが戦闘した時、それの基本BPを+1000する。
   checkBattle: stack => !!EffectHelper.battleUnits(stack),
   onBattle: async (stack: StackWithCard) => {
-    const self = stack.processing;
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
     await System.show(stack, '一騎打ち', '基本BP+1000');
-    Effect.modifyBP(stack, self, battle.own, 1000, { isBaseBP: true });
+    Effect.modifyBP(stack, stack.processing, battle.own, 1000, { isBaseBP: true });
   },
 };

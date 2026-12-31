@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   checkBattle: stack => !!EffectHelper.battleUnits(stack),
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'アースクエイク', '敵全体に2000ダメージ');
-    owner.opponent.field.forEach(unit => Effect.damage(stack, self, unit, 2000));
+    self.owner.opponent.field.forEach(unit => Effect.damage(stack, self, unit, 2000));
   },
 };

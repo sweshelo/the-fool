@@ -7,11 +7,13 @@ export const effects: CardEffects = {
   // あなたのユニットが戦闘した時、ターン終了時まで戦闘中の相手ユニットのBPを-2000する。
   checkBattle: stack => !!EffectHelper.battleUnits(stack),
   onBattle: async (stack: StackWithCard) => {
-    const self = stack.processing;
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
-    await System.show(stack, 'パワーショーテージ', '戦闘相手のBP-2000');
-    Effect.modifyBP(stack, self, battle.opponent, -2000, { event: 'turnEnd', count: 1 });
+    await System.show(stack, 'パワーショーテージ', '戦闘中の相手ユニットのBP-2000');
+    Effect.modifyBP(stack, stack.processing, battle.opponent, -2000, {
+      event: 'turnEnd',
+      count: 1,
+    });
   },
 };

@@ -8,12 +8,11 @@ export const effects: CardEffects = {
   checkBattle: stack => !!EffectHelper.battleUnits(stack) && stack.processing.owner.hand.length > 0,
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
     await System.show(stack, 'リミッター解放', '手札を全て捨てる\nBP+5000');
-    owner.hand.forEach(card => Effect.handes(stack, self, card));
+    self.owner.hand.forEach(card => Effect.break(stack, self, card));
     Effect.modifyBP(stack, self, battle.own, 5000, { event: 'turnEnd', count: 1 });
   },
 };

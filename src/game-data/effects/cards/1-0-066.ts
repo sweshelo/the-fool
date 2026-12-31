@@ -8,9 +8,8 @@ export const effects: CardEffects = {
   checkBattle: stack => !!EffectHelper.battleUnits(stack),
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '開戦指示', '味方全体のBP+1000');
-    owner.field.forEach(unit =>
+    self.owner.field.forEach(unit =>
       Effect.modifyBP(stack, self, unit, 1000, { event: 'turnEnd', count: 1 })
     );
   },

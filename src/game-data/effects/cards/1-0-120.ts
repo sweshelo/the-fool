@@ -8,11 +8,10 @@ export const effects: CardEffects = {
   checkBattle: stack =>
     !!EffectHelper.battleUnits(stack) && stack.processing.owner.life.current <= 3,
   onBattle: async (stack: StackWithCard) => {
-    const self = stack.processing;
     const battle = EffectHelper.battleUnits(stack);
     if (!battle) return;
 
     await System.show(stack, '強者の風格', 'BP+4000');
-    Effect.modifyBP(stack, self, battle.own, 4000, { event: 'turnEnd', count: 1 });
+    Effect.modifyBP(stack, stack.processing, battle.own, 4000, { event: 'turnEnd', count: 1 });
   },
 };
