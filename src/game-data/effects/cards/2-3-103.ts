@@ -4,14 +4,14 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 const ownMarine = (self: Unit) => (unit: Unit) =>
-  unit.owner === self.owner && !unit.leaving && unit.catalog.species?.includes('海洋');
+  unit.owner === self.owner && unit.catalog.species?.includes('海洋');
 
 function isBootable(core: Core, self: Unit) {
   const owner = self.owner;
   return (
     owner.trigger.length <= 3 &&
     owner.trigger.length < core.room.rule.player.max.trigger &&
-    owner.opponent.field.some(unit => !unit.leaving) &&
+    owner.opponent.field.length > 0 &&
     EffectHelper.isUnitSelectable(core, ownMarine(self), owner)
   );
 }
@@ -23,12 +23,11 @@ export const effects: CardEffects = {
   isBootable,
   onBootSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    if (!isBootable(stack.core, self)) return;
 
     await System.show(
       stack,
       '私のうしろに隠れててっ！',
-      'ランダムな敵1体に選んだ【海洋】のBP分ダメージ\n選んだユニットをトリガーゾーンにセット'
+      'ランダムで1体に選んだユニットのBP分ダメージ\n選んだユニットをトリガーゾーンにセット'
     );
     const [own] = await EffectHelper.pickUnit(
       stack,
@@ -36,7 +35,7 @@ export const effects: CardEffects = {
       ownMarine(self),
       'トリガーゾーンにセットする【海洋】を選択してください'
     );
-    const [opponent] = EffectHelper.random(self.owner.opponent.field.filter(unit => !unit.leaving));
+    const [opponent] = EffectHelper.random(self.owner.opponent.field);
     if (!opponent) return;
 
     const before = opponent.currentBP;
