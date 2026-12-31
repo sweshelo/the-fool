@@ -26,7 +26,10 @@ export const effects: CardEffects = {
   onBreakSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
     const self = stack.processing;
     const owner = self.owner;
-    if ((owner.purple ?? 0) < 3 || !EffectHelper.isUnitSelectable(stack.core, 'opponents', owner))
+    if (
+      (owner.purple ?? 0) < 3 ||
+      !EffectHelper.isUnitSelectable(stack.core, 'opponents', owner, 1, { excludeLeaving: false })
+    )
       return;
 
     await System.show(stack, '紫月と愛の救済', '手札に戻す');
@@ -34,7 +37,9 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '手札に戻すユニットを選択してください'
+      '手札に戻すユニットを選択してください',
+      1,
+      { excludeLeaving: false }
     );
     Effect.bounce(stack, self, target, 'hand');
   },

@@ -17,7 +17,9 @@ export const effects: CardEffects = {
     if (stack.target.owner.id !== owner.id) return false;
 
     // 対戦相手にユニットがいるか確認
-    return EffectHelper.isUnitSelectable(stack.core, 'opponents', owner);
+    return EffectHelper.isUnitSelectable(stack.core, 'opponents', owner, 1, {
+      excludeLeaving: false,
+    });
   },
 
   onDelete: async (stack: StackWithCard): Promise<void> => {
@@ -30,7 +32,9 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '消滅させるユニットを選択してください'
+      '消滅させるユニットを選択してください',
+      1,
+      { excludeLeaving: false }
     );
 
     // それを消滅させる

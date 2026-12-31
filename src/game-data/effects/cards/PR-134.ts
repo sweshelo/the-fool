@@ -10,19 +10,10 @@ const getClownFilter = (self: Unit) => (unit: Unit) =>
 export const effects: CardEffects = {
   // ■起動・結びリバーブ
   // このユニットを破壊する。そうした場合、あなたの【道化師】ユニットを1体選ぶ。それの行動権を回復する
-  isBootable: (_core, self) => {
-    // 自分以外の【道化師】ユニットがいるか確認
-    const clowns = self.owner.field.filter(getClownFilter(self));
-    return clowns.length > 0;
-  },
+  isBootable: (core, self) => EffectHelper.isUnitSelectable(core, getClownFilter(self), self.owner),
 
   onBootSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
     const owner = stack.processing.owner;
-
-    // 自分以外の【道化師】ユニット
-    const clowns = owner.field.filter(getClownFilter(stack.processing));
-
-    if (clowns.length === 0) return;
 
     await System.show(stack, '起動・結びリバーブ', '自身を破壊\n【道化師】の行動権回復');
 
