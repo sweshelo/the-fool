@@ -11,21 +11,16 @@ export const effects: CardEffects = {
     return (
       stack.target instanceof Unit &&
       stack.target.owner === owner &&
-      EffectHelper.isUnitSelectable(
-        stack.core,
-        unit => unit.owner === owner.opponent && !unit.leaving,
-        owner
-      )
+      EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)
     );
   },
   onBreak: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, 'ソウル・シックル', '敵2体までを破壊');
+    await System.show(stack, 'ソウル・シックル', '2体まで破壊');
     const targets = await EffectHelper.pickUnit(
       stack,
-      owner,
-      unit => unit.owner === owner.opponent && !unit.leaving,
+      self.owner,
+      'opponents',
       '破壊するユニットを選択してください',
       2
     );

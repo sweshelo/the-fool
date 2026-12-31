@@ -23,13 +23,12 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'ブラックマスク',
-      'お互いのトリガーゾーンのカードを1枚ずつ破壊\n捨札から1枚回収'
+      'お互いのトリガーゾーンを1枚ずつ破壊\n捨札から1枚回収'
     );
     for (const player of [owner, owner.opponent]) {
       const [target] = EffectHelper.random(player.trigger);
       if (target) Effect.break(stack, self, target);
     }
-    if (owner.hand.length >= stack.core.room.rule.player.max.hand) return;
     const [card] = EffectHelper.random(owner.trash);
     if (card) Effect.move(stack, self, card, 'hand');
   },

@@ -9,11 +9,10 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.core.players.some(player => player.field.length > 0),
   onDrive: async (stack: StackWithCard) => {
-    const self = stack.processing;
-    await System.show(stack, 'レイニーフレイム', '全てのユニットに2000ダメージ');
+    await System.show(stack, 'レイニーフレイム', '全ユニットに2000ダメージ');
     stack.core.players
       .flatMap(player => player.field)
-      .filter(unit => !unit.leaving)
-      .forEach(unit => Effect.damage(stack, self, unit, 2000));
+
+      .forEach(unit => Effect.damage(stack, stack.processing, unit, 2000));
   },
 };

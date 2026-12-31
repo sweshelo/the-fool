@@ -4,7 +4,7 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 function canSelect(unit: Unit, owner: Player) {
-  return !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2;
+  return unit.owner === owner.opponent && unit.lv >= 2;
 }
 
 // 1-1-036 ミスチーフ
@@ -24,7 +24,7 @@ export const effects: CardEffects = {
   onHandes: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'ミスチーフ', 'レベル2以上を破壊');
+    await System.show(stack, 'ミスチーフ', 'レベル2以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
