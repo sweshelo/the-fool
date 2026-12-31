@@ -12,7 +12,7 @@ export const effects: CardEffects = {
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '洗練された演武', '【強制防御】を付与\n相手全体の行動権を回復');
+    await System.show(stack, '洗練された演武', '【強制防御】を付与\n敵全体の行動権を回復');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

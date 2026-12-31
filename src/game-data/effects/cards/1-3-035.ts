@@ -11,7 +11,6 @@ export const effects: CardEffects = {
   // このユニットがアタックした時、対戦相手のユニットを1体選ぶ。それにターン終了時まで【強制防御】（可能ならばブロックしなければならない）を与える。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     await EffectHelper.combine(stack, [
       {
         title: '王の治癒力',
@@ -21,7 +20,7 @@ export const effects: CardEffects = {
       {
         title: '援軍／獣',
         description: '【獣】を1枚引く',
-        effect: () => EffectTemplate.reinforcements(stack, owner, { species: '獣' }),
+        effect: () => EffectTemplate.reinforcements(stack, self.owner, { species: '獣' }),
       },
     ]);
   },
