@@ -181,7 +181,7 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
           })
       : false;
 
-    return unit.active && !unit.hasKeyword('防御禁止') && !isUnblockable;
+    return !unit.leaving && unit.active && !unit.hasKeyword('防御禁止') && !isUnblockable;
   });
 
   const forceBlock = blockable.filter((unit: Unit) => {
@@ -218,8 +218,8 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
     });
   }
 
-  // IDから対象を割り出し
-  const blocker = blockerOwner.field.find(unit => unit.id === blockerId);
+  // 強制防御の空応答・候補外の指定は、提示した先頭の強制防御に補正する。
+  const blocker = candidate.find(unit => unit.id === blockerId) ?? forceBlock[0];
 
   core.room.soundEffect('decide');
   if (blocker) {
