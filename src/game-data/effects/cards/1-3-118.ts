@@ -12,7 +12,11 @@ const summonWarrior = async (stack: StackWithCard<Unit>, cost: number) => {
     card.catalog.species?.includes('戦士') === true;
   const [target] = EffectHelper.random(owner.trash.filter(canSummon));
   if (!target) return;
-  await System.show(stack, '奔放女神のお目付け役', `捨札からコスト${cost}以下の【戦士】を特殊召喚`);
+  await System.show(
+    stack,
+    '奔放女神のお目付け役',
+    `捨札からコスト${cost}以下の【戦士】を【特殊召喚】`
+  );
   await Effect.summon(stack, self, target);
 };
 

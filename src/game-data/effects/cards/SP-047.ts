@@ -20,7 +20,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '幻惑の大鎌',
-      '捨札から青属性のコスト7以下のユニットを3体まで特殊召喚\n自身に3ライフダメージ'
+      '捨札から青属性のコスト7以下のユニットを3体まで【特殊召喚】\n3ライフダメージ'
     );
     let summoned = false;
     for (const target of targets) {

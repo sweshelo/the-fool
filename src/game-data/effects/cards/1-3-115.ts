@@ -23,7 +23,7 @@ export const effects: CardEffects = {
     )
       return;
 
-    await System.show(stack, '堕天使の小夜曲', '自ユニットの行動権を回復');
+    await System.show(stack, '堕天使の小夜曲', '行動権を回復');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
@@ -34,9 +34,8 @@ export const effects: CardEffects = {
   },
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '彷徨える魂の先導者', '【天使】を1枚引く');
-    EffectTemplate.reinforcements(stack, owner, { species: '天使' });
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { species: '天使' });
   },
 
   onHandes: async (stack: StackWithCard<Unit>) => {
@@ -53,7 +52,7 @@ export const effects: CardEffects = {
     const [target] = EffectHelper.random(owner.delete.filter(canSummon));
     if (!target) return;
 
-    await System.show(stack, '彷徨える魂の先導者', '消滅したコスト2以下のユニットを特殊召喚');
+    await System.show(stack, '彷徨える魂の先導者', '消滅からコスト2以下のユニットを【特殊召喚】');
     await Effect.summon(stack, self, target);
   },
 };

@@ -22,14 +22,14 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '選略・オデ、イタダキ、メザス', [
       {
         id: '1',
-        description: '相手ユニットに【巨人】×2000ダメージ',
+        description: '[【巨人】×2000]ダメージ',
         condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
       },
       { id: '2', description: 'レベル+1', condition: self.lv < 3 },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・オデ、イタダキ、メザス', `相手ユニットに${damage}ダメージ`);
+        await System.show(stack, '選略・オデ、イタダキ、メザス', '[【巨人】×2000]ダメージ');
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,
@@ -57,7 +57,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '選略・オデ、イタダキ、メザス',
-      '捨札からコスト3以下の【巨人】を特殊召喚'
+      '捨札からコスト3以下の【巨人】を【特殊召喚】'
     );
     await Effect.summon(stack, self, target);
   },

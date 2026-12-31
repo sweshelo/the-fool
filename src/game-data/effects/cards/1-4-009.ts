@@ -20,21 +20,18 @@ export const effects: CardEffects = {
     await EffectHelper.combine(stack, [
       {
         title: 'エレメント・ライブラ',
-        description: '相手ユニット2体に3000ダメージ',
+        description: 'ランダムで2体に3000ダメージ',
         condition:
           owner.field.some(unit => unit.catalog.color === Color.RED) &&
-          owner.opponent.field.some(unit => !unit.leaving),
+          owner.opponent.field.length > 0,
         effect: () => {
-          for (const target of EffectHelper.random(
-            owner.opponent.field.filter(unit => !unit.leaving),
-            2
-          ))
+          for (const target of EffectHelper.random(owner.opponent.field, 2))
             Effect.damage(stack, self, target, 3000);
         },
       },
       {
         title: 'エレメント・ライブラ',
-        description: '捨札からコスト3のユニットを特殊召喚',
+        description: '捨札からコスト3のユニットを【特殊召喚】',
         condition:
           owner.field.some(unit => unit.catalog.color === Color.BLUE) &&
           owner.field.length < stack.core.room.rule.player.max.field &&

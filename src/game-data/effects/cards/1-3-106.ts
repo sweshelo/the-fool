@@ -19,7 +19,7 @@ export const effects: CardEffects = {
     const [target] = EffectHelper.random(owner.trash.filter(canSummon));
     if (!target) return;
 
-    await System.show(stack, '獣の愉快な仲間たち', '捨札からコスト3以下の【獣】を特殊召喚');
+    await System.show(stack, '獣の愉快な仲間たち', '捨札からコスト3以下の【獣】を【特殊召喚】');
     await Effect.summon(stack, self, target);
   },
 };

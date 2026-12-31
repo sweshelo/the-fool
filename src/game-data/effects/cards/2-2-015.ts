@@ -32,7 +32,7 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '選略・伝染する豪気', [
       {
         id: '1',
-        description: '捨札からコスト3の青属性ユニットを特殊召喚',
+        description: '捨札からコスト3の青属性ユニットを【特殊召喚】',
         condition:
           owner.field.length < stack.core.room.rule.player.max.field && owner.trash.some(canSummon),
       },
@@ -44,7 +44,11 @@ export const effects: CardEffects = {
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・伝染する豪気', '捨札からコスト3の青属性ユニットを特殊召喚');
+        await System.show(
+          stack,
+          '選略・伝染する豪気',
+          '捨札からコスト3の青属性ユニットを【特殊召喚】'
+        );
         const [target] = EffectHelper.random(owner.trash.filter(canSummon));
         if (target) await Effect.summon(stack, self, target);
         break;

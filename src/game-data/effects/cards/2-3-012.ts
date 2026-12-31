@@ -18,7 +18,7 @@ export const effects: CardEffects = {
     const [target] = EffectHelper.random(owner.trash.filter(canSummon));
     if (!target) return;
 
-    await System.show(stack, '不死者の冥奏曲', '捨札からコスト2以下の【不死】を特殊召喚');
+    await System.show(stack, '不死者の冥奏曲', '捨札からコスト2以下の【不死】を【特殊召喚】');
     await Effect.summon(stack, self, target);
   },
 };

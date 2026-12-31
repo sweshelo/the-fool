@@ -22,7 +22,7 @@ export const effects: CardEffects = {
     const [target] = EffectHelper.random(owner.trash.filter(canSummon));
     if (!target) return;
 
-    await System.show(stack, '花魁の誘惑', '捨札からコスト2以下の【舞姫】を特殊召喚');
+    await System.show(stack, '花魁の誘惑', '捨札からコスト2以下の【舞姫】を【特殊召喚】');
     await Effect.summon(stack, self, target);
   },
 
@@ -32,7 +32,7 @@ export const effects: CardEffects = {
     if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
     const damage = owner.field.filter(unit => unit.catalog.species?.includes('舞姫')).length * 1500;
 
-    await System.show(stack, '花魁の誘惑', `相手ユニットに${damage}ダメージ`);
+    await System.show(stack, '花魁の誘惑', '[【舞姫】×1500]ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
