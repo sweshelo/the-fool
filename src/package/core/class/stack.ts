@@ -6,7 +6,7 @@ import { Card, Intercept, Unit } from './card';
 import { Effect, System } from '@/game-data/effects';
 import { Color } from '@/submodule/suit/constant/color';
 import type { StackWithCard } from '@/game-data/effects/schema/types';
-import { Parry } from './parry';
+import { Parry, type EffectResolution } from './parry';
 import type { GameEvent } from '@/game-data/effects/schema/events';
 import { createMessage } from '@/submodule/suit/types';
 import { nanoid } from 'nanoid';
@@ -91,7 +91,18 @@ export class Stack implements IStack {
    */
   readonly targetGeneration: number | undefined;
 
-  constructor({ type, source, target, parent, core, option }: Omit<IStack, 'children'>) {
+  private readonly resolution: EffectResolution;
+
+  constructor({
+    type,
+    source,
+    target,
+    parent,
+    core,
+    option,
+    resolution,
+  }: Omit<IStack, 'children'> & { resolution?: EffectResolution }) {
+    this.resolution = resolution ?? parent?.resolution ?? {};
     this.id = nanoid(10);
     this.type = type;
     this.source = source;
@@ -369,7 +380,7 @@ export class Stack implements IStack {
     this.processFieldEffect();
     const hadChildren = this.children.length > 0;
     await this.resolveChild(core);
-    if (hadChildren) this.recursiveResolveFieldEffect(core);
+    if (hadChildren) await this.recursiveResolveFieldEffect(core);
   }
 
   private async resolveChild(core: Core): Promise<void> {
@@ -471,12 +482,26 @@ export class Stack implements IStack {
     }
   }
 
+  // パリィは以後の発動を止める。発動済みカードの消費・履歴・子スタックは通常通り解決する。
+  private async activate(card: Card, effect: () => Promise<void>) {
+    this.processing = card;
+    try {
+      await effect();
+    } catch (error) {
+      if (!(error instanceof Parry)) throw error;
+      this.resolution.parry = error;
+    } finally {
+      this.processing = undefined;
+    }
+  }
+
   /**
    * プレイヤーのインターセプト使用をチェックする
    * @param player 対象のプレイヤー
    * @returns プレイヤーがインターセプトの利用をキャンセルした場合か、利用できるカードがない場合にのみ true を返す
    */
   private async processUserInterceptInteract(core: Core, player: Player): Promise<boolean> {
+    if (this.resolution.parry) return true;
     // 使用可能なカードを列挙
     const targets = player.trigger.filter((card): card is Intercept => {
       const checkerName = `check${this.type.charAt(0).toUpperCase() + this.type.slice(1)}`;
@@ -528,7 +553,8 @@ export class Stack implements IStack {
       const effectHandler = `on${this.type.charAt(0).toUpperCase() + this.type.slice(1)}`;
       const catalog = master.get(card.catalogId);
       if (!catalog) throw new Error('不正なカードが指定されました');
-      if (typeof catalog[effectHandler] === 'function') {
+      const handler = catalog[effectHandler];
+      if (typeof handler === 'function') {
         // 効果実行前に通知
         core.room.visualEffect({
           effect: 'drive',
@@ -555,9 +581,7 @@ export class Stack implements IStack {
         if (cost > 0) this.core.room.soundEffect('cp-consume');
         core.room.sync();
 
-        this.processing = card;
-        await catalog[effectHandler](this);
-        this.processing = undefined;
+        await this.activate(card, () => handler(this));
 
         // card.reset() を呼び出すと 呼び出し時点でのLv情報が失われるので、interceptスタックの付加情報用に確保する
         const lv = card.lv;
@@ -597,6 +621,7 @@ export class Stack implements IStack {
    * @param core ゲームのコアインスタンス
    */
   private async processCardEffect(card: Card, core: Core, suffix: string = ''): Promise<void> {
+    if (this.resolution.parry) return;
     // カタログからこのスタックタイプに対応する効果関数名を生成
     // 例: type='drive' の場合、'onDrive'
     const handlerName = `on${this.type.charAt(0).toUpperCase() + this.type.slice(1) + suffix}`;
@@ -608,12 +633,9 @@ export class Stack implements IStack {
       try {
         // 効果を実行
         await System.sleep(500);
-        this.processing = card;
-        await effectHandler(this);
-        this.processing = undefined;
+        await this.activate(card, () => effectHandler(this));
         core.room.sync();
       } catch (error) {
-        if (error instanceof Parry) throw error;
         console.error(`Error processing effect ${handlerName} for card ${card.id}:`, error);
       }
     }
@@ -625,6 +647,7 @@ export class Stack implements IStack {
    * @param core ゲームのコアインスタンス
    */
   private async processTriggerCardEffect(card: Card, core: Core): Promise<boolean> {
+    if (this.resolution.parry) return false;
     // IAtomはcatalogIdを持っていない可能性があるのでチェック
     const catalogId = card.catalogId;
     if (!catalogId) return false;
@@ -688,9 +711,7 @@ export class Stack implements IStack {
           });
 
           // 呼び出す
-          this.processing = card;
-          await effectHandler(this);
-          this.processing = undefined;
+          await this.activate(card, () => effectHandler(this));
 
           // 発動したトリガーカードを捨札に送る
           const lv = card.lv;

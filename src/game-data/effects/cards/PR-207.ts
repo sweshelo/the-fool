@@ -18,7 +18,7 @@ export const effects: CardEffects = {
     if (attacker instanceof Unit) {
       await System.show(stack, '五輪の神髄', '【貫通】を付与');
       Effect.keyword(stack, stack.processing, attacker, '貫通', {
-        event: 'turnEnd',
+        event: '_postBattle',
         count: 1,
       });
     }
