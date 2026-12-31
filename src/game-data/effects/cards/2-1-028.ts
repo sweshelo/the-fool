@@ -19,15 +19,13 @@ export const effects: CardEffects = {
   },
   onModifyPurple: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '絶体絶命', '相手の紫ゲージ-2');
-    await Effect.modifyPurple(stack, self, owner.opponent, -2);
+    await Effect.modifyPurple(stack, self, self.owner.opponent, -2);
   },
 
   checkTurnStart: stack => stack.source === stack.processing.owner,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '絶体絶命', 'カードを1枚引く');
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(stack.processing.owner, stack.core);
   },
 };

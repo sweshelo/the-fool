@@ -12,8 +12,7 @@ export const effects: CardEffects = {
 
   onJoker: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'アルカナシャイニング', 'ジョーカーゲージ+30%');
-    Effect.modifyJokerGauge(stack, self, owner, 30);
+    Effect.modifyJokerGauge(stack, self, self.owner, 30);
   },
 };
