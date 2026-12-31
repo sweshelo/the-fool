@@ -17,9 +17,9 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'イグニッションバースト',
-      '手札を全て捨てる\n相手全体に捨てた枚数×1000ダメージ'
+      '手札を全て捨てる\n敵全体に[捨てた枚数×1000]ダメージ'
     );
-    const cards = [...owner.hand];
+    const cards = owner.hand;
     for (const card of cards) Effect.break(stack, self, card);
     for (const target of owner.opponent.field)
       Effect.damage(stack, self, target, cards.length * 1000);
@@ -33,14 +33,9 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
-    await System.show(
-      stack,
-      'イグニッションバースト',
-      '相手のコスト1以下の全ユニットに3000ダメージ'
-    );
-    for (const target of owner.opponent.field) {
+    await System.show(stack, 'イグニッションバースト', '敵全体のコスト1以下に3000ダメージ');
+    for (const target of self.owner.opponent.field) {
       if (target.catalog.cost <= 1) Effect.damage(stack, self, target, 3000);
     }
   },

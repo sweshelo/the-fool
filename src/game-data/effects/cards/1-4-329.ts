@@ -11,9 +11,8 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const opponent = owner.opponent;
-    await System.show(stack, '兵糧攻め', '相手は手札を2枚捨て、カードを1枚引く');
+    const opponent = self.owner.opponent;
+    await System.show(stack, '兵糧攻め', '相手は手札を2枚捨てる\n相手はカードを1枚引く');
     const cards = await EffectHelper.selectCard(
       stack,
       opponent,
@@ -21,7 +20,6 @@ export const effects: CardEffects = {
       '捨てるカードを選択してください',
       2
     );
-    if (cards.length !== 2) return;
     for (const card of cards) Effect.break(stack, self, card);
     EffectTemplate.draw(opponent, stack.core);
   },

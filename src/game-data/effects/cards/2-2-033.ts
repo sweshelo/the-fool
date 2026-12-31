@@ -12,7 +12,11 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const units = EffectHelper.battleUnits(stack);
     if (!units) return;
-    await System.show(stack, 'アストロボール', '手札を1枚捨てる\n戦闘中の両ユニットを手札に戻す');
+    await System.show(
+      stack,
+      'アストロボール',
+      '手札を1枚捨てる\n戦闘中のお互いのユニットを手札に戻す'
+    );
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,

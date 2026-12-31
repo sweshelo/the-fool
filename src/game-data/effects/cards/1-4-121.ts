@@ -18,17 +18,15 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, '造反劇', '相手は手札をランダムで2枚捨てる');
-    for (const card of EffectHelper.random(owner.opponent.hand, 2)) Effect.break(stack, self, card);
+    for (const card of EffectHelper.random(self.owner.opponent.hand, 2))
+      Effect.break(stack, self, card);
   },
 
   checkTurnStart: stack => stack.source === stack.processing.owner,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
-
     await System.show(stack, '造反劇', 'カードを1枚引く');
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(stack.processing.owner, stack.core);
   },
 };

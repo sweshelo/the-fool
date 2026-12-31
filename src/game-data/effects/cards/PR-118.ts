@@ -32,9 +32,8 @@ export const effects: CardEffects = {
 
   onPlayerAttack: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (
-      stack.target !== owner ||
+      stack.target !== self.owner ||
       !(stack.source instanceof Unit) ||
       EffectHelper.presence(stack, stack.source) !== 'present'
     )

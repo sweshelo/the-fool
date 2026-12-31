@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   // あなたの【天使】ユニットがプレイヤーアタックに成功した時、対戦相手は自分の手札を1枚選んで捨てる。
   onPlayerAttack: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const opponent = owner.opponent;
+    const opponent = self.owner.opponent;
     if (
       stack.target !== opponent ||
       !(stack.source instanceof Unit) ||

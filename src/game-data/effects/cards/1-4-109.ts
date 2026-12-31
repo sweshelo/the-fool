@@ -17,7 +17,7 @@ export const effects: CardEffects = {
       !EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)
     )
       return;
-    await System.show(stack, '夜陰の泥棒猫', '相手ユニットの行動権を消費');
+    await System.show(stack, '夜陰の泥棒猫', '行動権を消費');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
@@ -38,7 +38,7 @@ export const effects: CardEffects = {
       !EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)
     )
       return;
-    await System.show(stack, '一蓮托生', '相手ユニットを消滅');
+    await System.show(stack, '一蓮托生', 'ユニットを消滅');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

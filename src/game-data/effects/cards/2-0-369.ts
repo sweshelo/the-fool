@@ -11,14 +11,13 @@ export const effects: CardEffects = {
   },
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, '憂鬱な季節', 'お互いに手札をランダムで1枚捨てる\n捨札から1枚回収');
     for (const player of stack.core.players) {
       const [card] = EffectHelper.random(player.hand);
       if (card) Effect.break(stack, self, card);
     }
-    const [card] = EffectHelper.random(owner.trash);
+    const [card] = EffectHelper.random(self.owner.trash);
     if (card) Effect.move(stack, self, card, 'hand');
   },
 };

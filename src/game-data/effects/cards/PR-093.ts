@@ -31,7 +31,7 @@ export const effects: CardEffects = {
     const [card] = EffectHelper.random(
       owner.trash.filter(card => card.catalog.species?.includes('天使'))
     );
-    if (!card || !(owner.hand.length < stack.core.room.rule.player.max.hand)) return;
+    if (!card || owner.hand.length >= stack.core.room.rule.player.max.hand) return;
     await System.show(stack, 'ラストナースコール', '捨札から【天使】を1枚回収');
     Effect.move(stack, self, card, 'hand');
   },

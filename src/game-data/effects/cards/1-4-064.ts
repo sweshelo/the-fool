@@ -11,7 +11,6 @@ export const effects: CardEffects = {
     EffectHelper.presence(stack, stack.source) === 'present',
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (!(stack.source instanceof Unit)) return;
     await System.show(
       stack,
@@ -19,7 +18,7 @@ export const effects: CardEffects = {
       'アタックしたユニットを破壊\n相手は手札をランダムで1枚捨てる'
     );
     Effect.break(stack, self, stack.source);
-    const [card] = EffectHelper.random(owner.opponent.hand);
+    const [card] = EffectHelper.random(self.owner.opponent.hand);
     if (card) Effect.break(stack, self, card);
   },
 };

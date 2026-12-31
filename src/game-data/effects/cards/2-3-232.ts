@@ -17,7 +17,7 @@ export const effects: CardEffects = {
       'お互いの手札を全てデッキに戻す\n戻した枚数カードを引く'
     );
     for (const player of stack.core.players) {
-      const hand = [...player.hand];
+      const hand = player.hand;
       for (const card of hand) Effect.move(stack, self, card, 'deck');
       for (const card of EffectHelper.random(player.deck, hand.length))
         Effect.move(stack, self, card, 'hand');

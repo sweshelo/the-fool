@@ -13,10 +13,9 @@ export const effects: CardEffects = {
   },
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, 'ロストボーイパレード', '相手は手札をランダムで1枚捨てる');
-    const [card] = EffectHelper.random(owner.opponent.hand);
+    const [card] = EffectHelper.random(self.owner.opponent.hand);
     if (card) Effect.break(stack, self, card);
   },
 
@@ -27,7 +26,7 @@ export const effects: CardEffects = {
       stack.target.owner === owner &&
       EffectHelper.isUnitSelectable(
         stack.core,
-        unit => !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2,
+        unit => unit.owner === owner.opponent && unit.lv >= 2,
         owner
       )
     );
@@ -36,11 +35,11 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    await System.show(stack, 'ロストボーイパレード', '相手のレベル2以上のユニットを破壊');
+    await System.show(stack, 'ロストボーイパレード', 'レベル2以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2,
+      unit => unit.owner === owner.opponent && unit.lv >= 2,
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, self, target);
