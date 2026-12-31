@@ -14,18 +14,17 @@ export const effects: CardEffects = {
   },
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     const [keyword] = EffectHelper.random<KeywordEffect>(['不屈', '貫通', 'セレクトハック']);
     if (!keyword) return;
 
     await System.show(
       stack,
       'マジカル・プランター',
-      `行動権を回復、基本BP+1000\n【${keyword}】を付与`
+      `行動権を回復\n基本BP+1000\n【${keyword}】を付与`
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'owns',
       '行動権を回復するユニットを選択してください'
     );

@@ -16,29 +16,25 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    switch (stack.source) {
-      case owner:
-        await System.show(stack, '窈窕たる世界', 'CP+3\nカードを1枚引く');
-        Effect.modifyCP(stack, self, owner, 3);
-        EffectTemplate.draw(owner, stack.core);
-        break;
-      case owner.opponent: {
-        await System.show(
-          stack,
-          '窈窕たる世界',
-          '基本BP+2000\n【秩序の盾】と【セレクトハック】を付与'
-        );
-        const [target] = await EffectHelper.pickUnit(
-          stack,
-          owner,
-          'owns',
-          '基本BPを上げるユニットを選択してください'
-        );
-        Effect.modifyBP(stack, self, target, 2000, { isBaseBP: true });
-        Effect.keyword(stack, self, target, '秩序の盾');
-        Effect.keyword(stack, self, target, 'セレクトハック');
-        break;
-      }
+    if (stack.source === owner) {
+      await System.show(stack, '窈窕たる世界', 'CP+3\nカードを1枚引く');
+      Effect.modifyCP(stack, self, owner, 3);
+      EffectTemplate.draw(owner, stack.core);
+    } else {
+      await System.show(
+        stack,
+        '窈窕たる世界',
+        '基本BP+2000\n【秩序の盾】と【セレクトハック】を付与'
+      );
+      const [target] = await EffectHelper.pickUnit(
+        stack,
+        owner,
+        'owns',
+        '基本BPを上げるユニットを選択してください'
+      );
+      Effect.modifyBP(stack, self, target, 2000, { isBaseBP: true });
+      Effect.keyword(stack, self, target, '秩序の盾');
+      Effect.keyword(stack, self, target, 'セレクトハック');
     }
   },
 };

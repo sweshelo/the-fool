@@ -13,7 +13,6 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(
       stack,
       '勇王の鎧',
@@ -21,7 +20,7 @@ export const effects: CardEffects = {
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'owns',
       '基本BPを上げるユニットを選択してください'
     );

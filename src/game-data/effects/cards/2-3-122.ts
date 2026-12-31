@@ -36,7 +36,7 @@ export const effects: CardEffects = {
         description: '基本BP+2000',
         condition: EffectHelper.isUnitSelectable(stack.core, 'owns', owner),
       },
-      { id: '2', description: '自ユニット全体のBP+3000\n【狂戦士】を付与' },
+      { id: '2', description: '味方全体のBP+3000\n【狂戦士】を付与' },
     ]);
     switch (choice) {
       case '1': {
@@ -51,11 +51,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(
-          stack,
-          '選略・村おこし～鬼の乱～',
-          '自ユニット全体のBP+3000\n【狂戦士】を付与'
-        );
+        await System.show(stack, '選略・村おこし～鬼の乱～', '味方全体のBP+3000\n【狂戦士】を付与');
         for (const target of owner.field) {
           Effect.modifyBP(stack, self, target, 3000, { event: 'turnEnd', count: 1 });
           Effect.keyword(stack, self, target, '狂戦士', { event: 'turnEnd', count: 1 });
