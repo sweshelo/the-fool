@@ -240,8 +240,8 @@ async function processMessage(core: Core, message: Message) {
         throw new Error('Insufficient cp');
       }
 
-      // Check conditions (checkJoker)
-      const canActivate = joker.catalog.checkJoker?.(player, core) ?? false;
+      // Check conditions (canUseJoker)
+      const canActivate = joker.catalog.canUseJoker?.(player, core) ?? false;
 
       if (!canActivate) {
         throw new Error('Joker conditions not met');

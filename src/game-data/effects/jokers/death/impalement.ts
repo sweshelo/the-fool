@@ -4,7 +4,7 @@ import { Effect } from '../../engine/effect';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     return EffectHelper.isUnitSelectable(core, 'opponents', player);
   },
 

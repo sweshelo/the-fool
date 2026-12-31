@@ -5,7 +5,7 @@ import type { CardEffects, StackWithCard } from '../../schema/types';
 import { Unit } from '@/package/core/class/card';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     // デッキにコスト7以下のユニットが存在するか確認
     return player.deck.some(card => card.catalog.type === 'unit' && card.catalog.cost <= 7);
   },

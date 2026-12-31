@@ -5,7 +5,7 @@ import { Unit } from '@/package/core/class/card';
 import { Effect } from '../../engine/effect';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     // 捨札に進化ユニット以外のコスト3以下のユニットが存在するか確認
     return (
       player.trash.some(card => card.catalog.type === 'unit' && card.catalog.cost <= 3) &&

@@ -35,10 +35,10 @@ export type CheckEffectMethod = (
 ) => Promise<boolean> | boolean | undefined;
 
 /**
- * Type for checkJoker method
+ * Type for canUseJoker method
  * Takes player and core directly instead of stack for efficiency
  */
-export type CheckJokerMethod = (player: Player, core: Core) => boolean;
+export type CanUseJokerMethod = (player: Player, core: Core) => boolean;
 
 // 全てのサフィックス付きハンドラーを展開
 type AllSuffixHandlers = Partial<
@@ -52,11 +52,11 @@ type AllSuffixHandlers = Partial<
  */
 export interface CardEffects
   extends
-    Omit<Partial<EventCheckHandlers<CheckEffectMethod>>, 'checkJoker'>,
+    Partial<EventCheckHandlers<CheckEffectMethod>>,
     Partial<EventOnHandlers<OnEffectMethod>>,
     AllSuffixHandlers {
   fieldEffect?: (stack: StackWithCard<Unit>) => void;
   isBootable?: (core: Core, self: Unit) => boolean;
   handEffect?: ((core: Core, self: Card) => void) | ((core: Core, self: Unit) => void);
-  checkJoker?: CheckJokerMethod;
+  canUseJoker?: CanUseJokerMethod;
 }
