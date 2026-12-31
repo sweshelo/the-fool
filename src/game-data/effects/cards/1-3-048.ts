@@ -16,9 +16,8 @@ export const effects: CardEffects = {
     );
   },
   onIntercept: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Intercept)) return;
     await System.show(stack, 'インターセプト・コネクト', '発動したインターセプトカードを回収');
-    Effect.move(stack, self, stack.target, 'hand');
+    Effect.move(stack, stack.processing, stack.target, 'hand');
   },
 };

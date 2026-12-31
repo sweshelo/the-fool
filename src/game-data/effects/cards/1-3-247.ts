@@ -18,12 +18,11 @@ export const effects: CardEffects = {
   },
   onLost: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
-    await System.show(stack, 'アサルトフレイル', '相手ユニットに5000ダメージ');
+    await System.show(stack, 'アサルトフレイル', '5000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       'ダメージを与えるユニットを選択してください'
     );

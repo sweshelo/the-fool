@@ -9,10 +9,9 @@ export const effects: CardEffects = {
   checkTurnStart: stack => stack.source === stack.processing.owner.opponent,
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, 'レトログレス', '相手は手札にある進化ユニットを出せない');
-    for (const card of owner.opponent.hand) {
+    for (const card of self.owner.opponent.hand) {
       if (card instanceof Evolve) Effect.ban(stack, self, card, { event: 'turnEnd', count: 1 });
     }
   },

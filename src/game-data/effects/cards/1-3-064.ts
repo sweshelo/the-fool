@@ -11,7 +11,7 @@ export const effects: CardEffects = {
       stack.source === owner.opponent &&
       EffectHelper.isUnitSelectable(
         stack.core,
-        unit => !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2,
+        unit => unit.owner === owner.opponent && unit.lv >= 2,
         owner
       )
     );
@@ -20,11 +20,11 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    await System.show(stack, 'インターセプトカウンター', '相手のレベル2以上のユニットを破壊');
+    await System.show(stack, 'インターセプトカウンター', 'レベル2以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2,
+      unit => unit.owner === owner.opponent && unit.lv >= 2,
       '破壊するユニットを選択してください'
     );
     Effect.break(stack, self, target);

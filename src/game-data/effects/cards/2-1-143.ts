@@ -19,7 +19,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    await System.show(stack, 'リグレットソウル', '手札を1枚捨てる\n相手ユニットを破壊');
+    await System.show(stack, 'リグレットソウル', '手札を1枚捨てる\nユニットを破壊');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,
@@ -46,10 +46,9 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
 
     await System.show(stack, 'リグレットソウル', '捨札からインターセプトカードを1枚回収');
-    const [card] = EffectHelper.random(owner.trash.filter(card => card instanceof Intercept));
+    const [card] = EffectHelper.random(self.owner.trash.filter(card => card instanceof Intercept));
     if (card) Effect.move(stack, self, card, 'hand');
   },
 };

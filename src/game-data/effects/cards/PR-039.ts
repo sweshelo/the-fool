@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    await System.show(stack, '反攻の鷹使い', '相手の手札を公開\n1枚選んで破壊');
+    await System.show(stack, '反攻の鷹使い', '手札を公開\n1枚選んで破壊');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,

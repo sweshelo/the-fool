@@ -12,20 +12,18 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onDrive: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, '三位一体チルドレン', '基本BP+3000');
-    Effect.modifyBP(stack, self, stack.target, 3000, { isBaseBP: true });
+    Effect.modifyBP(stack, stack.processing, stack.target, 3000, { isBaseBP: true });
   },
 
   checkAttack: stack =>
     stack.source === stack.processing.owner &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onAttack: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Unit)) return;
     await System.show(stack, '三位一体チルドレン', '【次元干渉／コスト3】を付与');
-    Effect.keyword(stack, self, stack.target, '次元干渉', { cost: 3 });
+    Effect.keyword(stack, stack.processing, stack.target, '次元干渉', { cost: 3 });
   },
 
   checkTurnEnd: stack => {
@@ -36,7 +34,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
 
-    await System.show(stack, '三位一体チルドレン', '相手のトリガーゾーンを公開\n1枚選んで破壊');
+    await System.show(stack, '三位一体チルドレン', 'トリガーゾーンを公開\n1枚選んで破壊');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,

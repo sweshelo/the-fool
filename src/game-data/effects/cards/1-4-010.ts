@@ -10,7 +10,7 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (!owner.opponent.trigger.length) return;
-    await System.show(stack, 'トリガーリターン', '相手のトリガーゾーンを公開\n1枚選んで手札に戻す');
+    await System.show(stack, 'トリガーリターン', 'トリガーゾーンを公開\n1枚選んで手札に戻す');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,
