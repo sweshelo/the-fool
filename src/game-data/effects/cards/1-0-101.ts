@@ -10,14 +10,13 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (stack.source !== owner) return;
-    const filter = (unit: Unit) => unit.owner === owner && !unit.leaving;
-    if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'owns', owner)) return;
 
-    await System.show(stack, 'サポーター', '味方1体のBP+1000');
+    await System.show(stack, 'サポーター', 'BP+1000');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      filter,
+      'owns',
       'BPを上げるユニットを選択してください'
     );
     Effect.modifyBP(stack, self, target, 1000, { event: 'turnEnd', count: 1 });

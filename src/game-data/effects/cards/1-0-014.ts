@@ -10,8 +10,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) =>
-      unit.owner === owner && !unit.leaving && unit.catalog.color === Color.YELLOW;
+    const filter = (unit: Unit) => unit.owner === owner && unit.catalog.color === Color.YELLOW;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
     await System.show(stack, 'リブート', '黄属性ユニットの行動権を回復');

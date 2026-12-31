@@ -10,14 +10,13 @@ export const effects: CardEffects = {
   // あなたのユニットがアタックするたび、ターン終了時までこのユニットのBPを+2000する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    await System.show(stack, '貫通', 'ブロックされてもライフダメージを与える');
+    await System.show(stack, '貫通', 'ブロックを貫通してプレイヤーにダメージを与える');
     Effect.keyword(stack, self, self, '貫通');
   },
 
   onAttack: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if (stack.source !== owner) return;
+    if (stack.source !== self.owner) return;
 
     await System.show(stack, 'ビルドアップ', 'BP+2000');
     Effect.modifyBP(stack, self, self, 2000, { event: 'turnEnd', count: 1 });

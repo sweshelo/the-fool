@@ -20,17 +20,16 @@ export const effects: CardEffects = {
       owner.hand,
       '捨てるカードを選択してください'
     );
-    Effect.handes(stack, self, card);
+    Effect.break(stack, self, card);
     Effect.modifyBP(stack, self, self, 4000, { event: 'turnEnd', count: 1 });
   },
 
   onPlayerAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const cards = EffectHelper.random(owner.opponent.trigger, 2);
+    const cards = EffectHelper.random(self.owner.opponent.trigger, 2);
     if (!cards.length) return;
 
-    await System.show(stack, 'トリガーロスト', 'トリガーゾーンのカードを2枚まで破壊');
+    await System.show(stack, 'トリガーロスト', 'トリガーゾーンを2枚まで破壊');
     cards.forEach(card => Effect.break(stack, self, card));
   },
 };

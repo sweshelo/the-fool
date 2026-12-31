@@ -9,7 +9,7 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.leaving && !unit.active;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.active;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
     await System.show(stack, 'サンダーボルト', '行動済ユニットに7000ダメージ');

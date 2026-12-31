@@ -7,8 +7,7 @@ export const effects: CardEffects = {
   // ■トリガードロー
   // このユニットがアタックした時、あなたはトリガーカードを1枚引く。
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'トリガードロー', 'トリガーカードを1枚引く');
-    EffectTemplate.reinforcements(stack, owner, { type: ['trigger'] });
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['trigger'] });
   },
 };
