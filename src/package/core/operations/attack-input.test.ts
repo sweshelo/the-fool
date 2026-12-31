@@ -1,6 +1,8 @@
 import { expect, test } from 'bun:test';
+import { GameLogger } from '@/package/logging';
 import { prepareInterceptTests } from '@/game-data/effects/testing/intercept';
 const { createTestContext, createUnit } = await import('../testing');
+const { Terminate } = await import('../class/terminate');
 prepareInterceptTests();
 
 function setup() {
@@ -75,4 +77,13 @@ test('攻撃時の例外と攻撃不可で解除し別ルームも妨げない',
   await Promise.all([send(), another.send()]);
   expect(events.filter(e => e === 'launch')).toHaveLength(1);
   expect(another.events).toContain('launch');
+});
+
+test('攻撃で決着した対戦は解凍しない', async () => {
+  const { core, opponent, send, events } = setup();
+  opponent.life.current = 1;
+  core.room.logger = new GameLogger();
+  await expect(send()).rejects.toBeInstanceOf(Terminate);
+  expect(events).toContain('freeze');
+  expect(events).not.toContain('defrost');
 });

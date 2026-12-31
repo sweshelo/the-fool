@@ -20,6 +20,7 @@ import type { Core } from '../index';
 import catalog from '@/game-data/catalog';
 import { System } from '@/game-data/effects';
 import { Stack } from '../class/stack';
+import { Terminate } from '../class/terminate';
 import { Evolve, Unit } from '../class/card';
 import { Intercept } from '../class/card/Intercept';
 import { Trigger } from '../class/card/Trigger';
@@ -49,9 +50,13 @@ export async function handleMessage(core: Core, message: Message) {
   try {
     core.room.broadcastToAll(MessageHelper.freeze(remainingTime));
     await processMessage(core, message);
+    core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
+  } catch (e) {
+    // 決着した対戦は解凍しない
+    if (!(e instanceof Terminate)) core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
+    throw e;
   } finally {
     pendingAttacks.delete(core);
-    core.room.broadcastToAll(MessageHelper.defrost(remainingTime));
   }
 }
 
