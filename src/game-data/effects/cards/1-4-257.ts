@@ -24,7 +24,7 @@ export const effects: CardEffects = {
   onBreak: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'エンジェルサークル', '捨札からコスト3以下の【天使】を特殊召喚');
+    await System.show(stack, 'エンジェルサークル', '捨札からコスト3以下の【天使】を【特殊召喚】');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,

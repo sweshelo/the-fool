@@ -20,9 +20,8 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '碧羅のエレメント・コア', '自ユニット全体の基本BP+2000');
-    for (const target of owner.field)
+    await System.show(stack, '碧羅のエレメント・コア', '味方全体の基本BP+2000');
+    for (const target of self.owner.field)
       Effect.modifyBP(stack, self, target, 2000, { isBaseBP: true });
   },
 
@@ -37,9 +36,12 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '碧羅のエレメント・コア', '捨札からコスト3以下のユニットを特殊召喚');
-    const [target] = EffectHelper.random(owner.trash.filter(canSummon));
+    await System.show(
+      stack,
+      '碧羅のエレメント・コア',
+      '捨札からコスト3以下のユニットを【特殊召喚】'
+    );
+    const [target] = EffectHelper.random(self.owner.trash.filter(canSummon));
     if (target) await Effect.summon(stack, self, target);
   },
 };

@@ -21,9 +21,8 @@ export const effects: CardEffects = {
   },
   onBreak: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '蒼き禁術', '捨札からコスト4以下のユニットを特殊召喚');
-    const [target] = EffectHelper.random(owner.trash.filter(canSummon));
+    await System.show(stack, '蒼き禁術', '捨札からコスト4以下のユニットを【特殊召喚】');
+    const [target] = EffectHelper.random(self.owner.trash.filter(canSummon));
     if (target) await Effect.summon(stack, self, target);
   },
 };

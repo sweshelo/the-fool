@@ -20,14 +20,13 @@ export const effects: CardEffects = {
   },
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const [target] = EffectHelper.random(owner.delete.filter(canSummon));
+    const [target] = EffectHelper.random(self.owner.delete.filter(canSummon));
     if (!target) return;
 
     await System.show(
       stack,
       'すくすくグロウイング',
-      '消滅したコスト7以下のユニットを特殊召喚\n基本BP+2000'
+      '消滅からコスト7以下のユニットを【特殊召喚】\n基本BP+2000'
     );
     const unit = await Effect.summon(stack, self, target);
     if (unit) Effect.modifyBP(stack, self, unit, 2000, { isBaseBP: true });

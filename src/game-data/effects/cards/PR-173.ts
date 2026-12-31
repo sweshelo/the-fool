@@ -25,7 +25,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     if (!(stack.target instanceof Unit)) return;
 
-    await System.show(stack, '待ち望んだ再会', '捨札から同じコストのユニットを特殊召喚');
+    await System.show(stack, '待ち望んだ再会', '捨札から同じコストのユニットを【特殊召喚】');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,

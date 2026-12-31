@@ -26,24 +26,32 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '革命の熾天使', [
       {
         id: '1',
-        description: 'CP-1\n2体まで特殊召喚しデスカウンター［1］を付与',
+        description: 'CP-1\n2体まで【特殊召喚】しデスカウンター［1］を付与',
         condition: owner.field.length <= 3 && owner.cp.current >= 1,
       },
-      { id: '2', description: '1体特殊召喚しデスカウンター［1］を付与' },
+      { id: '2', description: '1体【特殊召喚】しデスカウンター［1］を付与' },
     ]);
-    if (!choice) return;
-    const count = choice === '1' ? 2 : 1;
-    await System.show(
-      stack,
-      '革命の熾天使',
-      count === 2
-        ? 'CP-1\n2体まで特殊召喚しデスカウンター［1］を付与'
-        : '1体特殊召喚しデスカウンター［1］を付与'
-    );
-    if (count === 2) Effect.modifyCP(stack, self, owner, -1);
-    for (const target of EffectHelper.random(owner.trash.filter(canSummon), count)) {
-      const unit = await Effect.summon(stack, self, target);
-      if (unit) Effect.death(stack, self, unit, 1);
+    switch (choice) {
+      case '1': {
+        await System.show(
+          stack,
+          '革命の熾天使',
+          'CP-1\n2体まで【特殊召喚】しデスカウンター［1］を付与'
+        );
+        Effect.modifyCP(stack, self, owner, -1);
+        for (const target of EffectHelper.random(owner.trash.filter(canSummon), 2)) {
+          const unit = await Effect.summon(stack, self, target);
+          if (unit) Effect.death(stack, self, unit, 1);
+        }
+        break;
+      }
+      case '2': {
+        await System.show(stack, '革命の熾天使', '1体【特殊召喚】しデスカウンター［1］を付与');
+        const [target] = EffectHelper.random(owner.trash.filter(canSummon));
+        const unit = target && (await Effect.summon(stack, self, target));
+        if (unit) Effect.death(stack, self, unit, 1);
+        break;
+      }
     }
   },
 };

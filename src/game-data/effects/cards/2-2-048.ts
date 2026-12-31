@@ -22,9 +22,12 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '百鬼夜行', '捨札から青属性のコスト3以下のユニットを4体まで特殊召喚');
-    const count = Math.min(4, stack.core.room.rule.player.max.field - owner.field.length);
-    for (const target of EffectHelper.random(owner.trash.filter(canSummon), count))
+    await System.show(
+      stack,
+      '百鬼夜行',
+      '捨札から青属性のコスト3以下のユニットを4体まで【特殊召喚】'
+    );
+    for (const target of EffectHelper.random(owner.trash.filter(canSummon), 4))
       await Effect.summon(stack, self, target);
   },
 };

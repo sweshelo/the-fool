@@ -19,9 +19,8 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '篤き魂・太史慈', '捨札からコスト2以下のユニットを特殊召喚');
-    const [target] = EffectHelper.random(owner.trash.filter(canSummon));
+    await System.show(stack, '篤き魂・太史慈', '捨札からコスト2以下のユニットを【特殊召喚】');
+    const [target] = EffectHelper.random(self.owner.trash.filter(canSummon));
     if (target) await Effect.summon(stack, self, target);
   },
 };

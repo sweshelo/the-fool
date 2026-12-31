@@ -22,9 +22,8 @@ export const effects: CardEffects = {
   },
   onBreak: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '新婚生活', '捨札から【珍獣】を2体特殊召喚');
-    for (const target of EffectHelper.random(owner.trash.filter(canSummon), 2))
+    await System.show(stack, '新婚生活', '捨札から【珍獣】を2体【特殊召喚】');
+    for (const target of EffectHelper.random(self.owner.trash.filter(canSummon), 2))
       await Effect.summon(stack, self, target);
   },
 };

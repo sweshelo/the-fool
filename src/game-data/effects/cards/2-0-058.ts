@@ -28,7 +28,7 @@ export const effects: CardEffects = {
     const [opponent] = EffectHelper.random(owner.opponent.deck.filter(opponentTarget));
     if (!own || !opponent) return;
 
-    await System.show(stack, '待ち合わせ', '自分は捨札から、相手はデッキから特殊召喚');
+    await System.show(stack, '待ち合わせ', '自分は捨札から、相手はデッキから【特殊召喚】');
     await Effect.summon(stack, self, own);
     await Effect.summon(stack, self, opponent);
   },
