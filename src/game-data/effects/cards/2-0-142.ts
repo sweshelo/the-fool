@@ -17,7 +17,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '死神の帳簿', '相手ユニットを破壊\n捨札を全てデッキに戻す');
+    await System.show(stack, '死神の帳簿', 'ユニットを破壊\n捨札を全てデッキに戻す');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

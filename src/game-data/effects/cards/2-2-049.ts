@@ -11,10 +11,9 @@ export const effects: CardEffects = {
   },
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'メイルシュトローム', '全ユニットを破壊\n捨札を全てデッキに戻す');
     for (const target of stack.core.players.flatMap(player => player.field))
       Effect.break(stack, self, target);
-    for (const card of owner.trash) Effect.move(stack, self, card, 'deck');
+    for (const card of self.owner.trash) Effect.move(stack, self, card, 'deck');
   },
 };

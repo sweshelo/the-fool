@@ -20,7 +20,6 @@ export const effects: CardEffects = {
       'デッキに戻すカードを選択してください',
       3
     );
-    if (cards.length !== 3) return;
     for (const card of cards) Effect.move(stack, self, card, 'deck');
     EffectTemplate.draw(owner, stack.core);
   },

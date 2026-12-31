@@ -10,11 +10,10 @@ export const effects: CardEffects = {
     stack.target instanceof Unit && stack.target.owner === stack.processing.owner.opponent,
   onBreak: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(stack, '底なしの流砂', '相手の手札・捨札・デッキから同名カードを全て消滅');
-    const opponent = owner.opponent;
+    const opponent = self.owner.opponent;
     for (const card of [...opponent.hand, ...opponent.trash, ...opponent.deck]) {
       if (card.catalogId === stack.target.catalogId) Effect.delete(stack, self, card);
     }

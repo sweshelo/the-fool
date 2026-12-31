@@ -8,11 +8,10 @@ export const effects: CardEffects = {
   // このユニットが戦闘した時、ターン終了時までこのユニットのBPを+［あなたの捨札の数×100］する。
   onBattleSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const bonus = owner.trash.length * 100;
+    const bonus = self.owner.trash.length * 100;
     if (!bonus) return;
 
-    await System.show(stack, '怨念の刃', `BP+${bonus}`);
+    await System.show(stack, '怨念の刃', 'BP+[捨札の数×100]');
     Effect.modifyBP(stack, self, self, bonus, { event: 'turnEnd', count: 1 });
   },
 };

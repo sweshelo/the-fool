@@ -19,13 +19,15 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     if (!(stack.target instanceof Unit)) return;
-    const count = stack.target.catalog.cost;
 
-    await System.show(stack, '滝修行', `デッキから${count}枚捨てる\n捨札から1枚回収`);
-    for (const card of EffectHelper.random(owner.deck, count))
+    await System.show(
+      stack,
+      '滝修行',
+      'デッキから[フィールドに出たユニットのコスト×1]枚捨てる\n捨札から1枚回収'
+    );
+    for (const card of EffectHelper.random(owner.deck, stack.target.catalog.cost))
       Effect.move(stack, self, card, 'trash');
     const [card] = EffectHelper.random(owner.trash);
-    if (card && owner.hand.length < stack.core.room.rule.player.max.hand)
-      Effect.move(stack, self, card, 'hand');
+    if (card) Effect.move(stack, self, card, 'hand');
   },
 };
