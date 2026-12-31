@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // ■闘士／戦士
   // このユニットのBPは、あなたのフィールドの【戦士】ユニット1体につき+2000される。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, '闘士／戦士', 'BP+[味方の【戦士】×2000]');
+    await System.show(stack, '闘士／戦士', 'BP+[【戦士】×2000]');
   },
 
   fieldEffect: stack => {

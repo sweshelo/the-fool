@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '固着＆王の治癒力',
-      '相手の効果で手札に戻らない\n自身のBP未満のダメージを受けない'
+      '手札に戻らない\n自身のBP未満のダメージを受けない'
     );
     Effect.keyword(stack, self, self, '固着');
     Effect.keyword(stack, self, self, '王の治癒力');

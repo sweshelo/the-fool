@@ -8,7 +8,7 @@ export const effects: CardEffects = {
   // ■闘士／精霊・天使
   // このユニットのBPは、あなたのフィールドの【精霊】と【天使】1体につき+2000される。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    await System.show(stack, '闘士／精霊・天使', 'BP+[味方の【精霊】・【天使】×2000]');
+    await System.show(stack, '闘士／精霊・天使', 'BP+[【精霊】・【天使】×2000]');
   },
 
   fieldEffect: stack => {

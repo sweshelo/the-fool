@@ -9,13 +9,12 @@ export const effects: CardEffects = {
   // ■システムΣ
   // 対戦相手の手札が2枚以下の時、このユニットのBPを+5000する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
     await System.show(
       stack,
       'スピードムーブ＆システムΣ',
-      '行動制限の影響を受けない\n相手の手札が2枚以下ならBP+5000'
+      '行動制限の影響を受けない\n対戦相手の手札が2枚以下の場合BP+5000'
     );
-    Effect.speedMove(stack, self);
+    Effect.speedMove(stack, stack.processing);
   },
 
   fieldEffect: stack => {
