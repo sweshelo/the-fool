@@ -17,12 +17,15 @@ export const effects: CardEffects = {
     if (!(stack.target instanceof Unit)) return;
 
     const choice = await EffectHelper.choice(stack, owner.opponent, '選告・命の秤', [
-      { id: '1', description: '登場したユニットに【攻撃禁止】を付与' },
-      { id: '2', description: '登場したユニットに【スピードムーブ】を付与\n相手に1ライフダメージ' },
+      { id: '1', description: 'フィールドに出たユニットに【攻撃禁止】を付与' },
+      {
+        id: '2',
+        description: 'フィールドに出たユニットに【スピードムーブ】を付与\n1ライフダメージ',
+      },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選告・命の秤', '登場したユニットに【攻撃禁止】を付与');
+        await System.show(stack, '選告・命の秤', 'フィールドに出たユニットに【攻撃禁止】を付与');
         Effect.keyword(stack, self, stack.target, '攻撃禁止', { event: 'turnEnd', count: 1 });
         break;
       }
@@ -30,7 +33,7 @@ export const effects: CardEffects = {
         await System.show(
           stack,
           '選告・命の秤',
-          '登場したユニットに【スピードムーブ】を付与\n相手に1ライフダメージ'
+          'フィールドに出たユニットに【スピードムーブ】を付与\n1ライフダメージ'
         );
         Effect.speedMove(stack, stack.target);
         Effect.modifyLife(stack, self, owner.opponent, -1);

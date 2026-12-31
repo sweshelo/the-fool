@@ -5,9 +5,8 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 const canRecover = (owner: Player) => (unit: Unit) =>
-  !unit.leaving && !unit.active && unit.owner === owner && unit.catalog.color === Color.YELLOW;
-const canReturn = (owner: Player) => (unit: Unit) =>
-  !unit.leaving && !unit.active && unit.owner === owner.opponent;
+  !unit.active && unit.owner === owner && unit.catalog.color === Color.YELLOW;
+const canReturn = (owner: Player) => (unit: Unit) => !unit.active && unit.owner === owner.opponent;
 
 // 2-2-047 ライト・カーテン
 export const effects: CardEffects = {
@@ -32,24 +31,20 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '選略・ライト・カーテン', [
       {
         id: '1',
-        description: 'CP-1\n黄属性の自ユニットの行動権を回復',
+        description: 'CP-1\n黄属性の行動権を回復',
         condition:
           owner.cp.current >= 1 &&
           EffectHelper.isUnitSelectable(stack.core, canRecover(owner), owner),
       },
       {
         id: '2',
-        description: '相手の行動済ユニットを手札に戻す',
+        description: '行動済ユニットを手札に戻す',
         condition: EffectHelper.isUnitSelectable(stack.core, canReturn(owner), owner),
       },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(
-          stack,
-          '選略・ライト・カーテン',
-          'CP-1\n黄属性の自ユニットの行動権を回復'
-        );
+        await System.show(stack, '選略・ライト・カーテン', 'CP-1\n黄属性の行動権を回復');
         Effect.modifyCP(stack, self, owner, -1);
         const [target] = await EffectHelper.pickUnit(
           stack,
@@ -61,7 +56,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(stack, '選略・ライト・カーテン', '相手の行動済ユニットを手札に戻す');
+        await System.show(stack, '選略・ライト・カーテン', '行動済ユニットを手札に戻す');
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,

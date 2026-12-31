@@ -12,8 +12,7 @@ export const effects: CardEffects = {
   // ②：対戦相手の全てのユニットに2000ダメージを与える。紫ゲージを-1する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if ((owner.purple ?? 0) < 3) return;
+    if ((self.owner.purple ?? 0) < 3) return;
 
     await System.show(stack, '反骨精神の極', '【スピードムーブ】を得る');
     Effect.speedMove(stack, self);
@@ -22,19 +21,19 @@ export const effects: CardEffects = {
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if ((owner.purple ?? 0) < 1 || !owner.opponent.field.some(unit => !unit.leaving)) return;
+    if ((owner.purple ?? 0) < 1 || !owner.opponent.field.length) return;
 
     const choice = await EffectHelper.choice(stack, owner, '選略・実力行使', [
       {
         id: '1',
-        description: '相手ユニットに6000ダメージ\n紫ゲージ-1',
+        description: '6000ダメージ\n紫ゲージ-1',
         condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
       },
-      { id: '2', description: '相手全体に2000ダメージ\n紫ゲージ-1' },
+      { id: '2', description: '敵全体に2000ダメージ\n紫ゲージ-1' },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・実力行使', '相手ユニットに6000ダメージ\n紫ゲージ-1');
+        await System.show(stack, '選略・実力行使', '6000ダメージ\n紫ゲージ-1');
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,
@@ -46,7 +45,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(stack, '選略・実力行使', '相手全体に2000ダメージ\n紫ゲージ-1');
+        await System.show(stack, '選略・実力行使', '敵全体に2000ダメージ\n紫ゲージ-1');
         for (const target of owner.opponent.field) Effect.damage(stack, self, target, 2000);
         await Effect.modifyPurple(stack, self, owner, -1);
         break;

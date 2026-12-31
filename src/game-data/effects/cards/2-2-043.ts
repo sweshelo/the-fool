@@ -16,26 +16,30 @@ export const effects: CardEffects = {
       stack.target instanceof Unit &&
       stack.target.catalog.color === Color.RED &&
       EffectHelper.presence(stack, stack.target) === 'present' &&
-      (stack.target.lv < 3 || owner.opponent.field.some(unit => !unit.leaving))
+      (stack.target.lv < 3 || owner.opponent.field.length > 0)
     );
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
     if (!(stack.target instanceof Unit)) return;
-    const targets = owner.opponent.field.filter(unit => !unit.leaving);
+    const targets = owner.opponent.field;
 
     const choice = await EffectHelper.choice(stack, owner, '選略・無常の燐火', [
-      { id: '1', description: '登場したユニットのレベル+1', condition: stack.target.lv < 3 },
+      {
+        id: '1',
+        description: 'フィールドに出たユニットのレベル+1',
+        condition: stack.target.lv < 3,
+      },
       {
         id: '2',
-        description: '登場したユニットと相手ユニット1体に5000ダメージ',
+        description: 'フィールドに出たユニットとランダムで相手ユニット1体に5000ダメージ',
         condition: targets.length > 0,
       },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・無常の燐火', '登場したユニットのレベル+1');
+        await System.show(stack, '選略・無常の燐火', 'フィールドに出たユニットのレベル+1');
         Effect.clock(stack, self, stack.target, 1);
         break;
       }
@@ -43,7 +47,7 @@ export const effects: CardEffects = {
         await System.show(
           stack,
           '選略・無常の燐火',
-          '登場したユニットと相手ユニット1体に5000ダメージ'
+          'フィールドに出たユニットとランダムで相手ユニット1体に5000ダメージ'
         );
         const [target] = EffectHelper.random(targets);
         Effect.damage(stack, self, stack.target, 5000);

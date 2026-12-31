@@ -15,7 +15,7 @@ export const effects: CardEffects = {
       { id: '1', description: '紫ゲージ+1' },
       {
         id: '2',
-        description: '基本BP+1000、【秩序の盾】を得る\n紫ゲージ-1',
+        description: '基本BP+1000\n【秩序の盾】を得る\n紫ゲージ-1',
         condition: (owner.purple ?? 0) >= 1,
       },
     ]);
@@ -26,7 +26,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(stack, '選略・紫葉の海', '基本BP+1000、【秩序の盾】を得る\n紫ゲージ-1');
+        await System.show(stack, '選略・紫葉の海', '基本BP+1000\n【秩序の盾】を得る\n紫ゲージ-1');
         Effect.modifyBP(stack, self, self, 1000, { isBaseBP: true });
         Effect.keyword(stack, self, self, '秩序の盾');
         await Effect.modifyPurple(stack, self, owner, -1);

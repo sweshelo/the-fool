@@ -11,15 +11,15 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const active = owner.field.filter(unit => unit.active && !unit.leaving);
+    const active = owner.field.filter(unit => unit.active);
     const targets = stack.core.players
       .flatMap(player => player.field)
-      .filter(unit => !unit.leaving && unit.catalog.cost <= 2);
+      .filter(unit => unit.catalog.cost <= 2);
 
     const choice = await EffectHelper.choice(stack, owner, '選略・ラブリーグルーミング', [
       {
         id: '1',
-        description: '自ユニットの行動権を消費\n紫ゲージ+2',
+        description: 'ランダムで味方1体の行動権を消費\n紫ゲージ+2',
         condition: active.length > 0,
       },
       {
@@ -33,7 +33,7 @@ export const effects: CardEffects = {
         await System.show(
           stack,
           '選略・ラブリーグルーミング',
-          '自ユニットの行動権を消費\n紫ゲージ+2'
+          'ランダムで味方1体の行動権を消費\n紫ゲージ+2'
         );
         const [target] = EffectHelper.random(active);
         if (target) Effect.activate(stack, self, target, false);

@@ -16,33 +16,25 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '選略・さばんなはんまー！', [
       {
         id: '1',
-        description: '相手のトリガーゾーンを1枚破壊\n紫ゲージ-1',
+        description: 'トリガーゾーンを1枚破壊\n紫ゲージ-1',
         condition: owner.opponent.trigger.length > 0,
       },
       {
         id: '2',
-        description: '相手ユニットに5000ダメージ\n紫ゲージ-1',
+        description: '5000ダメージ\n紫ゲージ-1',
         condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
       },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(
-          stack,
-          '選略・さばんなはんまー！',
-          '相手のトリガーゾーンを1枚破壊\n紫ゲージ-1'
-        );
+        await System.show(stack, '選略・さばんなはんまー！', 'トリガーゾーンを1枚破壊\n紫ゲージ-1');
         const [card] = EffectHelper.random(owner.opponent.trigger);
         if (card) Effect.break(stack, self, card);
         await Effect.modifyPurple(stack, self, owner, -1);
         break;
       }
       case '2': {
-        await System.show(
-          stack,
-          '選略・さばんなはんまー！',
-          '相手ユニットに5000ダメージ\n紫ゲージ-1'
-        );
+        await System.show(stack, '選略・さばんなはんまー！', '5000ダメージ\n紫ゲージ-1');
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,
