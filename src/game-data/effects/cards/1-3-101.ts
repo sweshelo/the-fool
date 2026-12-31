@@ -13,15 +13,15 @@ export const effects: CardEffects = {
     const owner = self.owner;
     if (
       stack.target !== owner ||
-      !EffectHelper.isUnitSelectable(stack.core, unit => !unit.leaving && unit.lv < 3, owner)
+      !EffectHelper.isUnitSelectable(stack.core, unit => unit.lv < 3, owner)
     )
       return;
 
-    await System.show(stack, 'カウンター・クロック', 'ユニットのレベル+1');
+    await System.show(stack, 'カウンター・クロック', 'レベル+1');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => !unit.leaving && unit.lv < 3,
+      unit => unit.lv < 3,
       'レベルを上げるユニットを選択してください'
     );
     Effect.clock(stack, self, target, 1);
@@ -34,7 +34,7 @@ export const effects: CardEffects = {
     const [card] = EffectHelper.random(owner.opponent.trigger);
     if (!card) return;
 
-    await System.show(stack, '朱弓の射手', '相手のトリガーゾーンを1枚破壊');
+    await System.show(stack, '朱弓の射手', 'トリガーゾーンを1枚破壊');
     Effect.break(stack, self, card);
   },
 };

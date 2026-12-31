@@ -9,13 +9,12 @@ export const effects: CardEffects = {
   // ■夜はこれから
   // このユニットが戦闘した時、戦闘中の相手ユニットより自身のBPが低い場合、戦闘中の相手ユニットに1000ダメージを与える。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
     if (!stack.core.players.some(player => player.trigger.length)) return;
 
     await System.show(stack, '常夜の始まり', 'お互いのトリガーゾーンを1枚ずつ破壊');
     for (const player of stack.core.players) {
       const [card] = EffectHelper.random(player.trigger);
-      if (card) Effect.break(stack, self, card);
+      if (card) Effect.break(stack, stack.processing, card);
     }
   },
 

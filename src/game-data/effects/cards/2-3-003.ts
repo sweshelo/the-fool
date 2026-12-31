@@ -17,7 +17,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       '因果煌炎',
-      `相手ユニットに${damage}ダメージ\n破壊した場合、相手のトリガーゾーンを1枚破壊`
+      '[ライフダメージ×1000]ダメージ\n破壊した場合トリガーゾーンを1枚破壊'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
@@ -33,11 +33,10 @@ export const effects: CardEffects = {
 
   onOverclockSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const [card] = EffectHelper.random(owner.opponent.trigger);
+    const [card] = EffectHelper.random(self.owner.opponent.trigger);
     if (!card) return;
 
-    await System.show(stack, '瞬風烈火', '相手のトリガーゾーンを1枚破壊');
+    await System.show(stack, '瞬風烈火', 'トリガーゾーンを1枚破壊');
     Effect.break(stack, self, card);
   },
 };

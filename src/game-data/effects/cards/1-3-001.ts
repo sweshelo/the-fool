@@ -11,7 +11,6 @@ export const effects: CardEffects = {
   // このユニットがアタックした時、ターン終了時までこのユニットのBPを+4000する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     await EffectHelper.combine(stack, [
       {
         title: '貫通',
@@ -21,7 +20,7 @@ export const effects: CardEffects = {
       {
         title: 'アサルトモード',
         description: '【スピードムーブ】を得る',
-        condition: owner.opponent.trigger.length === 0,
+        condition: self.owner.opponent.trigger.length === 0,
         effect: () => Effect.speedMove(stack, self),
       },
     ]);
@@ -29,8 +28,7 @@ export const effects: CardEffects = {
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    if (owner.opponent.trigger.length) return;
+    if (self.owner.opponent.trigger.length) return;
 
     await System.show(stack, 'アサルトモード', 'BP+4000');
     Effect.modifyBP(stack, self, self, 4000, { event: 'turnEnd', count: 1 });

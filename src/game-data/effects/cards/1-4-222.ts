@@ -14,26 +14,21 @@ export const effects: CardEffects = {
     const [card] = EffectHelper.random(owner.opponent.trigger);
     if (!card) return;
 
-    await System.show(stack, '宵闇の共鳴', '相手のトリガーゾーンを1枚破壊');
+    await System.show(stack, '宵闇の共鳴', 'トリガーゾーンを1枚破壊');
     Effect.break(stack, self, card);
   },
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) =>
-      !unit.leaving && unit.owner === owner.opponent && unit.catalog.cost >= 3;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.catalog.cost >= 3;
     if (
       !owner.field.some(unit => unit.catalog.species?.includes('不死')) ||
       !EffectHelper.isUnitSelectable(stack.core, filter, owner)
     )
       return;
 
-    await System.show(
-      stack,
-      '宵闇の共鳴',
-      '自身に1ライフダメージ\n相手のコスト3以上のユニットを破壊'
-    );
+    await System.show(stack, '宵闇の共鳴', '1ライフダメージ\nコスト3以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

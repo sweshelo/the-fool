@@ -17,7 +17,7 @@ export const effects: CardEffects = {
     await EffectHelper.combine(stack, [
       {
         title: 'エレメント・アクエリアス',
-        description: '相手のトリガーゾーンを1枚破壊',
+        description: 'トリガーゾーンを1枚破壊',
         condition:
           owner.opponent.trigger.length > 0 &&
           owner.field.some(unit => unit.catalog.color === Color.RED),
@@ -28,7 +28,7 @@ export const effects: CardEffects = {
       },
       {
         title: 'エレメント・アクエリアス',
-        description: '相手全体の基本BP-1000',
+        description: '敵全体の基本BP-1000',
         condition:
           owner.opponent.field.length > 0 &&
           owner.field.some(unit => unit.catalog.color === Color.GREEN),

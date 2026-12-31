@@ -20,7 +20,7 @@ export const effects: CardEffects = {
       },
       {
         title: '翼の無い流星',
-        description: '相手ユニットに10000ダメージ',
+        description: '10000ダメージ',
         condition:
           owner.opponent.trigger.length === 0 &&
           EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
@@ -48,7 +48,7 @@ export const effects: CardEffects = {
     )
       return;
 
-    await System.show(stack, '翼の無い流星', '相手ユニットに3000ダメージ');
+    await System.show(stack, '翼の無い流星', '3000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
@@ -68,7 +68,7 @@ export const effects: CardEffects = {
     )
       return;
 
-    await System.show(stack, '翼の無い流星', '相手ユニットに【オーバーヒート】を付与');
+    await System.show(stack, '翼の無い流星', '【オーバーヒート】を付与');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

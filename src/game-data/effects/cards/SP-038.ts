@@ -18,8 +18,7 @@ export const effects: CardEffects = {
 
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const opponent = owner.opponent;
+    const opponent = self.owner.opponent;
     if (!opponent.hand.length || opponent.hand.length + opponent.trigger.length < 4) return;
 
     await System.show(stack, 'ノブレス・オブリージュ', '相手は手札を1枚選んで捨てる');

@@ -17,12 +17,12 @@ export const effects: CardEffects = {
     await EffectHelper.combine(stack, [
       {
         title: '貫通',
-        description: '【貫通】を得る',
+        description: 'ブロックを貫通してプレイヤーにダメージを与える',
         effect: () => Effect.keyword(stack, self, self, '貫通'),
       },
       {
         title: 'ウォークライ',
-        description: '相手のトリガーゾーンを1枚破壊',
+        description: 'トリガーゾーンを1枚破壊',
         condition: owner.opponent.trigger.length > 0,
         effect: () => {
           const [card] = EffectHelper.random(owner.opponent.trigger);
