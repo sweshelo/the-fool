@@ -17,7 +17,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'わが終りにわが始りあり',
-      '自ユニットに5000ダメージ\n相手のトリガーゾーンを1枚破壊'
+      '自ユニットに5000ダメージ\nトリガーゾーンを1枚破壊'
     );
     const [target] = await EffectHelper.pickUnit(
       stack,
@@ -28,8 +28,8 @@ export const effects: CardEffects = {
     const before = target.currentBP;
     Effect.damage(stack, self, target, 5000);
     if (target.currentBP < before) {
-      for (const card of EffectHelper.random(owner.opponent.trigger, 1))
-        Effect.break(stack, self, card);
+      const [card] = EffectHelper.random(owner.opponent.trigger);
+      if (card) Effect.break(stack, self, card);
     }
   },
 };

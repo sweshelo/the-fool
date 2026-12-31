@@ -15,11 +15,10 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '死の焦熱空間', '相手ユニットに6000ダメージ');
+    await System.show(stack, '死の焦熱空間', '6000ダメージ');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       'ダメージを与えるユニットを選択してください'
     );

@@ -10,8 +10,7 @@ export const effects: CardEffects = {
     return stack.source === owner && owner.opponent.trigger.length > owner.trigger.length;
   },
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '秘密のおもちゃ箱', 'カードを2枚引く');
-    EffectHelper.repeat(2, () => EffectTemplate.draw(owner, stack.core));
+    EffectHelper.repeat(2, () => EffectTemplate.draw(stack.processing.owner, stack.core));
   },
 };

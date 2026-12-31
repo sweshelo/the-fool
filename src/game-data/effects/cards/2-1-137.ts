@@ -15,7 +15,7 @@ export const effects: CardEffects = {
     await System.show(
       stack,
       'アシッドストーム',
-      '自分のトリガーゾーンを全て破壊\n相手全体に4000ダメージ'
+      '自分のトリガーゾーンを全て破壊\n敵全体に4000ダメージ'
     );
     for (const card of owner.trigger) Effect.break(stack, self, card);
     for (const target of owner.opponent.field) Effect.damage(stack, self, target, 4000);

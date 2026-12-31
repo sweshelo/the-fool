@@ -16,10 +16,9 @@ export const effects: CardEffects = {
     );
   },
   onBattle: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.source instanceof Unit)) return;
 
-    await System.show(stack, '真の力を見せてやろう', 'アタック中の自ユニットのBP+5000');
-    Effect.modifyBP(stack, self, stack.source, 5000, { event: 'turnEnd', count: 1 });
+    await System.show(stack, '真の力を見せてやろう', 'BP+5000');
+    Effect.modifyBP(stack, stack.processing, stack.source, 5000, { event: 'turnEnd', count: 1 });
   },
 };

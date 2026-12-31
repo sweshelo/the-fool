@@ -11,9 +11,8 @@ export const effects: CardEffects = {
     stack.target instanceof Unit && stack.target.owner === stack.processing.owner,
   onOverclock: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, 'フェイタルスラッシュ', '相手に1ライフダメージ');
-    Effect.modifyLife(stack, self, owner.opponent, -1);
+    await System.show(stack, 'フェイタルスラッシュ', '1ライフダメージ');
+    Effect.modifyLife(stack, self, self.owner.opponent, -1);
   },
 
   checkPlayerAttack: stack => {
@@ -22,8 +21,7 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, 'フェイタルスラッシュ', '相手のトリガーゾーンを全て破壊');
-    for (const card of owner.opponent.trigger) Effect.break(stack, self, card);
+    await System.show(stack, 'フェイタルスラッシュ', 'トリガーゾーンを全て破壊');
+    for (const card of self.owner.opponent.trigger) Effect.break(stack, self, card);
   },
 };

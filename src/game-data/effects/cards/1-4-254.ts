@@ -14,16 +14,26 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const count = self.lv === 1 ? 1 : 2;
-    const location = self.lv === 3 ? 'deck' : 'hand';
-
-    await System.show(
-      stack,
-      '黄泉国の門',
-      `相手のトリガーゾーンを${count}枚${location === 'deck' ? 'デッキ' : '手札'}に戻す`
-    );
-    for (const card of EffectHelper.random(owner.opponent.trigger, count))
-      Effect.bounce(stack, self, card, location);
+    const opponent = self.owner.opponent;
+    switch (self.lv) {
+      case 1: {
+        await System.show(stack, '黄泉国の門', 'トリガーゾーンを1枚手札に戻す');
+        const [card] = EffectHelper.random(opponent.trigger);
+        if (card) Effect.bounce(stack, self, card, 'hand');
+        break;
+      }
+      case 2: {
+        await System.show(stack, '黄泉国の門', 'トリガーゾーンを2枚手札に戻す');
+        for (const card of EffectHelper.random(opponent.trigger, 2))
+          Effect.bounce(stack, self, card, 'hand');
+        break;
+      }
+      case 3: {
+        await System.show(stack, '黄泉国の門', 'トリガーゾーンを2枚デッキに戻す');
+        for (const card of EffectHelper.random(opponent.trigger, 2))
+          Effect.bounce(stack, self, card, 'deck');
+        break;
+      }
+    }
   },
 };

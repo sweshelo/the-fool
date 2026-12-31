@@ -16,7 +16,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '暴走する魔剣', '自ユニットを破壊\n相手のトリガーゾーンを2枚まで破壊');
+    await System.show(stack, '暴走する魔剣', '自ユニットを破壊\nトリガーゾーンを2枚まで破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

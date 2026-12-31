@@ -12,9 +12,8 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '幸せの形', '消滅したカードを4枚までセット');
-    const count = Math.min(4, stack.core.room.rule.player.max.trigger - owner.trigger.length);
-    for (const card of EffectHelper.random(owner.delete, count))
+    await System.show(stack, '幸せの形', '消滅から4枚までセット');
+    for (const card of EffectHelper.random(owner.delete, 4))
       Effect.move(stack, self, card, 'trigger');
   },
 };

@@ -11,9 +11,8 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '強運の狙撃', '相手のトリガーゾーンを2枚まで破壊');
-    for (const card of EffectHelper.random(owner.opponent.trigger, 2))
+    await System.show(stack, '強運の狙撃', 'トリガーゾーンを2枚まで破壊');
+    for (const card of EffectHelper.random(self.owner.opponent.trigger, 2))
       Effect.break(stack, self, card);
   },
 };

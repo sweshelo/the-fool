@@ -19,11 +19,21 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const count = self.lv === 1 ? 1 : 2;
-
-    await System.show(stack, '夏風便り', `相手のトリガーゾーンを${count}枚まで破壊`);
-    for (const card of EffectHelper.random(owner.opponent.trigger, count))
-      Effect.break(stack, self, card);
+    const opponent = self.owner.opponent;
+    switch (self.lv) {
+      case 1: {
+        await System.show(stack, '夏風便り', 'トリガーゾーンを1枚破壊');
+        const [card] = EffectHelper.random(opponent.trigger);
+        if (card) Effect.break(stack, self, card);
+        break;
+      }
+      case 2:
+      case 3: {
+        await System.show(stack, '夏風便り', 'トリガーゾーンを2枚まで破壊');
+        for (const card of EffectHelper.random(opponent.trigger, 2))
+          Effect.break(stack, self, card);
+        break;
+      }
+    }
   },
 };

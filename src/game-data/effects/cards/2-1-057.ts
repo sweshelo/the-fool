@@ -18,14 +18,10 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     // 解決時には発動したこのカードがトリガーゾーンを離れている。
-    const full = owner.trigger.length + owner.opponent.trigger.length + 1 === 8;
-
-    await System.show(
-      stack,
-      '大気汚染',
-      full ? '相手のトリガーゾーンを全て破壊' : 'お互いのトリガーゾーンを全て破壊'
-    );
-    if (!full) {
+    if (owner.trigger.length + owner.opponent.trigger.length + 1 === 8) {
+      await System.show(stack, '大気汚染', '相手のトリガーゾーンを全て破壊');
+    } else {
+      await System.show(stack, '大気汚染', 'お互いのトリガーゾーンを全て破壊');
       for (const card of owner.trigger) Effect.break(stack, self, card);
     }
     for (const card of owner.opponent.trigger) Effect.break(stack, self, card);
