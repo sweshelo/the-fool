@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   checkPlayerAttack: stack => stack.target === stack.processing.owner.opponent,
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '解呪', '相手に1ライフダメージ');
-    Effect.modifyLife(stack, self, owner.opponent, -1);
+    await System.show(stack, '解呪', '1ライフダメージ');
+    Effect.modifyLife(stack, self, self.owner.opponent, -1);
   },
 };

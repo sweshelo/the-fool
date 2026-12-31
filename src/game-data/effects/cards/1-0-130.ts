@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const [card] = EffectHelper.random(owner.opponent.trigger);
+    const [card] = EffectHelper.random(self.owner.opponent.trigger);
     if (!card) return;
 
-    await System.show(stack, 'ヴァンパイアアイ', 'トリガーゾーンのカードを破壊');
+    await System.show(stack, 'ヴァンパイアアイ', 'トリガーゾーンを1枚破壊');
     Effect.break(stack, self, card);
   },
 };

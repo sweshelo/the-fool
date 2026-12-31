@@ -12,11 +12,10 @@ export const effects: CardEffects = {
       player.field.some(unit => unit.catalog.color !== Color.YELLOW)
     ),
   onPlayerAttack: async (stack: StackWithCard) => {
-    const self = stack.processing;
-    await System.show(stack, '白き調和', '黄属性以外の全てのユニットを消滅');
+    await System.show(stack, '白き調和', '黄属性以外の全ユニットを消滅');
     stack.core.players
       .flatMap(player => player.field)
       .filter(unit => unit.catalog.color !== Color.YELLOW)
-      .forEach(unit => Effect.delete(stack, self, unit));
+      .forEach(unit => Effect.delete(stack, stack.processing, unit));
   },
 };

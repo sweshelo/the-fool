@@ -14,7 +14,7 @@ export const effects: CardEffects = {
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'ゾーントラップ', '敵全体の基本BP-1000\n相手のCP-3');
+    await System.show(stack, 'ゾーントラップ', '敵全体の基本BP-1000\n対戦相手のCP-3');
     owner.opponent.field.forEach(unit =>
       Effect.modifyBP(stack, self, unit, -1000, { isBaseBP: true })
     );

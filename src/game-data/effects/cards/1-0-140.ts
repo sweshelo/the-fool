@@ -14,11 +14,10 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'スパイダーネット', '基本BP-2000');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       '基本BPを下げるユニットを選択してください'
     );

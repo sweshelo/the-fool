@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   checkPlayerAttack: stack => stack.target === stack.processing.owner.opponent,
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'マネーゲーム', 'CP+2');
-    Effect.modifyCP(stack, self, owner, 2);
+    Effect.modifyCP(stack, self, self.owner, 2);
   },
 };

@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const [card] = EffectHelper.random(owner.opponent.hand);
+    const [card] = EffectHelper.random(self.owner.opponent.hand);
     if (!card) return;
 
-    await System.show(stack, 'チェックメイト', '相手の手札を1枚破壊');
-    Effect.handes(stack, self, card);
+    await System.show(stack, 'チェックメイト', '手札を1枚破壊');
+    Effect.break(stack, self, card);
   },
 };

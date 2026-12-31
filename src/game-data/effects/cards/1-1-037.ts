@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, 'ダークネス', '敵1体を破壊');
+    await System.show(stack, 'ダークネス', 'ユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       '破壊するユニットを選択してください'
     );
