@@ -9,8 +9,7 @@ export const effects: CardEffects = {
   checkWin: stack => stack.target instanceof Unit && stack.target.owner === stack.processing.owner,
   onWin: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'アドバンスエネルギー', 'CP+2');
-    Effect.modifyCP(stack, self, owner, 2);
+    Effect.modifyCP(stack, self, self.owner, 2);
   },
 };

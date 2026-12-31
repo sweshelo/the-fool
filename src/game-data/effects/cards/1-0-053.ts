@@ -11,10 +11,9 @@ export const effects: CardEffects = {
     stack.target instanceof Unit &&
     EffectHelper.presence(stack, stack.target) === 'present',
   onAttack: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(stack, 'ロデオドライヴ', 'BP+3000');
-    Effect.modifyBP(stack, self, stack.target, 3000, { event: 'turnEnd', count: 1 });
+    Effect.modifyBP(stack, stack.processing, stack.target, 3000, { event: 'turnEnd', count: 1 });
   },
 };

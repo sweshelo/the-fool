@@ -16,11 +16,10 @@ export const effects: CardEffects = {
   },
   onBlock: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '類まれなる指揮者', '行動権を消費');
     const [target] = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       '行動権を消費するユニットを選択してください'
     );

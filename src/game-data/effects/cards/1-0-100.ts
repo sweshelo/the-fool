@@ -11,8 +11,7 @@ export const effects: CardEffects = {
   },
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '逆転の大竜巻', '味方全体の行動権を回復');
-    owner.field.forEach(unit => Effect.activate(stack, self, unit, true));
+    self.owner.field.forEach(unit => Effect.activate(stack, self, unit, true));
   },
 };

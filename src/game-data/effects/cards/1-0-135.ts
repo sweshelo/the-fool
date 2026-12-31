@@ -4,7 +4,7 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 function canSelect(unit: Unit, owner: Player) {
-  return !unit.leaving && unit.owner === owner.opponent && unit.lv >= 3;
+  return unit.owner === owner.opponent && unit.lv >= 3;
 }
 
 // 1-0-135 ダーク・スラッシュ
@@ -23,7 +23,7 @@ export const effects: CardEffects = {
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'ダーク・スラッシュ', 'レベル3以上を破壊');
+    await System.show(stack, 'ダーク・スラッシュ', 'レベル3以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

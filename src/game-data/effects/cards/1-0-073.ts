@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   // あなたのユニットが戦闘に勝利した時、あなたはカードを2枚引く。
   checkWin: stack => stack.target instanceof Unit && stack.target.owner === stack.processing.owner,
   onWin: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '王の陣中見舞い', 'カードを2枚引く');
-    EffectHelper.repeat(2, () => EffectTemplate.draw(owner, stack.core));
+    EffectHelper.repeat(2, () => EffectTemplate.draw(stack.processing.owner, stack.core));
   },
 };

@@ -17,11 +17,10 @@ export const effects: CardEffects = {
   },
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const [card] = EffectHelper.random(owner.opponent.trigger);
+    const [card] = EffectHelper.random(self.owner.opponent.trigger);
     if (!card) return;
 
-    await System.show(stack, 'ダインスレイフ', 'トリガーゾーンのカードを破壊');
+    await System.show(stack, 'ダインスレイフ', 'トリガーゾーンを1枚破壊');
     Effect.break(stack, self, card);
   },
 };

@@ -1,11 +1,6 @@
-import type { Player } from '@/package/core/class/Player';
 import { Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
-
-function canSelect(unit: Unit, owner: Player) {
-  return !unit.leaving && unit.owner === owner.opponent;
-}
 
 // 1-0-075 音速の槍
 export const effects: CardEffects = {
@@ -16,7 +11,7 @@ export const effects: CardEffects = {
     return (
       stack.target instanceof Unit &&
       stack.target.owner === owner &&
-      EffectHelper.isUnitSelectable(stack.core, unit => canSelect(unit, owner), owner)
+      EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)
     );
   },
   onWin: async (stack: StackWithCard) => {
@@ -26,7 +21,7 @@ export const effects: CardEffects = {
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => canSelect(unit, owner),
+      'opponents',
       'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, self, target, 3000);

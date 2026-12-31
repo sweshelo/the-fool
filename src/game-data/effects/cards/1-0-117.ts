@@ -16,10 +16,9 @@ export const effects: CardEffects = {
     );
   },
   onAttack: async (stack: StackWithCard) => {
-    const self = stack.processing;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(stack, 'コンビネーションアタック', 'BP+4000');
-    Effect.modifyBP(stack, self, stack.target, 4000, { event: 'turnEnd', count: 1 });
+    Effect.modifyBP(stack, stack.processing, stack.target, 4000, { event: 'turnEnd', count: 1 });
   },
 };
