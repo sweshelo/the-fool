@@ -17,15 +17,13 @@ export const effects: CardEffects = {
     );
   },
   onDelete: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '虚空への回帰', 'カードを2枚引く');
-    EffectHelper.repeat(2, () => EffectTemplate.draw(owner, stack.core));
+    EffectHelper.repeat(2, () => EffectTemplate.draw(stack.processing.owner, stack.core));
   },
 
   checkTurnStart: stack => stack.source === stack.processing.owner,
   onTurnStart: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '虚空への回帰', 'インターセプトカードを1枚引く');
-    EffectTemplate.reinforcements(stack, owner, { type: ['intercept'] });
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['intercept'] });
   },
 };

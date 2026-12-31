@@ -3,16 +3,15 @@ import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 const boostedOpponent = (stack: StackWithCard) => (unit: Unit) =>
-  !unit.leaving && unit.owner === stack.processing.owner.opponent && unit.currentBP > unit.bp;
+  unit.owner === stack.processing.owner.opponent && unit.currentBP > unit.bp;
 const canDestroy = (stack: StackWithCard) =>
   EffectHelper.isUnitSelectable(stack.core, boostedOpponent(stack), stack.processing.owner);
 const destroy = async (stack: StackWithCard) => {
   const self = stack.processing;
-  const owner = self.owner;
   await System.show(stack, 'ラストディゾナンス', '一時的にBPが上昇しているユニットを破壊');
   const [target] = await EffectHelper.pickUnit(
     stack,
-    owner,
+    self.owner,
     boostedOpponent(stack),
     '破壊するユニットを選択してください'
   );

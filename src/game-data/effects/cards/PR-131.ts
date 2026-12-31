@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     if (!owner.opponent.field.length) return;
 
-    await System.show(stack, '憎悪の連鎖', '相手全体に1000ダメージ');
+    await System.show(stack, '憎悪の連鎖', '敵全体に1000ダメージ');
     for (const target of owner.opponent.field) Effect.damage(stack, self, target, 1000);
   },
 
@@ -41,8 +41,7 @@ export const effects: CardEffects = {
   onBreakSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) =>
-      !unit.leaving && unit.owner === owner.opponent && unit.currentBP < unit.bp;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.currentBP < unit.bp;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
     await System.show(stack, '憎悪の連鎖', '一時的にBPが減少しているユニットを破壊');

@@ -14,11 +14,10 @@ const canCounter = (stack: StackWithCard) => {
 };
 const counter = async (stack: StackWithCard) => {
   const self = stack.processing;
-  const owner = self.owner;
   await System.show(stack, 'ホーリーカウンター', '10000ダメージ');
   const [target] = await EffectHelper.pickUnit(
     stack,
-    owner,
+    self.owner,
     'opponents',
     'ダメージを与えるユニットを選択してください'
   );
