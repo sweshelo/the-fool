@@ -21,5 +21,6 @@ export function effectModifyCP(stack: Stack, source: Card, target: Player, value
   stack.addChildStack('modifyCP', source, target, {
     type: 'cp',
     value,
+    actualDiff,
   });
 }

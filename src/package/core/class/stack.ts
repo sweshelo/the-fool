@@ -60,6 +60,8 @@ type StackOption =
       // CP増減
       type: 'cp';
       value: number;
+      /** 記録用の実変化量。カードの発動判定には要求量の value を使う。 */
+      actualDiff: number;
     }
   | {
       type: 'lv';
@@ -68,6 +70,8 @@ type StackOption =
   | {
       type: 'purple';
       value: number;
+      /** 記録用の実変化量。カードの発動判定には要求量の value を使う。 */
+      actualDiff: number;
     };
 
 export class Stack implements IStack {

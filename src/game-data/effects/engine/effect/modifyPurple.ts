@@ -12,13 +12,15 @@ export async function effectModifyPurple(
 
   if (target.purple === undefined) target.purple = 0;
   const updatedPurple = Math.min(Math.max(target.purple + value, 0), 5);
+  const actualDiff = updatedPurple - target.purple;
 
   stack.addChildStack('modifyPurple', source, target, {
     type: 'purple',
     value,
+    actualDiff,
   });
 
-  const count = Math.abs(updatedPurple - (target.purple ?? 0));
+  const count = Math.abs(actualDiff);
   for (let i = 0; i < count; i++) {
     if (value > 0) {
       stack.core.room.soundEffect('purple-increase');
