@@ -17,11 +17,10 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '暗愚の報い', '相手全体に【沈黙】を付与\n捨札から1枚回収');
+    await System.show(stack, '暗愚の報い', '敵全体に【沈黙】を付与\n捨札から1枚回収');
     for (const target of owner.opponent.field)
       Effect.keyword(stack, self, target, '沈黙', { event: 'turnEnd', count: 1 });
     const [card] = EffectHelper.random(owner.trash);
-    if (card && owner.hand.length < stack.core.room.rule.player.max.hand)
-      Effect.move(stack, self, card, 'hand');
+    if (card) Effect.move(stack, self, card, 'hand');
   },
 };

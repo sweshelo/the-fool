@@ -17,9 +17,8 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '闇のエレメント・コア', 'CP+3');
-    Effect.modifyCP(stack, self, owner, 3);
+    Effect.modifyCP(stack, self, self.owner, 3);
   },
 
   checkDrive: stack => {
@@ -41,7 +40,7 @@ export const effects: CardEffects = {
     );
     for (const card of EffectHelper.random(
       owner.trash.filter(card => card instanceof Intercept && card.catalog.color === Color.PURPLE),
-      Math.min(2, stack.core.room.rule.player.max.hand - owner.hand.length)
+      2
     ))
       Effect.move(stack, self, card, 'hand');
   },

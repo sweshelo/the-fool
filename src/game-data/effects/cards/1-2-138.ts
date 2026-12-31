@@ -13,10 +13,6 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     await System.show(stack, '女神の息吹', '捨札から2枚回収');
-    for (const card of EffectHelper.random(
-      owner.trash,
-      Math.min(2, stack.core.room.rule.player.max.hand - owner.hand.length)
-    ))
-      Effect.move(stack, self, card, 'hand');
+    for (const card of EffectHelper.random(owner.trash, 2)) Effect.move(stack, self, card, 'hand');
   },
 };

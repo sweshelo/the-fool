@@ -12,10 +12,9 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '接待', '相手全体のレベル+1\n捨札から1枚回収');
+    await System.show(stack, '接待', '敵全体のレベル+1\n捨札から1枚回収');
     for (const target of owner.opponent.field) Effect.clock(stack, self, target, 1);
     const [card] = EffectHelper.random(owner.trash);
-    if (card && owner.hand.length < stack.core.room.rule.player.max.hand)
-      Effect.move(stack, self, card, 'hand');
+    if (card) Effect.move(stack, self, card, 'hand');
   },
 };

@@ -16,9 +16,8 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '死人召喚', '捨札からユニットカードを1枚回収');
-    const [card] = EffectHelper.random(owner.trash.filter(card => card instanceof Unit));
+    const [card] = EffectHelper.random(self.owner.trash.filter(card => card instanceof Unit));
     if (card) Effect.move(stack, self, card, 'hand');
   },
 };

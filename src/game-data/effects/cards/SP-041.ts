@@ -12,9 +12,8 @@ export const effects: CardEffects = {
     return stack.source === owner && owner.hand.length < stack.core.room.rule.player.max.hand;
   },
   onDrive: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     await System.show(stack, '海からの贈り物', '【海洋】を1枚引く');
-    EffectTemplate.reinforcements(stack, owner, { species: '海洋' });
+    EffectTemplate.reinforcements(stack, stack.processing.owner, { species: '海洋' });
   },
 
   checkBreak: stack => {
@@ -29,9 +28,8 @@ export const effects: CardEffects = {
   },
   onBreak: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '海からの贈り物', '捨札からユニットカードを1枚回収');
-    const [card] = EffectHelper.random(owner.trash.filter(card => card instanceof Unit));
+    const [card] = EffectHelper.random(self.owner.trash.filter(card => card instanceof Unit));
     if (card) Effect.move(stack, self, card, 'hand');
   },
 };

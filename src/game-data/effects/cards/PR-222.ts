@@ -16,14 +16,13 @@ export const effects: CardEffects = {
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, '煌く威令', '消滅したカードを2枚回収');
-    const count = Math.min(2, stack.core.room.rule.player.max.hand - owner.hand.length);
+    await System.show(stack, '煌く威令', '消滅から2枚回収');
     const cards = await EffectHelper.selectCard(
       stack,
       owner,
       owner.delete,
       '手札に加えるカードを選択してください',
-      count
+      2
     );
     for (const card of cards) Effect.move(stack, self, card, 'hand');
   },

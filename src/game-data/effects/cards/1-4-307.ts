@@ -21,7 +21,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     if (!owner.delete.length || owner.hand.length >= stack.core.room.rule.player.max.hand) return;
 
-    await System.show(stack, '譫妄の断末魔', '消滅したカードを1枚回収');
+    await System.show(stack, '譫妄の断末魔', '消滅から1枚回収');
     const [card] = await EffectHelper.selectCard(
       stack,
       owner,

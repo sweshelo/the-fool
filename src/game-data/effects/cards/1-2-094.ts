@@ -21,7 +21,7 @@ export const effects: CardEffects = {
     await System.show(stack, 'サクリファイス・サモン', '捨札からユニットカードを2枚まで回収');
     for (const card of EffectHelper.random(
       owner.trash.filter(card => card instanceof Unit),
-      Math.min(2, stack.core.room.rule.player.max.hand - owner.hand.length)
+      2
     ))
       Effect.move(stack, self, card, 'hand');
   },

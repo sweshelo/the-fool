@@ -19,7 +19,7 @@ export const effects: CardEffects = {
     await EffectHelper.combine(stack, [
       {
         title: 'エレメント・カプリコーン',
-        description: '相手ユニットの行動権を消費',
+        description: '行動権を消費',
         condition:
           owner.field.some(unit => unit.catalog.color === Color.YELLOW) &&
           EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
