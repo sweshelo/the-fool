@@ -417,7 +417,7 @@ export class Stack implements IStack {
     const isProcessed = this.children.map(stack => {
       const target = stack.target;
       if (target instanceof Unit && target.leaving && target.leaving.stackId === stack.id) {
-        this.moveUnit(target, target.leaving.destination);
+        this.moveUnit(target, target.leaving.destination, stack.type);
         return true;
       }
     });
@@ -429,8 +429,19 @@ export class Stack implements IStack {
     }
   }
 
-  private moveUnit(target: Unit, destination: CardArrayKeys, sound?: string) {
+  private moveUnit(target: Unit, destination: CardArrayKeys, cause: GameEvent) {
     const owner = target.owner;
+    const { max } = this.core.room.rule.player;
+    // 同時に予約された移動も、1枚ずつ確定時の空き枠で判定する。
+    switch (destination) {
+      case 'trigger':
+        if (owner.trigger.length >= max.trigger)
+          destination = cause === 'delete' ? 'delete' : 'trash';
+        break;
+      case 'hand':
+        if (owner.hand.length >= max.hand) destination = 'trash';
+        break;
+    }
     // ターゲットがフィールドに残留しているかチェック
     const isOnField = owner.field.some(unit => unit.id === target.id);
 
@@ -452,22 +463,18 @@ export class Stack implements IStack {
     // destinationに送る
     if (isOnField) {
       console.log('%s を %s に移動', target.catalog.name, destination);
-      this.core.room.soundEffect(sound ?? getSoundKey());
+      this.core.room.soundEffect(getSoundKey());
       owner.field = owner.field.filter(unit => unit.id !== target.id);
       target.reset();
 
-      const actualDestination =
-        destination === 'hand' && owner.hand.length >= this.core.room.rule.player.max.hand
-          ? 'trash'
-          : destination;
-      if (actualDestination !== 'hand' && actualDestination !== 'trigger') target.delta = []; // 手札領域でない場合はDeltaを完全に除去する
+      if (destination !== 'hand' && destination !== 'trigger') target.delta = [];
       this.core.fieldEffectUnmount(target);
 
       // コピーまたはウィルスは移動させない (ゲームから除外)
       if (target.isCopy || target.catalog.species?.includes('ウィルス')) return;
 
       // フィールド以外で存在するコピー or ウィルス以外は、実際の転送先へ転送
-      owner[actualDestination].push(target);
+      owner[destination].push(target);
     }
   }
 
