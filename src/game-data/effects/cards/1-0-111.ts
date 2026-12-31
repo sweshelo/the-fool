@@ -9,10 +9,10 @@ export const effects: CardEffects = {
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const filter = (unit: Unit) => unit.owner === owner.opponent && !unit.leaving && unit.lv >= 2;
+    const filter = (unit: Unit) => unit.owner === owner.opponent && unit.lv >= 2;
     if (!EffectHelper.isUnitSelectable(stack.core, filter, owner)) return;
 
-    await System.show(stack, '呪いの怨嗟', 'レベル2以上を破壊');
+    await System.show(stack, '呪いの怨嗟', 'レベル2以上のユニットを破壊');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

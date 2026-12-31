@@ -8,11 +8,10 @@ export const effects: CardEffects = {
   // このユニットがプレイヤーアタックに成功した時、対戦相手は手札を1枚ランダムで捨てる。
   onPlayerAttackSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
-    const [card] = EffectHelper.random(owner.opponent.hand);
+    const [card] = EffectHelper.random(self.owner.opponent.hand);
     if (!card) return;
 
-    await System.show(stack, 'ロスト', '相手の手札を1枚破壊');
-    Effect.handes(stack, self, card);
+    await System.show(stack, 'ロスト', '手札を1枚破壊');
+    Effect.break(stack, self, card);
   },
 };

@@ -9,10 +9,9 @@ export const effects: CardEffects = {
   // このユニットがフィールドに出た時、あなたのフィールドに赤・黄・青・緑属性のユニットがいる場合、このユニットの基本BPを+4000する。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (
       ![Color.RED, Color.YELLOW, Color.BLUE, Color.GREEN].every(color =>
-        owner.field.some(unit => unit.catalog.color === color && !unit.leaving)
+        self.owner.field.some(unit => unit.catalog.color === color)
       )
     )
       return;

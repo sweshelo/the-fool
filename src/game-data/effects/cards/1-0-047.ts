@@ -10,14 +10,12 @@ export const effects: CardEffects = {
   // このユニットがアタックした時、あなたはカードを1枚引く。
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'チャージ', 'CP+2');
-    Effect.modifyCP(stack, self, owner, 2);
+    Effect.modifyCP(stack, self, self.owner, 2);
   },
 
   onAttackSelf: async (stack: StackWithCard<Unit>) => {
-    const owner = stack.processing.owner;
     await System.show(stack, 'ドロー', 'カードを1枚引く');
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(stack.processing.owner, stack.core);
   },
 };
