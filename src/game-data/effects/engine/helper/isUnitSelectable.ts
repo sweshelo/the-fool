@@ -9,25 +9,28 @@ export function helperIsUnitSelectable(
   selector: Player,
   count: number = 1
 ): boolean {
-  const exceptBlessing = (unit: Unit) => !unit.hasKeyword('加護');
+  return unitCandidates(core, filter, selector).length >= count;
+}
 
-  const getFilterMethod = () => {
-    switch (filter) {
-      case 'owns':
-        return (unit: Unit) => unit.owner.id === selector.id && !unit.leaving;
-      case 'opponents':
-        return (unit: Unit) => unit.owner.id !== selector.id && !unit.leaving;
-      case 'all':
-        return (unit: Unit) => !unit.leaving;
-    }
-    return filter;
-  };
-
-  const candidate = core.players
-    .map(p => p.field)
-    .flat()
-    .filter(exceptBlessing)
-    .filter(getFilterMethod());
-
-  return candidate.length >= count;
+export function unitCandidates(
+  core: Core,
+  filter: UnitPickFilter,
+  selector: Player,
+  selected: readonly Unit[] = []
+): Unit[] {
+  return core.players
+    .flatMap(player => player.field)
+    .filter(unit => {
+      if (unit.leaving || unit.hasKeyword('加護') || selected.includes(unit)) return false;
+      switch (filter) {
+        case 'owns':
+          return unit.owner.id === selector.id;
+        case 'opponents':
+          return unit.owner.id !== selector.id;
+        case 'all':
+          return true;
+        default:
+          return filter(unit);
+      }
+    });
 }
