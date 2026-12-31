@@ -14,16 +14,12 @@ export const effects: CardEffects = {
     if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', owner)) return;
 
     const choice = await EffectHelper.choice(stack, owner, '選略・絶望と狂乱の紳士', [
-      { id: '1', description: '相手ユニットの行動権を消費\n【呪縛】を付与' },
-      { id: '2', description: 'CP-1\n相手ユニットを消滅', condition: owner.cp.current >= 1 },
+      { id: '1', description: '行動権を消費\n【呪縛】を付与' },
+      { id: '2', description: 'CP-1\nユニットを消滅', condition: owner.cp.current >= 1 },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(
-          stack,
-          '選略・絶望と狂乱の紳士',
-          '相手ユニットの行動権を消費\n【呪縛】を付与'
-        );
+        await System.show(stack, '選略・絶望と狂乱の紳士', '行動権を消費\n【呪縛】を付与');
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,
@@ -35,7 +31,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(stack, '選略・絶望と狂乱の紳士', 'CP-1\n相手ユニットを消滅');
+        await System.show(stack, '選略・絶望と狂乱の紳士', 'CP-1\nユニットを消滅');
         Effect.modifyCP(stack, self, owner, -1);
         const [target] = await EffectHelper.pickUnit(
           stack,

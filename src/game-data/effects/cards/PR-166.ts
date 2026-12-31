@@ -11,19 +11,20 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (owner.trigger.length < 2 || !owner.opponent.field.some(unit => !unit.leaving)) return;
+    if (owner.trigger.length < 2 || !owner.opponent.field.length) return;
     const choice = await EffectHelper.choice(stack, owner, '選略・ソウルスクリーマー', [
       { id: '1', description: '効果なし' },
-      { id: '2', description: '自分のトリガーゾーンを2枚破壊\n相手ユニット2体に5000ダメージ' },
+      { id: '2', description: '自分のトリガーゾーンを2枚破壊\nランダムで2体に5000ダメージ' },
     ]);
     if (choice !== '2') return;
 
-    await System.show(stack, '選略・ソウルスクリーマー', '相手ユニット2体に5000ダメージ');
+    await System.show(
+      stack,
+      '選略・ソウルスクリーマー',
+      '自分のトリガーゾーンを2枚破壊\nランダムで2体に5000ダメージ'
+    );
     for (const card of EffectHelper.random(owner.trigger, 2)) Effect.break(stack, self, card);
-    for (const target of EffectHelper.random(
-      owner.opponent.field.filter(unit => !unit.leaving),
-      2
-    ))
+    for (const target of EffectHelper.random(owner.opponent.field, 2))
       Effect.damage(stack, self, target, 5000);
   },
 };

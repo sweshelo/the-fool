@@ -15,17 +15,17 @@ export const effects: CardEffects = {
     if (!units) return;
 
     const choice = await EffectHelper.choice(stack, owner, '選略・風凪の太刀', [
-      { id: '1', description: '戦闘中の自ユニットのBP+3000' },
-      { id: '2', description: '相手全体の基本BP-1000' },
+      { id: '1', description: 'BP+3000' },
+      { id: '2', description: '敵全体の基本BP-1000' },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・風凪の太刀', '戦闘中の自ユニットのBP+3000');
+        await System.show(stack, '選略・風凪の太刀', 'BP+3000');
         Effect.modifyBP(stack, self, units.own, 3000, { event: 'turnEnd', count: 1 });
         break;
       }
       case '2': {
-        await System.show(stack, '選略・風凪の太刀', '相手全体の基本BP-1000');
+        await System.show(stack, '選略・風凪の太刀', '敵全体の基本BP-1000');
         for (const target of owner.opponent.field)
           Effect.modifyBP(stack, self, target, -1000, { isBaseBP: true });
         break;

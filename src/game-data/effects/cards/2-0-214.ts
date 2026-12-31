@@ -13,7 +13,7 @@ export const effects: CardEffects = {
     const owner = self.owner;
     const choice = await EffectHelper.choice(stack, owner, '選略・力をやるぜ！', [
       { id: '1', description: '自身の基本BP+4000' },
-      { id: '2', description: '自ユニット全体の基本BP+1000' },
+      { id: '2', description: '味方全体の基本BP+1000' },
     ]);
     switch (choice) {
       case '1': {
@@ -22,7 +22,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(stack, '選略・力をやるぜ！', '自ユニット全体の基本BP+1000');
+        await System.show(stack, '選略・力をやるぜ！', '味方全体の基本BP+1000');
         for (const target of owner.field)
           Effect.modifyBP(stack, self, target, 1000, { isBaseBP: true });
         break;

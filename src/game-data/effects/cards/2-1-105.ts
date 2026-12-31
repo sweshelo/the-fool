@@ -4,9 +4,7 @@ import type { CardEffects, StackWithCard } from '../schema/types';
 
 const setCard = (stack: StackWithCard<Unit>) => {
   const self = stack.processing;
-  const owner = self.owner;
-  if (owner.trigger.length >= stack.core.room.rule.player.max.trigger) return;
-  const [card] = EffectHelper.random(owner.deck);
+  const [card] = EffectHelper.random(self.owner.deck);
   if (card) Effect.move(stack, self, card, 'trigger');
 };
 
@@ -25,12 +23,12 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '選略・煉炎の貴公子', [
       {
         id: '1',
-        description: '相手全体に【悪魔】×2000ダメージ',
-        condition: owner.opponent.field.some(unit => !unit.leaving) && damage > 0,
+        description: '敵全体に[【悪魔】×2000]ダメージ',
+        condition: owner.opponent.field.length > 0 && damage > 0,
       },
       {
         id: '2',
-        description: '相手のトリガーゾーンを2枚まで破壊\nデッキから1枚セット',
+        description: 'トリガーゾーンを2枚まで破壊\nデッキから1枚セット',
         condition:
           owner.opponent.trigger.length > 0 ||
           (owner.trigger.length < stack.core.room.rule.player.max.trigger && owner.deck.length > 0),
@@ -38,7 +36,7 @@ export const effects: CardEffects = {
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・煉炎の貴公子', `相手全体に${damage}ダメージ`);
+        await System.show(stack, '選略・煉炎の貴公子', '敵全体に[【悪魔】×2000]ダメージ');
         for (const target of owner.opponent.field) Effect.damage(stack, self, target, damage);
         break;
       }
@@ -46,7 +44,7 @@ export const effects: CardEffects = {
         await System.show(
           stack,
           '選略・煉炎の貴公子',
-          '相手のトリガーゾーンを2枚まで破壊\nデッキから1枚セット'
+          'トリガーゾーンを2枚まで破壊\nデッキから1枚セット'
         );
         for (const card of EffectHelper.random(owner.opponent.trigger, 2))
           Effect.break(stack, self, card);

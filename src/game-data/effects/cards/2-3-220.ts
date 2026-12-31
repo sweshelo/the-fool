@@ -23,22 +23,18 @@ export const effects: CardEffects = {
     const choice = await EffectHelper.choice(stack, owner, '選略・穏やかな春風', [
       {
         id: '1',
-        description: '相手ユニットの基本BP-1000\n【攻撃禁止】を付与',
+        description: '基本BP-1000\n【攻撃禁止】を付与',
         condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
       },
       {
         id: '2',
-        description: 'CP-3\n相手全体の基本BP-1000、【攻撃禁止】を付与',
-        condition: owner.cp.current >= 3 && owner.opponent.field.some(unit => !unit.leaving),
+        description: 'CP-3\n敵全体の基本BP-1000\n【攻撃禁止】を付与',
+        condition: owner.cp.current >= 3 && owner.opponent.field.length > 0,
       },
     ]);
     switch (choice) {
       case '1': {
-        await System.show(
-          stack,
-          '選略・穏やかな春風',
-          '相手ユニットの基本BP-1000\n【攻撃禁止】を付与'
-        );
+        await System.show(stack, '選略・穏やかな春風', '基本BP-1000\n【攻撃禁止】を付与');
         const [target] = await EffectHelper.pickUnit(
           stack,
           owner,
@@ -52,7 +48,7 @@ export const effects: CardEffects = {
         await System.show(
           stack,
           '選略・穏やかな春風',
-          'CP-3\n相手全体の基本BP-1000、【攻撃禁止】を付与'
+          'CP-3\n敵全体の基本BP-1000\n【攻撃禁止】を付与'
         );
         Effect.modifyCP(stack, self, owner, -3);
         owner.opponent.field.forEach(weaken);

@@ -11,10 +11,14 @@ export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    const targets = owner.opponent.field.filter(unit => !unit.leaving && !unit.active);
+    const targets = owner.opponent.field.filter(unit => !unit.active);
 
     const choice = await EffectHelper.choice(stack, owner, '選略・福音の双鋸', [
-      { id: '1', description: '相手の行動済ユニットに4000ダメージ', condition: targets.length > 0 },
+      {
+        id: '1',
+        description: 'ランダムで行動済ユニット1体に4000ダメージ',
+        condition: targets.length > 0,
+      },
       {
         id: '2',
         description: 'トリガーカードを1枚引く',
@@ -23,7 +27,7 @@ export const effects: CardEffects = {
     ]);
     switch (choice) {
       case '1': {
-        await System.show(stack, '選略・福音の双鋸', '相手の行動済ユニットに4000ダメージ');
+        await System.show(stack, '選略・福音の双鋸', 'ランダムで行動済ユニット1体に4000ダメージ');
         const [target] = EffectHelper.random(targets);
         if (target) Effect.damage(stack, self, target, 4000);
         break;
