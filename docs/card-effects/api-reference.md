@@ -374,7 +374,9 @@ PermanentEffect.mount(self, {
 static isUnitSelectable(
   core: Core,
   filter: ((unit: Unit) => boolean) | 'owns' | 'opponents' | 'all',
-  selector: Player
+  selector: Player,
+  count: number = 1,
+  option: UnitPickOption = {}
 ): boolean
 ```
 
@@ -383,6 +385,8 @@ static isUnitSelectable(
 - `core` - コアオブジェクト
 - `filter` - 独自のフィルタ関数 または フィルタキーワード
 - `selector` - 選択を行うプレイヤー
+- `count` - 必要なユニット数（デフォルト: 1）
+- `option.excludeLeaving` - 離脱が決まっているユニットを候補から除く（デフォルト: `true`）
 
 **使用例:**
 
@@ -400,6 +404,11 @@ if(EffectHelper.isUnitSelectable(
 **自動処理:**
 
 - 【加護】を持つユニットを除外
+- 破壊などで離脱が決まっているユニットを除外（`excludeLeaving: false` で候補に含める）
+
+**離脱が決まっているユニットも選べる効果:**
+
+破壊・消滅した時に対象を取る効果は、同時に破壊された別のユニットを選べることがあります。消滅・手札に戻す・【複製】のように離脱中のユニットにも効く場合は、`isUnitSelectable()` と `pickUnit()` の両方に `excludeLeaving: false` を指定します（例: 1-4-314 人柱のシズク）。
 
 ---
 
@@ -413,7 +422,8 @@ static async pickUnit(
   player: Player,
   filter: UnitPickFilter,
   title: string,
-  count: number = 1
+  count: number = 1,
+  option: UnitPickOption = {}
 ): Promise<[Unit, ...Unit[]]>
 ```
 
@@ -424,6 +434,7 @@ static async pickUnit(
 - `filter` - 選択を絞り込むフィルター または フィルタキーワード
 - `title` - UI に表示するメッセージ
 - `count` - 選択するユニット数（デフォルト: 1）
+- `option.excludeLeaving` - 離脱が決まっているユニットを候補から除く（デフォルト: `true`）
 
 **使用例:**
 

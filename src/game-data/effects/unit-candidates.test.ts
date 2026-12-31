@@ -29,6 +29,13 @@ test('所有者・離脱予定・加護を個別条件の有無によらず事�
   expect(EffectHelper.isUnitSelectable(core, 'all', owner, 2)).toBe(false);
   autoResponder.setHandler('unit', () => [normal.id]);
   expect(await EffectHelper.pickUnit(stack, owner, () => true, '選択', 2)).toEqual([own]);
+
+  const option = { excludeLeaving: false };
+  expect(EffectHelper.isUnitSelectable(core, 'opponents', owner, 1, option)).toBe(true);
+  expect(EffectHelper.isUnitSelectable(core, 'opponents', owner, 2, option)).toBe(false);
+  expect(await EffectHelper.pickUnit(stack, owner, 'opponents', '選択', 1, option)).toEqual([
+    normal,
+  ]);
 });
 
 for (const empty of [true, false])
@@ -87,3 +94,55 @@ test('【加護】を持つ【道化師】だけでは選択効果を発動で�
   expect(boot.canBoot).toBe(false);
   expect(check()).toBe(false);
 });
+
+for (const id of ['1-4-314', 'PR-054', '2-2-027', '1-4-310'])
+  test('同時に破壊された相手ユニットを破壊・消滅時の効果で選べる ' + id, async () => {
+    const { core, owner, other } = setup();
+    const self = createUnit(owner, id);
+    const enemy = createUnit(other, '1-0-028');
+    owner.field = [self];
+    other.field = [enemy];
+    owner.purple = 3;
+    const area = new Stack({ core, source: owner, type: '_messageReceived' });
+    if (id === 'PR-054') Effect.delete(area, self, self);
+    else Effect.break(area, self, self);
+    Effect.break(area, self, enemy);
+    await area.resolve(core);
+    expect(owner.field).not.toContain(self);
+    expect(other.field).toHaveLength(0);
+    switch (id) {
+      case '1-4-314':
+      case 'PR-054':
+        expect(other.delete).toContain(enemy);
+        break;
+      case '2-2-027':
+        expect(other.hand).toContain(enemy);
+        break;
+      case '1-4-310':
+        expect(other.trash).toContain(enemy);
+        expect(owner.field.map(unit => [unit.catalog.id, unit.leaving])).toEqual([
+          ['1-0-028', undefined],
+        ]);
+        break;
+    }
+  });
+
+for (const id of ['2-1-043', '1-4-328', '2-3-234'])
+  test('離脱予定の相手しかいなくても破壊・消滅時に発動できる ' + id, () => {
+    const { core, stack, owner, other, own, normal, priority } = setup();
+    core.turn += 1;
+    expect(core.getTurnPlayer()).toBe(other);
+    other.field = [normal];
+    normal.leaving = { destination: 'trash', stackId: stack.id };
+    const processing = new Intercept(owner, id);
+    const { checkBreak, checkDelete } = processing.catalog;
+    const event = new Stack({
+      core,
+      source: priority,
+      target: own,
+      type: checkBreak ? 'break' : 'delete',
+      option: checkBreak && { type: 'break', cause: 'effect' },
+    });
+    const check = checkBreak ?? checkDelete;
+    expect(check?.(Object.assign(event, { processing }))).toBe(true);
+  });

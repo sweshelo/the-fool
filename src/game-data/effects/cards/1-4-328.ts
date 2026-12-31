@@ -16,7 +16,7 @@ export const effects: CardEffects = {
       stack.target instanceof Unit &&
       stack.target.owner === owner &&
       owner.field.length < stack.core.room.rule.player.max.field &&
-      EffectHelper.isUnitSelectable(stack.core, canCopy(owner), owner)
+      EffectHelper.isUnitSelectable(stack.core, canCopy(owner), owner, 1, { excludeLeaving: false })
     );
   },
   onBreak: async (stack: StackWithCard) => {
@@ -27,7 +27,9 @@ export const effects: CardEffects = {
       stack,
       owner,
       canCopy(owner),
-      '複製するユニットを選択してください'
+      '複製するユニットを選択してください',
+      1,
+      { excludeLeaving: false }
     );
     await Effect.clone(stack, self, target, owner);
   },

@@ -14,7 +14,9 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(
       stack.core,
       unit => unit.owner === stack.processing.owner.opponent && unit.catalog.cost <= 4,
-      stack.processing.owner
+      stack.processing.owner,
+      1,
+      { excludeLeaving: false }
     ),
   onBreak: async (stack: StackWithCard) => {
     const owner = stack.processing.owner;
@@ -23,7 +25,9 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner === owner.opponent && unit.catalog.cost <= 4,
-      '消滅させるユニットを選択してください'
+      '消滅させるユニットを選択してください',
+      1,
+      { excludeLeaving: false }
     );
     Effect.delete(stack, stack.processing, target);
   },
