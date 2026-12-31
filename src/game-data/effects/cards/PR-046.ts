@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onPlayerAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'チェーンバインド', '2体まで行動権を消費');
     const targets = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       '行動権を消費するユニットを選択してください',
       2

@@ -3,8 +3,7 @@ import { type Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
-const canPay = (owner: Player) => (unit: Unit) =>
-  unit.owner === owner && unit.active && !unit.leaving;
+const canPay = (owner: Player) => (unit: Unit) => unit.owner === owner && unit.active;
 
 // 1-2-143 エターナル・シャイン
 export const effects: CardEffects = {
@@ -33,7 +32,6 @@ export const effects: CardEffects = {
       '行動権を消費する自ユニットを選択してください',
       2
     );
-    if (cost.length !== 2) return;
     for (const unit of cost) Effect.activate(stack, self, unit, false);
     const targets = await EffectHelper.pickUnit(
       stack,

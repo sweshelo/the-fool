@@ -16,9 +16,8 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '火のエレメント・コア', 'CP+3');
-    Effect.modifyCP(stack, self, owner, 3);
+    Effect.modifyCP(stack, self, self.owner, 3);
   },
 
   checkDrive: stack => {
@@ -31,11 +30,10 @@ export const effects: CardEffects = {
   },
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '火のエレメント・コア', '2体まで3000ダメージ');
     const targets = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       'ダメージを与えるユニットを選択してください',
       2

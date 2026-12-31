@@ -20,7 +20,7 @@ export const effects: CardEffects = {
         description: 'お互いのユニットを1体ずつ消滅',
         condition: EffectHelper.isUnitSelectable(stack.core, 'owns', owner),
       },
-      { id: '2', description: '相手ユニット2体までに【呪縛】を付与' },
+      { id: '2', description: '2体まで【呪縛】を付与' },
     ]);
     switch (choice) {
       case '1': {
@@ -42,7 +42,7 @@ export const effects: CardEffects = {
         break;
       }
       case '2': {
-        await System.show(stack, '選略・閃光妖術', '相手ユニット2体までに【呪縛】を付与');
+        await System.show(stack, '選略・閃光妖術', '2体まで【呪縛】を付与');
         const targets = await EffectHelper.pickUnit(
           stack,
           owner,

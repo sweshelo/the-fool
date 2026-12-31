@@ -16,16 +16,25 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    const count = owner.life.current >= 4 ? 1 : 2;
-
-    await System.show(stack, '創造神の涙', count === 1 ? '行動権を消費' : '2体まで行動権を消費');
-    const targets = await EffectHelper.pickUnit(
-      stack,
-      owner,
-      'opponents',
-      '行動権を消費するユニットを選択してください',
-      count
-    );
-    for (const target of targets) Effect.activate(stack, self, target, false);
+    if (owner.life.current >= 4) {
+      await System.show(stack, '創造神の涙', '行動権を消費');
+      const [target] = await EffectHelper.pickUnit(
+        stack,
+        owner,
+        'opponents',
+        '行動権を消費するユニットを選択してください'
+      );
+      Effect.activate(stack, self, target, false);
+    } else {
+      await System.show(stack, '創造神の涙', '2体まで行動権を消費');
+      const targets = await EffectHelper.pickUnit(
+        stack,
+        owner,
+        'opponents',
+        '行動権を消費するユニットを選択してください',
+        2
+      );
+      for (const target of targets) Effect.activate(stack, self, target, false);
+    }
   },
 };

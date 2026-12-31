@@ -10,11 +10,10 @@ export const effects: CardEffects = {
     EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner),
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '老獪な一撃', '2体まで基本BP-2000');
     const targets = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'opponents',
       '基本BPを下げるユニットを選択してください',
       2
