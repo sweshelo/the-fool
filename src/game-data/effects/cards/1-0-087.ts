@@ -11,9 +11,8 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, 'ハッピーキャット', 'レベル2以上の敵全体の行動権を消費');
-    owner.opponent.field
+    self.owner.opponent.field
       .filter(unit => unit.lv >= 2)
       .forEach(unit => Effect.activate(stack, self, unit, false));
   },

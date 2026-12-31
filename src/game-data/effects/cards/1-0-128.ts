@@ -11,8 +11,7 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '金の卵', 'CP+3');
-    Effect.modifyCP(stack, self, owner, 3);
+    Effect.modifyCP(stack, self, self.owner, 3);
   },
 };

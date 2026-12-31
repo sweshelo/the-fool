@@ -14,10 +14,9 @@ export const effects: CardEffects = {
     );
   },
   onTurnStart: async (stack: StackWithCard) => {
-    const self = stack.processing;
-    await System.show(stack, '人類再生計画', '全てのユニットを破壊');
+    await System.show(stack, '人類再生計画', '全ユニットを破壊');
     stack.core.players
       .flatMap(player => player.field)
-      .forEach(unit => Effect.break(stack, self, unit));
+      .forEach(unit => Effect.break(stack, stack.processing, unit));
   },
 };

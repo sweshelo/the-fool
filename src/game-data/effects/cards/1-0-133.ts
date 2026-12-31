@@ -11,11 +11,10 @@ export const effects: CardEffects = {
   },
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '光の再構築', '味方2体までの行動権を回復');
+    await System.show(stack, '光の再構築', '2体まで行動権を回復');
     const targets = await EffectHelper.pickUnit(
       stack,
-      owner,
+      self.owner,
       'owns',
       '行動権を回復するユニットを選択してください',
       2

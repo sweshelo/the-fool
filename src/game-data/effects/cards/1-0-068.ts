@@ -11,9 +11,8 @@ export const effects: CardEffects = {
   },
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '移動要塞', '味方全体のBP+1000');
-    owner.field.forEach(unit =>
+    self.owner.field.forEach(unit =>
       Effect.modifyBP(stack, self, unit, 1000, { event: 'turnEnd', count: 1 })
     );
   },

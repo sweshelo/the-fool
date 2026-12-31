@@ -8,8 +8,7 @@ export const effects: CardEffects = {
   checkTurnStart: stack => stack.source === stack.processing.owner,
   onTurnStart: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     await System.show(stack, '豊穣の風車', 'CP+1');
-    Effect.modifyCP(stack, self, owner, 1);
+    Effect.modifyCP(stack, self, self.owner, 1);
   },
 };

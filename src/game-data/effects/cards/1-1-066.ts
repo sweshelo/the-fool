@@ -9,10 +9,9 @@ export const effects: CardEffects = {
     stack.source === stack.processing.owner &&
     stack.core.players.some(player => player.field.some(unit => unit.active)),
   onTurnStart: async (stack: StackWithCard) => {
-    const self = stack.processing;
-    await System.show(stack, 'スケアクロウ', '全てのユニットの行動権を消費');
+    await System.show(stack, 'スケアクロウ', '全ユニットの行動権を消費');
     stack.core.players
       .flatMap(player => player.field)
-      .forEach(unit => Effect.activate(stack, self, unit, false));
+      .forEach(unit => Effect.activate(stack, stack.processing, unit, false));
   },
 };
