@@ -3,6 +3,7 @@ import { prepareInterceptTests } from '@/game-data/effects/testing/intercept';
 const { createTestContext, createUnit } = await import('@/package/core/testing');
 prepareInterceptTests();
 const { Effect, EffectHelper } = await import('@/game-data/effects');
+const { Intercept } = await import('@/package/core/class/card');
 const { Stack } = await import('@/package/core/class/stack');
 
 function setup() {
@@ -54,4 +55,35 @@ test('個別条件に合わない敵と味方のセレクトハックには強�
   Effect.keyword(stack, own, own, 'セレクトハック');
   autoResponder.setHandler('unit', () => [normal.id]);
   expect(await EffectHelper.pickUnit(stack, owner, u => u !== priority, '選択')).toEqual([normal]);
+});
+
+for (const id of ['1-3-223', 'PR-139'])
+  test('離脱予定の味方は「2体選ぶ」の必要数に含めない ' + id, async () => {
+    const { core, stack, owner, own } = setup();
+    const card = createUnit(owner, id);
+    const undead = [createUnit(owner, '1-0-028'), createUnit(owner, '1-0-028')];
+    owner.field = [own, ...undead, card];
+    for (const unit of [own, ...undead.slice(1)])
+      unit.leaving = { destination: 'trash', stackId: stack.id };
+    const drive = new Stack({ core, type: 'drive', source: owner, target: card });
+    await drive.resolve(core);
+    expect(undead[0]?.leaving).toBeUndefined();
+    expect(card.hasKeyword('不滅')).toBe(false);
+    expect(owner.purple ?? 0).toBe(0);
+  });
+
+test('【加護】を持つ【道化師】だけでは選択効果を発動できない', async () => {
+  const { core, stack, owner, other, own } = setup();
+  const boot = createUnit(owner, 'PR-134');
+  const clown = createUnit(owner, 'PR-134');
+  owner.field = [boot, clown];
+  const circus = new Intercept(owner, '2-3-145');
+  const attack = new Stack({ core, source: own, target: other, type: 'playerAttack' });
+  const check = () =>
+    circus.catalog.checkPlayerAttack?.(Object.assign(attack, { processing: circus }));
+  expect(boot.canBoot).toBe(true);
+  expect(check()).toBe(true);
+  for (const unit of [boot, clown]) Effect.keyword(stack, own, unit, '加護');
+  expect(boot.canBoot).toBe(false);
+  expect(check()).toBe(false);
 });
