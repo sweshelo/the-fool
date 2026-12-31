@@ -3,8 +3,7 @@ import { type Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
-const canCopy = (owner: Player) => (unit: Unit) =>
-  !unit.leaving && unit.owner === owner.opponent && unit.lv >= 2;
+const canCopy = (owner: Player) => (unit: Unit) => unit.owner === owner.opponent && unit.lv >= 2;
 
 // PR-212 精神操作
 export const effects: CardEffects = {

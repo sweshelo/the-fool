@@ -15,10 +15,9 @@ export const effects: CardEffects = {
     );
   },
   onPlayerAttack: async (stack: StackWithCard) => {
-    const owner = stack.processing.owner;
     if (!(stack.source instanceof Unit)) return;
 
     await System.show(stack, '自愛の湖', 'アタックしたユニットを手札に作成');
-    Effect.make(stack, owner, stack.source);
+    Effect.make(stack, stack.processing.owner, stack.source);
   },
 };

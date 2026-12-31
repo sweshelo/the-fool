@@ -3,8 +3,7 @@ import { type Unit } from '@/package/core/class/card';
 import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
-const canCopy = (owner: Player) => (unit: Unit) =>
-  !unit.leaving && unit.owner === owner.opponent && !unit.active;
+const canCopy = (owner: Player) => (unit: Unit) => unit.owner === owner.opponent && !unit.active;
 
 // 2-0-351 シャドー・ピープル
 export const effects: CardEffects = {
@@ -21,7 +20,7 @@ export const effects: CardEffects = {
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'シャドー・ピープル', '相手の行動済ユニットを複製');
+    await System.show(stack, 'シャドー・ピープル', '行動済ユニットを【複製】');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,

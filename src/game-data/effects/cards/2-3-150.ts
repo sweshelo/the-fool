@@ -19,20 +19,31 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    const clone = self.lv >= 2 && owner.field.length < stack.core.room.rule.player.max.field;
-    const create = owner.hand.length < stack.core.room.rule.player.max.hand;
-
-    await System.show(
-      stack,
-      'ダミーギャラリー',
-      clone && create
-        ? 'ユニットを手札に作成して複製'
-        : clone
-          ? 'ユニットを複製'
-          : 'ユニットを手札に作成'
-    );
-    const [target] = await EffectHelper.pickUnit(stack, owner, 'all', 'ユニットを選択してください');
-    if (create) Effect.make(stack, owner, target);
-    if (clone) await Effect.clone(stack, self, target, owner);
+    switch (self.lv) {
+      case 1: {
+        await System.show(stack, 'ダミーギャラリー', 'ユニットを手札に作成');
+        const [target] = await EffectHelper.pickUnit(
+          stack,
+          owner,
+          'all',
+          '手札に作成するユニットを選択してください'
+        );
+        Effect.make(stack, owner, target);
+        break;
+      }
+      case 2:
+      case 3: {
+        await System.show(stack, 'ダミーギャラリー', 'ユニットを手札に作成\nユニットを【複製】');
+        const [target] = await EffectHelper.pickUnit(
+          stack,
+          owner,
+          'all',
+          '手札に作成し【複製】するユニットを選択してください'
+        );
+        Effect.make(stack, owner, target);
+        await Effect.clone(stack, self, target, owner);
+        break;
+      }
+    }
   },
 };

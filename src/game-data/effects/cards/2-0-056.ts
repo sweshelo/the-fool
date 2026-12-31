@@ -16,7 +16,7 @@ export const effects: CardEffects = {
   onDrive: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    await System.show(stack, 'パラレルワールド', '相手ユニットを複製');
+    await System.show(stack, 'パラレルワールド', 'ユニットを【複製】');
     const [target] = await EffectHelper.pickUnit(
       stack,
       owner,
