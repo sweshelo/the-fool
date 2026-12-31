@@ -19,7 +19,6 @@ export const effects: CardEffects = {
   },
   onAttack: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const owner = self.owner;
     if (!(stack.target instanceof Unit)) return;
 
     await System.show(stack, '闇夜の襲撃者', 'ブロックされない\nカードを1枚引く');
@@ -28,6 +27,6 @@ export const effects: CardEffects = {
       event: '_postBattle',
       count: 1,
     });
-    EffectTemplate.draw(owner, stack.core);
+    EffectTemplate.draw(self.owner, stack.core);
   },
 };
