@@ -7,7 +7,7 @@ import { PermanentEffect } from '../engine/permanent';
 // ■緋色の招待状
 // このユニットがフィールドに出た時、対戦相手のユニットを2体まで選ぶ。それらに【呪傷】を与え、3000ダメージを与える。あなたの紫ゲージを+1する。
 // ■真夜中の抜糸
-// 対戦相手のターン終了時、あなたの紫ゲージが2以上の場合、ダメージを受けている対戦相手のユニットを1体選ぶ。それに、そのユニットが受けているダメージと同じダメージを与える。
+// あなたのターン終了時、あなたの紫ゲージが2以上の場合、ダメージを受けている対戦相手のユニットを1体選ぶ。それに、そのユニットが受けているダメージと同じダメージを与える。
 // ■闇夜に消ゆ
 // あなたのフィールドにユニットが3体以上いる場合、このユニットに【加護】と【隠密】を与える。
 export const effects: CardEffects = {
@@ -47,7 +47,7 @@ export const effects: CardEffects = {
     const opponent = owner.opponent;
     const filter = (unit: Unit) => unit.owner === opponent && unit.damageTaken > 0;
     if (
-      stack.source !== opponent ||
+      stack.source !== owner ||
       (owner.purple ?? 0) < 2 ||
       !EffectHelper.isUnitSelectable(stack.core, filter, owner)
     )

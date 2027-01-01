@@ -3,12 +3,12 @@ import { System, EffectTemplate } from '..';
 
 // AI-052 おひとり様一回限り
 // ■おひとり様一回限り
-// あなたのターン終了時、あなたの手札が0枚の場合、あなたはカードを2枚引く。
+// あなたのターン終了時、あなたの手札が1枚以下の場合、あなたはカードを2枚引く。
 export const effects: CardEffects = {
   checkTurnEnd: (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
-    return stack.source === owner && !owner.hand.length;
+    return stack.source === owner && owner.hand.length <= 1;
   },
   onTurnEnd: async (stack: StackWithCard) => {
     const self = stack.processing;

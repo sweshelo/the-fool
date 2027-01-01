@@ -3,34 +3,30 @@ import { Effect, EffectHelper, System } from '../..';
 
 // ツイン・ゴブレット
 // ■ツイン・ゴブレット
-// 対戦相手のレベル2以上のユニットを1体選ぶ。それのレベルを1にする。あなたのユニットを1体選ぶ。それのレベルをこの効果で下げたレベルの数だけ上げる。
+// 対戦相手の行動権のあるユニットを1体選ぶ。それの行動権を消費する。そうした場合、あなたの行動済ユニットを1体選ぶ。それの行動権を回復する。
 export const effects: CardEffects = {
   canUseJoker: (owner, core) =>
-    EffectHelper.isUnitSelectable(core, unit => unit.owner !== owner && unit.lv >= 2, owner) &&
-    EffectHelper.isUnitSelectable(core, unit => unit.owner === owner && unit.lv < 3, owner),
+    EffectHelper.isUnitSelectable(core, unit => unit.owner !== owner && unit.active, owner) &&
+    EffectHelper.isUnitSelectable(core, unit => unit.owner === owner && !unit.active, owner),
   onJokerSelf: async (stack: StackWithCard) => {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
-    await System.show(
-      stack,
-      'ツイン・ゴブレット',
-      '敵ユニットのレベルを1にする\n味方のレベル+[低下したレベル]'
-    );
+    await System.show(stack, 'ツイン・ゴブレット', '敵の行動権を消費\n成功時、味方の行動権を回復');
     const [enemy] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === opponent && unit.lv >= 2,
-      'レベルを1にするユニットを選んでください。'
+      unit => unit.owner === opponent && unit.active,
+      '行動権を消費するユニットを選んでください。'
     );
-    const before = enemy.lv;
-    Effect.clock(stack, self, enemy, 1 - before);
+    Effect.activate(stack, self, enemy, false);
+    if (enemy.active) return;
     const [ally] = await EffectHelper.pickUnit(
       stack,
       owner,
-      unit => unit.owner === owner && unit.lv < 3,
-      'レベルを上げるユニットを選んでください。'
+      unit => unit.owner === owner && !unit.active,
+      '行動権を回復するユニットを選んでください。'
     );
-    Effect.clock(stack, self, ally, before - enemy.lv);
+    Effect.activate(stack, self, ally, true);
   },
 };

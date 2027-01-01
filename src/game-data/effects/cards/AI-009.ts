@@ -4,7 +4,7 @@ import { Effect, EffectHelper } from '..';
 
 // AI-009 飛び火注意報
 // ■飛び火注意報
-// 対戦相手のユニットがフィールドに出た時、それに4000ダメージを与える。フィールドに出たユニットのBPが4000以下の場合、対戦相手のトリガーゾーンにあるカードをランダムで1枚破壊する。
+// 対戦相手のユニットがフィールドに出た時、それに4000ダメージを与える。対戦相手のトリガーゾーンにあるカードをランダムで1枚破壊する。
 export const effects: CardEffects = {
   checkDrive: (stack: StackWithCard) => {
     const self = stack.processing;
@@ -32,7 +32,7 @@ export const effects: CardEffects = {
       {
         title: '飛び火注意報',
         description: 'トリガーゾーンのカードを1枚破壊',
-        condition: target.currentBP <= 4000 && triggers.length > 0,
+        condition: triggers.length > 0,
         effect: () =>
           EffectHelper.random(triggers).forEach(card => Effect.break(stack, self, card)),
       },

@@ -3,7 +3,7 @@ import { Effect, EffectHelper, System } from '../..';
 
 // イーブン・スケール
 // ■イーブン・スケール
-// 対戦相手のユニットがあなたのユニットより多い場合、対戦相手のユニットを［お互いのユニット数の差］体まで選ぶ。それらを消滅させる。
+// 対戦相手のユニットがあなたのユニットより多い場合、対戦相手のユニットを［お互いのユニット数の差］体まで選ぶ。それらを対戦相手のデッキに戻す。
 export const effects: CardEffects = {
   canUseJoker: (owner, core) =>
     owner.opponent.field.length > owner.field.length &&
@@ -12,14 +12,18 @@ export const effects: CardEffects = {
     const self = stack.processing;
     const owner = self.owner;
     const opponent = owner.opponent;
-    await System.show(stack, 'イーブン・スケール', '敵ユニットを[ユニット数の差]体まで消滅');
+    await System.show(
+      stack,
+      'イーブン・スケール',
+      '敵ユニットを[ユニット数の差]体までデッキに戻す'
+    );
     const units = await EffectHelper.pickUnit(
       stack,
       owner,
       'opponents',
-      '消滅させるユニットを選んでください。',
+      'デッキに戻すユニットを選んでください。',
       opponent.field.length - owner.field.length
     );
-    units.forEach(unit => Effect.delete(stack, self, unit));
+    units.forEach(unit => Effect.bounce(stack, self, unit, 'deck'));
   },
 };

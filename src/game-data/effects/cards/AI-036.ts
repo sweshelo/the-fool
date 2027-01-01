@@ -1,18 +1,18 @@
 import type { CardEffects, StackWithCard } from '../schema/types';
-import { Unit } from '@/package/core/class/card';
-import { Effect, EffectHelper, System } from '..';
+import type { Unit } from '@/package/core/class/card';
+import { Effect, EffectHelper } from '..';
 
 // AI-036 百角獣バロック
 // 【不屈】
 // ■百の角、千の枝
-// このユニットがフィールドに出た時、対戦相手のユニットを1体選ぶ。あなたのフィールドにあるユニットのコスト1種類につき、それの基本BPを-1500する。
-// ■森の分け前
-// このユニットが戦闘に勝利した時、あなたの全てのユニットの基本BPを+1000する。
+// このユニットがフィールドに出た時、対戦相手の全てのユニットの基本BPを、あなたのフィールドにあるユニットのコスト1種類につき1500下げる。
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
 
+    const types = new Set(owner.field.map(unit => unit.catalog.cost));
+    const reduction = types.size * 1500;
     await EffectHelper.combine(stack, [
       {
         title: '不屈',
@@ -21,25 +21,13 @@ export const effects: CardEffects = {
       },
       {
         title: '百の角、千の枝',
-        description: '基本BP-[味方のコストの種類数×1500]',
-        condition: EffectHelper.isUnitSelectable(stack.core, 'opponents', owner),
-        effect: async () => {
-          const [unit] = await EffectHelper.pickUnit(
-            stack,
-            owner,
-            'opponents',
-            '基本BPを下げるユニットを選んでください。'
-          );
-          const costs = new Set(owner.field.map(unit => unit.catalog.cost));
-          Effect.modifyBP(stack, self, unit, -1500 * costs.size, { isBaseBP: true });
+        description: '敵全体の基本BP-' + reduction,
+        condition: owner.opponent.field.length > 0,
+        effect: () => {
+          for (const enemy of [...owner.opponent.field])
+            Effect.modifyBP(stack, self, enemy, -reduction, { isBaseBP: true });
         },
       },
     ]);
-  },
-  onWinSelf: async (stack: StackWithCard<Unit>) => {
-    const self = stack.processing;
-    const owner = self.owner;
-    await System.show(stack, '森の分け前', '味方全体の基本BP+1000');
-    owner.field.forEach(unit => Effect.modifyBP(stack, self, unit, 1000, { isBaseBP: true }));
   },
 };

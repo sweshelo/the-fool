@@ -102,9 +102,9 @@ for (const { id, make, damage } of furnaceCases) {
 
 for (const [id, message] of Object.entries({
   'AI-021': '4000ダメージ\nトリガーゾーンのカードを1枚破壊',
-  'AI-034': '4000ダメージ',
+  'AI-034': '4000ダメージ\nトリガーゾーンのカードを1枚破壊',
 })) {
-  test(`飛び火注意報は${id}へのダメージ前のBPで追加効果を決める`, async () => {
+  test(`飛び火注意報は${id}のBPにかかわらず伏せを破壊する`, async () => {
     const { core, owner, opponent } = setup();
     owner.cp.current = 3;
     owner.field.push(createUnit(owner, 'AI-003'));
@@ -119,7 +119,7 @@ for (const [id, message] of Object.entries({
       ).toEqual([message]);
       expect(opponent.field).toContain(target);
       expect(target.currentBP).toBe(id === 'AI-021' ? 4000 : 3000);
-      expect(opponent.trigger).toHaveLength(id === 'AI-021' ? 0 : 1);
+      expect(opponent.trigger).toHaveLength(0);
     } finally {
       show.mockRestore();
     }
@@ -222,7 +222,7 @@ test('カーミラはBP低下を含めず、残存ダメージ分だけ追撃す
   Effect.damage(stack, unit, unit, 1500);
   Effect.modifyBP(stack, unit, unit, -1000, { event: 'turnEnd', count: 1 });
   Effect.keyword(stack, unit, unit, '呪傷');
-  await resolve('turnEnd', opponent);
+  await resolve('turnEnd', owner);
   expect(unit.damageTaken).toBe(3000);
   expect(owner.purple).toBe(2);
 });
@@ -418,18 +418,49 @@ test('通常付与のキーワードは沈黙によるフィールド効果解�
   expect(unit.hasKeyword('固着')).toBeTrue();
 });
 
-test('ツイン・ゴブレットはLv3から2段階移し、オーバークロックする', async () => {
-  const { owner, opponent, resolve } = setup();
-  const ally = createUnit(owner, 'AI-034'),
-    enemy = createUnit(opponent, 'AI-034');
-  enemy.lv = 3;
-  enemy.initBP();
-  owner.field.push(ally);
-  opponent.field.push(enemy);
-  await resolve('joker', owner, new Joker(owner, 'ツイン・ゴブレット'));
-  expect(ally.lv).toBe(3);
-  expect(ally.overclocked).toBeTrue();
-  expect(enemy.lv).toBe(1);
+for (const immune of [false, true]) {
+  test('ツイン・ゴブレットは行動権消費成功時だけ味方を回復 ' + immune, async () => {
+    const { owner, opponent, resolve, stack } = setup();
+    const ally = createUnit(owner, 'AI-034'),
+      enemy = createUnit(opponent, 'AI-034');
+    owner.field.push(ally);
+    opponent.field.push(enemy);
+    Effect.activate(stack, ally, ally, false);
+    if (immune) Effect.keyword(stack, enemy, enemy, '無我の境地');
+    await resolve('joker', owner, new Joker(owner, 'ツイン・ゴブレット'));
+    expect(enemy.active).toBe(immune);
+    expect(ally.active).toBe(!immune);
+    expect(ally.lv).toBe(1);
+  });
+}
+for (const n of [1, 2, 3])
+  test('一夜の大舞台は味方1〜2体で1体だけ強化 ' + n, async () => {
+    const { owner, resolve } = setup();
+    owner.field.push(...Array.from({ length: n }, () => createUnit(owner, 'AI-034')));
+    owner.trigger.push(new Intercept(owner, 'AI-059'));
+    await resolve('turnStart', owner);
+    expect(owner.field.filter(u => u.hasKeyword('貫通')).length).toBe(n === 3 ? 0 : 1);
+  });
+for (const n of [0, 1, 2])
+  test('おひとり様は手札を残して2枚補充 ' + n, async () => {
+    const { owner, resolve } = setup();
+    const hand = Array.from({ length: n }, () => createUnit(owner));
+    owner.hand.push(...hand);
+    owner.deck.push(...Array.from({ length: 6 }, () => createUnit(owner)));
+    owner.trigger.push(new Trigger(owner, 'AI-052'));
+    await resolve('turnEnd', owner);
+    expect(owner.hand.length).toBe(n === 2 ? 2 : n + 2);
+    for (const card of hand) expect(owner.hand).toContain(card);
+  });
+test('舞台袖の花束は場を離れた個体を同名で代用しない', async () => {
+  const { owner, resolve } = setup();
+  const target = createUnit(owner, 'AI-021');
+  target.lv = 3;
+  owner.field.push(createUnit(owner, 'AI-021'));
+  owner.trash.push(createUnit(owner, 'AI-021'));
+  owner.trigger.push(new Trigger(owner, 'AI-053'));
+  await resolve('overclock', target, target);
+  expect(owner.trigger.length).toBe(1);
 });
 
 test('ヒョイがゲージ1から登場し、自身に氷結を付与すると両替商が1枚引いて沈黙する', async () => {
@@ -553,3 +584,117 @@ for (const space of [1, 2]) {
     expect(owner.hand).toHaveLength(1);
   });
 }
+
+test('ダルマンがOCで戻った後に花束は発動しない', async () => {
+  const { owner, resolve } = setup();
+  const unit = createUnit(owner, '2-0-008');
+  unit.lv = 3;
+  owner.field.push(unit);
+  owner.trash.push(createUnit(owner, '2-0-008'), createUnit(owner, '2-0-008'));
+  owner.trigger.push(new Trigger(owner, 'AI-053'));
+  await resolve('overclock', unit, unit);
+  expect(owner.hand.map(c => c.catalogId)).toEqual(['2-0-008']);
+  expect(owner.trigger.length).toBe(1);
+});
+test('ターン開始時に復帰したレイシーに大舞台を使える', async () => {
+  const { owner, resolve } = setup();
+  const unit = createUnit(owner, 'PR-201');
+  owner.trash.push(unit);
+  owner.trigger.push(new Intercept(owner, 'AI-059'));
+  await resolve('turnStart', owner);
+  expect(owner.field.map(c => c.catalogId)).toEqual(['PR-201']);
+  expect(unit.hasKeyword('貫通')).toBeTrue();
+  expect(unit.hasKeyword('行動制限')).toBeFalse();
+});
+
+for (const count of [1, 2, 3, 4, 5])
+  test('バロックは加護を含む敵全体の基本BPを1種類につき1500下げる ' + count, async () => {
+    const { core, owner, opponent, stack } = setup();
+    const protectedEnemy = createUnit(opponent, 'AI-036');
+    protectedEnemy.lv = 3;
+    protectedEnemy.initBP();
+    const other = createUnit(opponent, 'AI-036');
+    const enemies = [protectedEnemy, other];
+    opponent.field.push(...enemies);
+    Effect.keyword(stack, protectedEnemy, protectedEnemy, '加護');
+    for (const id of ['AI-001', 'AI-002', 'AI-003', 'AI-005'].slice(0, count - 1))
+      owner.field.push(createUnit(owner, id));
+    const unit = createUnit(owner, 'AI-036');
+    await core.drive(owner, unit);
+    expect(protectedEnemy.bp).toBe(9000 - count * 1500);
+    if (count === 5) expect(opponent.field.includes(other)).toBeFalse();
+    else expect(other.bp).toBe(7000 - count * 1500);
+    expect(unit.hasKeyword('不屈')).toBeTrue();
+  });
+
+test('年輪はフィンカで3CPにしたバロックを5CPとして計算する', async () => {
+  const { core, owner, opponent, resolve } = setup();
+  const unit = createUnit(owner, 'AI-035'),
+    barock = createUnit(owner, 'AI-036'),
+    enemy = createUnit(opponent, 'AI-036');
+  enemy.lv = 3;
+  enemy.initBP();
+  opponent.field.push(enemy);
+  owner.field.push(unit);
+  owner.hand.push(barock);
+  await resolve('boot', owner, unit);
+  expect(barock.currentCost).toBe(3);
+  owner.cp.current = 7;
+  owner.trigger.push(new Intercept(owner, 'AI-040'));
+  await core.drive(owner, barock);
+  expect(enemy.bp).toBe(1000);
+});
+test('年輪は敵の登場では発動せず加護を選ばない', async () => {
+  const { core, owner, opponent, stack } = setup();
+  owner.cp.current = 7;
+  owner.field.push(createUnit(owner, 'AI-035'));
+  owner.trigger.push(new Intercept(owner, 'AI-040'));
+  const enemy = createUnit(opponent, 'AI-034');
+  await core.drive(opponent, enemy);
+  expect(owner.trigger.length).toBe(1);
+  Effect.keyword(stack, enemy, enemy, '加護');
+  await core.drive(owner, createUnit(owner, 'AI-035'));
+  expect(owner.trigger.length).toBe(1);
+});
+test('イーブン・スケールは固着・消滅効果耐性を含む4体をデッキへ戻す', async () => {
+  const { owner, opponent, resolve, stack } = setup();
+  const fixed = createUnit(opponent, 'AI-036'),
+    resistant = createUnit(opponent, 'AI-036');
+  const units = [fixed, resistant, createUnit(opponent, 'AI-036'), createUnit(opponent, 'AI-036')];
+  opponent.field.push(...units);
+  Effect.keyword(stack, fixed, fixed, '固着');
+  Effect.keyword(stack, resistant, resistant, '消滅効果耐性');
+  await resolve('joker', owner, new Joker(owner, 'イーブン・スケール'));
+  expect(opponent.field.length).toBe(0);
+  for (const unit of units) expect(opponent.deck.some(c => c.id === unit.id)).toBeTrue();
+});
+
+for (const [id, expected] of Object.entries({
+  '1-0-001': 0,
+  '1-0-044': 1,
+  '1-0-005': 2,
+  '1-0-048': 3,
+  'AI-036': 3,
+})) {
+  test('フィンカは対象の元のコストで軽減量を決める ' + id, async () => {
+    const { owner, resolve } = setup();
+    const unit = createUnit(owner, 'AI-035'),
+      card = createUnit(owner, id);
+    owner.field.push(unit);
+    owner.hand.push(card);
+    await resolve('boot', owner, unit);
+    expect(card.currentCost).toBe(expected);
+    expect(unit.active).toBeFalse();
+  });
+}
+test('フィンカ2体で5CPを3CP、1CPへ軽減する', async () => {
+  const { owner, resolve } = setup();
+  const card = createUnit(owner, 'AI-036');
+  owner.hand.push(card);
+  for (const expected of [3, 1]) {
+    const unit = createUnit(owner, 'AI-035');
+    owner.field.push(unit);
+    await resolve('boot', owner, unit);
+    expect(card.currentCost).toBe(expected);
+  }
+});

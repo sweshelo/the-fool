@@ -4,18 +4,19 @@ import { Effect, EffectHelper, System } from '..';
 
 // AI-023 泣き虫マリオネット
 // ■涙のアンコール
-// このユニットがフィールドに出た時、ユニットを1体選ぶ。それのレベルを+1する。
+// このユニットがフィールドに出た時、レベル1のユニットを1体選ぶ。それのレベルを+1する。
 // このユニットが破壊された時、ユニットを1体選ぶ。それのレベルを-1する。
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard<Unit>) => {
     const self = stack.processing;
     const owner = self.owner;
-    if (!EffectHelper.isUnitSelectable(stack.core, 'all', owner)) return;
+    const first = (unit: Unit) => unit.lv === 1 && !unit.leaving;
+    if (!EffectHelper.isUnitSelectable(stack.core, first, owner)) return;
     await System.show(stack, '涙のアンコール', 'レベル+1');
     const [unit] = await EffectHelper.pickUnit(
       stack,
       owner,
-      'all',
+      first,
       'レベルを上げるユニットを選んでください。'
     );
     Effect.clock(stack, self, unit, 1);
