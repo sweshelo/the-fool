@@ -38,7 +38,7 @@ export const effects: CardEffects = {
 
     await System.show(stack, 'ハニートラップ', '【不滅】を付与');
     Effect.keyword(stack, stack.processing, target, '不滅', {
-      event: 'turnEnd',
+      event: '_postBattle',
       count: 1,
     });
   },
