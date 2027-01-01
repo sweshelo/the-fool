@@ -25,7 +25,7 @@ export const effects: CardEffects = {
     if (!(attacker instanceof Unit && attacker.owner.id === stack.processing.owner.opponent.id))
       return;
     // アタックしているユニットの存在を確認
-    if (stack.processing.owner.opponent.field.some(unit => unit.id === attacker.id)) {
+    if (EffectHelper.presence(stack, attacker) === 'present') {
       // 自分のトリガーゾーンにカードがあるか確認
       const triggerCards = stack.processing.owner.trigger;
 

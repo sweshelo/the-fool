@@ -3,6 +3,7 @@ import type { Card, Unit } from '@/package/core/class/card';
 import { Delta } from '@/package/core/class/delta';
 import type { KeywordEffect } from '@/submodule/suit/types';
 import type { KeywordOptionParams } from './types';
+import { isDiscarded } from './_utils';
 
 export function effectKeyword(
   stack: Stack,
@@ -11,6 +12,9 @@ export function effectKeyword(
   keyword: KeywordEffect,
   option?: KeywordOptionParams
 ) {
+  // 解決までに捨札・消滅領域へ移動していた場合は付与しない
+  if (isDiscarded(target)) return;
+
   if (
     keyword === '沈黙' &&
     target.hasKeyword('沈黙効果耐性') &&

@@ -34,7 +34,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '手札に戻すユニットを選択'
+      '手札に戻すユニットを選択してください'
     );
 
     Effect.bounce(stack, stack.processing, target, 'hand');

@@ -9,7 +9,7 @@ async function overFlare(stack: StackWithCard): Promise<void> {
     stack,
     stack.processing.owner,
     'opponents',
-    'ダメージを与えるユニットを選択'
+    'ダメージを与えるユニットを選択してください'
   );
 
   Effect.damage(stack, stack.processing, unit, 4000, 'effect');

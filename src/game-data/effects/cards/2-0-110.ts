@@ -13,7 +13,7 @@ const ability = async (stack: StackWithCard): Promise<void> => {
       stack,
       stack.processing.owner,
       filter,
-      '【破壊効果耐性】を与えるユニットを選択'
+      '【破壊効果耐性】を与えるユニットを選択してください'
     );
 
     Effect.keyword(stack, stack.processing, target, '破壊効果耐性');

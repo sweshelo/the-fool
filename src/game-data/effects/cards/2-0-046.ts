@@ -1,4 +1,5 @@
 import { Effect } from '@/game-data/effects/engine/effect';
+import { EffectHelper } from '@/game-data/effects/engine/helper';
 import { System } from '@/game-data/effects/engine/system';
 import { EffectTemplate } from '@/game-data/effects/engine/templates';
 import type { CardEffects, StackWithCard } from '@/game-data/effects/schema/types';
@@ -10,7 +11,7 @@ export const effects: CardEffects = {
     if (stack.source.id !== stack.processing.owner.id || !(target instanceof Unit)) return false;
 
     return target.catalog.species?.includes('英雄')
-      ? stack.processing.owner.field.some(unit => unit.id === target.id)
+      ? EffectHelper.presence(stack, target) === 'present'
       : true;
   },
   onDrive: async (stack: StackWithCard) => {

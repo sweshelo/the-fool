@@ -50,7 +50,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         targets,
-        '捨てる【侍】ユニットを選択'
+        '捨てる【侍】ユニットを選択してください'
       );
 
       // Move it to trash
@@ -60,7 +60,11 @@ export const effects: CardEffects = {
 
   // When destroyed
   onBreakSelf: async (stack: StackWithCard<Unit>): Promise<void> => {
-    if (!EffectHelper.isBreakByEffect(stack)) return;
+    if (
+      !EffectHelper.isBreakByEffect(stack) ||
+      stack.processing.owner.field.length >= stack.core.room.rule.player.max.field
+    )
+      return;
 
     // Find cost 4 or lower samurai units in trash
     const targets = stack.processing.owner.trash.filter(

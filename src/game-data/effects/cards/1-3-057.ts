@@ -12,7 +12,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       stack.processing.owner.delete,
-      '手札に加えるカードを選択'
+      '手札に加えるカードを選択してください'
     );
     // 手札が上限に達している場合、消滅から捨札に送られる
     Effect.move(stack, stack.processing, target, 'hand');

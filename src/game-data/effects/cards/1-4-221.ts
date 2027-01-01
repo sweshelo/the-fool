@@ -31,7 +31,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           samuraiUnitsInDeck,
-          '手札に加えるカードを選択して下さい'
+          '手札に加えるカードを選択してください'
         );
 
         // Add selected card to hand

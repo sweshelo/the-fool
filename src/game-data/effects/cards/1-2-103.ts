@@ -24,7 +24,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '2000ダメージを与えるユニットを選択'
+        '2000ダメージを与えるユニットを選択してください'
       );
 
       // 2000ダメージを与える
@@ -59,7 +59,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '2000ダメージを与えるユニットを選択'
+          '2000ダメージを与えるユニットを選択してください'
         );
 
         // 2000ダメージを与える

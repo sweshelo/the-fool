@@ -32,7 +32,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        'デスカウンター［1］を与えるユニットを選択'
+        'デスカウンター［1］を与えるユニットを選択してください'
       );
 
       Effect.death(stack, stack.processing, target, 1);

@@ -27,7 +27,12 @@ export const effects: CardEffects = {
 
     await System.show(stack, '戦いの追憶', 'ユニットを消滅させる');
 
-    const [target] = await EffectHelper.pickUnit(stack, owner, 'owns', '消滅させるユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'owns',
+      '消滅させるユニットを選択してください'
+    );
 
     Effect.delete(stack, self, target);
   },

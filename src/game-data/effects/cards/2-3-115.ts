@@ -22,7 +22,7 @@ export const effects: CardEffects = {
         stack,
         self.owner,
         filter,
-        '破壊するユニットを選択して下さい'
+        '破壊するユニットを選択してください'
       );
       if (!target || target.currentBP > self.currentBP) return;
       Effect.break(stack, self, target);

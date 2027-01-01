@@ -4,7 +4,7 @@ import type { CardEffects, StackWithCard } from '../../schema/types';
 import type { Card } from '@/package/core/class/card/Card';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     const opponent = player.opponent;
     return opponent.hand.length > 0;
   },

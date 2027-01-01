@@ -31,7 +31,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      '【スピードムーブ】を与えるユニットを選択して下さい',
+      '【スピードムーブ】を与えるユニットを選択してください',
       1
     );
     Effect.speedMove(stack, target);

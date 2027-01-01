@@ -22,7 +22,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          'ダメージを与えるユニットを選択して下さい',
+          'ダメージを与えるユニットを選択してください',
           1
         );
         if (target) Effect.modifyBP(stack, stack.processing, target, -1000, { isBaseBP: true });

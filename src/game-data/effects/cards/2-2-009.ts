@@ -11,7 +11,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       unit => unit.owner.id === stack.processing.owner.id && unit.catalog.species?.includes('忍者'),
-      '「ブロックされない」効果を与えるユニットを選択して下さい'
+      '「ブロックされない」効果を与えるユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '次元干渉', {
       condition: () => true,
@@ -37,7 +37,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'opponents',
-          '行動権を消費するユニットを選択して下さい'
+          '行動権を消費するユニットを選択してください'
         );
         Effect.activate(stack, stack.processing, target, false);
         break;

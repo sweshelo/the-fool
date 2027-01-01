@@ -10,6 +10,8 @@ export const effects: CardEffects = {
   },
   onModifyPurple: async (stack: StackWithCard) => {
     if (
+      stack.option?.type !== 'purple' ||
+      stack.option.value <= 0 ||
       stack.target?.id !== stack.processing.owner.id ||
       !EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner)
     )
@@ -19,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      'ダメージを与えるユニットを選択'
+      'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, stack.processing, target, 2000);
   },

@@ -24,7 +24,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      'ダメージを与えるユニットを選択して下さい'
+      'ダメージを与えるユニットを選択してください'
     );
     Effect.damage(stack, stack.processing, target, damage, 'effect');
     EffectTemplate.draw(stack.processing.owner, stack.core);

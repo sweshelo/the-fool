@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -10,7 +10,7 @@ export const effects: CardEffects = {
     if (!(target instanceof Unit)) return;
 
     // 相手がフィールドに存在するか確認
-    const exists = target.owner.field.some(unit => unit.id === target.id);
+    const exists = EffectHelper.presence(stack, target) === 'present';
     if (!exists) return;
 
     await System.show(stack, '砂塵の抱擁', '基本BP-3000\n自身を破壊する');

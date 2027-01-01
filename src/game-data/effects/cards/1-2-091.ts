@@ -16,7 +16,7 @@ export const effects: CardEffects = {
     return (
       stack.target instanceof Unit &&
       stack.target.owner.id === owner.opponent.id &&
-      stack.processing.owner.opponent.field.some(unit => unit.id === stack.target?.id) &&
+      EffectHelper.presence(stack, stack.target) === 'present' &&
       EffectHelper.isUnitSelectable(stack.core, filter, owner)
     );
   },
@@ -38,7 +38,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '破壊する自分のユニットを選択'
+        '破壊する自分のユニットを選択してください'
       );
 
       // 選択したユニットを破壊

@@ -44,7 +44,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '消滅させる行動済ユニットを選択'
+          '消滅させる行動済ユニットを選択してください'
         );
 
         // 選択したユニットを消滅

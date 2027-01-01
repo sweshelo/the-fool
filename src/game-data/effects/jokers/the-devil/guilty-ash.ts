@@ -4,7 +4,7 @@ import { Effect } from '../../engine/effect';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     const opponent = player.opponent;
     return opponent.trigger.length > 0;
   },
@@ -23,7 +23,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       opponent.trigger,
-      '破壊するカードを選択'
+      '破壊するカードを選択してください'
     );
 
     Effect.break(stack, stack.processing, target);

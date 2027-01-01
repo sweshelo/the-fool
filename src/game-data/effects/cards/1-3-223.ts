@@ -13,8 +13,7 @@ export const effects: CardEffects = {
     const immortalFilter = (unit: Unit) =>
       unit.owner.id === owner.id && unit.id !== self.id && unit.catalog.species?.includes('不死');
 
-    const immortalUnits = owner.field.filter(immortalFilter);
-    if (immortalUnits.length < 2) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, immortalFilter, owner, 2)) return;
 
     await System.show(stack, '永遠を授かりし者', '【不死】を2体消滅\n【不滅】を得る');
 
@@ -23,7 +22,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       immortalFilter,
-      '消滅させる【不死】ユニットを選択',
+      '消滅させる【不死】ユニットを選択してください',
       2
     );
 

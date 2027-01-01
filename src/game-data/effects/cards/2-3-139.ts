@@ -1,10 +1,15 @@
-import { Effect, System } from '..';
+import { Unit } from '@/package/core/class/card';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
   checkBreak: (stack: StackWithCard) => {
-    const brokenUnit = stack.processing.owner.field.find(unit => unit.id === stack.target?.id);
-    return !!brokenUnit;
+    // 破壊スタックの解決中、対象は離脱予定 ('leaving') の状態にある
+    return (
+      stack.target instanceof Unit &&
+      stack.target.owner.id === stack.processing.owner.id &&
+      EffectHelper.presence(stack, stack.target) !== 'gone'
+    );
   },
 
   // 実際の効果本体

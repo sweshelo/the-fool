@@ -11,7 +11,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        '行動権を消費するユニットを選択'
+        '行動権を消費するユニットを選択してください'
       );
       Effect.activate(stack, stack.processing, target, false);
     }

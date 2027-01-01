@@ -2,7 +2,7 @@ import { createMessage } from '@/submodule/suit/types/message/message';
 import type { Unit } from '../class/card';
 import type { Core } from '../index';
 import { Stack } from '../class/stack';
-import { Parry } from '../class/parry';
+import type { EffectResolution } from '../class/parry';
 import { Effect, EffectHelper, System } from '@/game-data/effects';
 import { setEffectDisplayHandler } from './effect-handler';
 
@@ -49,7 +49,9 @@ export async function attack(core: Core, attacker: Unit, parentStack?: Stack) {
   });
   core.room.soundEffect('decide');
 
+  const resolution: EffectResolution = {};
   const attackStack = new Stack({
+    resolution,
     type: 'attack',
     source: attacker.owner,
     target: attacker,
@@ -66,49 +68,26 @@ export async function attack(core: Core, attacker: Unit, parentStack?: Stack) {
   await attackStack.resolve(core);
   core.room.sync();
 
-  // アタッカー生存チェック
-  if (!attacker.owner.field.find(unit => unit.id === attacker.id)) return;
+  // ブロックなし・途中離脱でも、戦闘終了を期限とする効果を失効させる。
+  const endBattle = () =>
+    new Stack({
+      type: '_postBattle',
+      target: attacker,
+      source: attacker.owner,
+      core,
+    }).resolve(core);
+  const attacking = () => EffectHelper.presence(attackStack, attacker) === 'present';
+  if (!attacking()) return endBattle();
 
-  let blocker: Unit | undefined = undefined;
-
-  try {
-    blocker = await block(core, attacker);
-
-    // アタッカー/ブロッカー生存チェック
-    if (
-      !attacker.owner.field.find(unit => unit.id === attacker.id) ||
-      (blocker && !blocker.owner.field.find(unit => unit.id === blocker?.id))
-    ) {
-      attacker.active = false;
-      core.room.visualEffect({
-        effect: 'launch-cancel',
-        attackerId: attacker.id,
-      });
-      return;
-    }
-
-    if (blocker) {
-      await preBattle(core, attacker, blocker);
-      // アタッカー/ブロッカー生存チェック
-      if (
-        !attacker.owner.field.find(unit => unit.id === attacker.id) ||
-        !blocker.owner.field.find(unit => unit.id === blocker?.id)
-      ) {
-        attacker.active = false;
-        core.room.visualEffect({
-          effect: 'launch-cancel',
-          attackerId: attacker.id,
-        });
-        return;
-      }
-    }
-  } catch (e) {
-    if (e instanceof Parry) {
-      console.log(`${e.card.catalog.name} によるパリィが行われました`);
-    }
+  const blocker = await block(core, attacker, resolution);
+  const canContinue = () => attacking() && (!blocker || blocker.owner.field.includes(blocker));
+  if (blocker && canContinue()) await preBattle(core, attacker, blocker, resolution);
+  if (!canContinue()) {
+    if (attacking()) attacker.active = false;
+    core.room.visualEffect({ effect: 'launch-cancel', attackerId: attacker.id });
+    return endBattle();
   }
 
-  // NOTE: 生存確認処理を行い、attacker/blocker(非undefinedの場合)の両者が生存していれば以下が実行される
   core.room.visualEffect({
     effect: 'launch',
     attackerId: attacker.id,
@@ -128,14 +107,7 @@ export async function attack(core: Core, attacker: Unit, parentStack?: Stack) {
     }
     await System.sleep(1000);
 
-    // 戦闘終了としてマークする
-    const postBattleStack = new Stack({
-      type: '_postBattle',
-      target: attacker,
-      source: attacker.owner,
-      core: core,
-    });
-    await postBattleStack.resolve(core);
+    await endBattle();
 
     // プレイヤーアタックに成功
     const playerAttackStack = new Stack({
@@ -153,7 +125,11 @@ export async function attack(core: Core, attacker: Unit, parentStack?: Stack) {
  * @param core Coreインスタンス
  * @param attacker 攻撃するユニット
  */
-export async function block(core: Core, attacker: Unit): Promise<Unit | undefined> {
+export async function block(
+  core: Core,
+  attacker: Unit,
+  resolution?: EffectResolution
+): Promise<Unit | undefined> {
   // プレイヤーを特定
   const attackerOwner = attacker.owner;
   const blockerOwner = core.players.find(player => player.id !== attackerOwner.id);
@@ -181,7 +157,7 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
           })
       : false;
 
-    return unit.active && !unit.hasKeyword('防御禁止') && !isUnblockable;
+    return !unit.leaving && unit.active && !unit.hasKeyword('防御禁止') && !isUnblockable;
   });
 
   const forceBlock = blockable.filter((unit: Unit) => {
@@ -193,41 +169,33 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
 
   // ブロックさせる
   const promptId = `${core.id}_block_${crypto.randomUUID()}`;
+  let blockerId: string | undefined;
   if (candidate.length > 0) {
-    core.room.broadcastToPlayer(
-      blockerOwner.id,
-      createMessage({
-        action: {
-          type: 'pause',
-          handler: 'client',
+    const request = createMessage({
+      action: {
+        type: 'pause',
+        handler: 'client',
+      },
+      payload: {
+        type: 'Choices',
+        promptId,
+        player: blockerOwner.id,
+        choices: {
+          title: 'ブロックするユニットを選択してください',
+          type: 'block',
+          items: candidate,
+          isCancelable: forceBlock.length === 0,
         },
-        payload: {
-          type: 'Choices',
-          promptId,
-          player: blockerOwner.id,
-          choices: {
-            title: 'ブロックするユニットを選択してください',
-            type: 'block',
-            items: candidate,
-            isCancelable: forceBlock.length === 0,
-          },
-        },
-      })
-    );
+      },
+    });
+    blockerId = await new Promise<string | undefined>(resolve => {
+      setEffectDisplayHandler(core, promptId, choice => resolve(choice?.[0]), request);
+      core.room.broadcastToPlayer(blockerOwner.id, request);
+    });
   }
 
-  // クライアントからの応答を待つ
-  const [blockerId] =
-    candidate.length > 0
-      ? await new Promise<string[]>(resolve => {
-          setEffectDisplayHandler(core, promptId, (choice: string[] | undefined) => {
-            resolve(choice ?? []);
-          });
-        })
-      : [];
-
-  // IDから対象を割り出し
-  const blocker = blockerOwner.field.find(unit => unit.id === blockerId);
+  // 強制防御の空応答・候補外の指定は、提示した先頭の強制防御に補正する。
+  const blocker = candidate.find(unit => unit.id === blockerId) ?? forceBlock[0];
 
   core.room.soundEffect('decide');
   if (blocker) {
@@ -241,6 +209,7 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
   if (blocker) {
     const blockStack = new Stack({
       type: 'block',
+      resolution,
       source: attacker,
       target: blocker,
       core: core,
@@ -258,9 +227,15 @@ export async function block(core: Core, attacker: Unit): Promise<Unit | undefine
  * @param attacker 攻撃するユニット
  * @param blocker ブロックするユニット
  */
-export async function preBattle(core: Core, attacker: Unit, blocker: Unit) {
+export async function preBattle(
+  core: Core,
+  attacker: Unit,
+  blocker: Unit,
+  resolution?: EffectResolution
+) {
   const battleStack = new Stack({
     type: 'battle',
+    resolution,
     source: attacker,
     target: blocker,
     core: core,
@@ -306,6 +281,9 @@ export async function postBattle(core: Core, attacker: Unit, blocker: Unit) {
     core: core,
   });
 
+  // _postBattle の解決で戦闘限定の貫通が失効する前に判定する。
+  const penetrate = winner === attacker && attacker.hasKeyword('貫通');
+
   // ダメージ量を確定する
   const [loserDamage, winnerDamage] = [winner.currentBP, loser.currentBP];
 
@@ -332,11 +310,9 @@ export async function postBattle(core: Core, attacker: Unit, blocker: Unit) {
   core.room.sync();
 
   // 戦闘勝利後の処理
-  const isWinnerHasPenetrate = winner.hasKeyword('貫通');
-  const isWinnerIsAttacker = winner.id === attacker.id;
   if (!isWinnerBreaked && isLoserBreaked) {
     // 【貫通】処理
-    if (isWinnerHasPenetrate && isWinnerIsAttacker) {
+    if (penetrate) {
       loser.owner.damage();
     }
 

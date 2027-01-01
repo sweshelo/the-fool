@@ -1,4 +1,4 @@
-export type { UnitPickFilter, Choice } from './types';
+export type { UnitPickFilter, UnitPickOption, Choice } from './types';
 export { helperExceptSelf } from './exceptSelf';
 export { helperRandom } from './random';
 export { helperShuffle } from './shuffle';
@@ -14,3 +14,5 @@ export { helperIsUnit } from './isUnit';
 export { helperIsEvolve } from './isEvolve';
 export { helperCombine } from './combine';
 export { helperCombo, type ComboCheckCondition } from './combo';
+export { helperBattleUnits } from './battleUnits';
+export { helperPresence, type Presence } from './presence';

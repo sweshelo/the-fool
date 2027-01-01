@@ -1,5 +1,5 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
@@ -12,9 +12,9 @@ export const effects: CardEffects = {
       stack.target instanceof Unit
     ) {
       // sourceがフィールドに存在するか確認
-      const sourceExists = stack.source.owner.field.some(unit => unit.id === stack.source?.id);
+      const sourceExists = EffectHelper.presence(stack, stack.source) === 'present';
       // targetがフィールドに存在するか確認
-      const targetExists = stack.target.owner.field.some(unit => unit.id === stack.target?.id);
+      const targetExists = EffectHelper.presence(stack, stack.target) === 'present';
 
       return sourceExists && targetExists;
     }

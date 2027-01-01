@@ -4,7 +4,7 @@ import { Effect } from '../../engine/effect';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     // 捨札にカードが存在するか確認
     return player.delete.length > 0;
   },
@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       owner.delete,
-      '手札に加えるカードを選択'
+      '手札に加えるカードを選択してください'
     );
 
     Effect.move(stack, stack.processing, selectedCard, 'hand');

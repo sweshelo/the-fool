@@ -19,7 +19,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '【消滅効果耐性】を付与するユニットを選択'
+        '【消滅効果耐性】を付与するユニットを選択してください'
       );
 
       if (target) {
@@ -47,7 +47,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          'BP+1000するユニットを選択'
+          'BP+1000するユニットを選択してください'
         );
 
         if (target) {

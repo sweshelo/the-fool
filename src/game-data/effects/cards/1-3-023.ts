@@ -19,7 +19,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'レベル+1するユニットを選んでください'
+        'レベル+1するユニットを選択してください'
       );
 
       await Promise.all([

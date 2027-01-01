@@ -6,17 +6,15 @@ import type { CardEffects, StackWithCard } from '@/game-data/effects/schema/type
 
 export const effects: CardEffects = {
   onDriveSelf: async (stack: StackWithCard) => {
-    const [choice] =
-      (await EffectHelper.choice(stack, stack.processing.owner, '選告・父の威厳', [
-        {
-          id: '1',
-          description: '捨札から【機械】を2枚回収',
-          condition: stack.processing.owner.trash.some(card =>
-            card.catalog.species?.includes('機械')
-          ),
-        },
-        { id: '2', description: 'デッキから3枚捨てる\nインターセプトカードを1枚引く' },
-      ])) ?? [];
+    const owner = stack.processing.owner;
+    const choice = await EffectHelper.choice(stack, owner.opponent, '選告・父の威厳', [
+      {
+        id: '1',
+        description: '捨札から【機械】を2枚まで回収',
+        condition: owner.trash.some(card => card.catalog.species?.includes('機械')),
+      },
+      { id: '2', description: 'デッキから3枚捨てる\nインターセプトカードを1枚引く' },
+    ]);
 
     switch (choice) {
       case '1': {

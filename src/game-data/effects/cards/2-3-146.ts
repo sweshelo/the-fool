@@ -9,7 +9,8 @@ export const effects: CardEffects = {
     const owner = stack.processing.owner;
     return (
       stack.target instanceof Unit &&
-      owner.opponent.field.some(unit => unit.id === stack.target?.id) &&
+      stack.target.owner.id === owner.opponent.id &&
+      EffectHelper.presence(stack, stack.target) === 'present' &&
       EffectHelper.isUnitSelectable(stack.core, 'owns', owner)
     );
   },
@@ -25,7 +26,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'owns',
-      'BPを入れ替えるユニットを選択'
+      'BPを入れ替えるユニットを選択してください'
     );
 
     // 入れ替え前の表示BPを保持

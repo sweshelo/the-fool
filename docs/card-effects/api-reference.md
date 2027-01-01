@@ -374,7 +374,9 @@ PermanentEffect.mount(self, {
 static isUnitSelectable(
   core: Core,
   filter: ((unit: Unit) => boolean) | 'owns' | 'opponents' | 'all',
-  selector: Player
+  selector: Player,
+  count: number = 1,
+  option: UnitPickOption = {}
 ): boolean
 ```
 
@@ -383,6 +385,8 @@ static isUnitSelectable(
 - `core` - コアオブジェクト
 - `filter` - 独自のフィルタ関数 または フィルタキーワード
 - `selector` - 選択を行うプレイヤー
+- `count` - 必要なユニット数（デフォルト: 1）
+- `option.excludeLeaving` - 離脱が決まっているユニットを候補から除く（デフォルト: `true`）
 
 **使用例:**
 
@@ -400,6 +404,11 @@ if(EffectHelper.isUnitSelectable(
 **自動処理:**
 
 - 【加護】を持つユニットを除外
+- 破壊などで離脱が決まっているユニットを除外（`excludeLeaving: false` で候補に含める）
+
+**離脱が決まっているユニットも選べる効果:**
+
+破壊・消滅した時に対象を取る効果は、同時に破壊された別のユニットを選べることがあります。消滅・手札に戻す・【複製】のように離脱中のユニットにも効く場合は、`isUnitSelectable()` と `pickUnit()` の両方に `excludeLeaving: false` を指定します（例: 1-4-314 人柱のシズク）。
 
 ---
 
@@ -413,7 +422,8 @@ static async pickUnit(
   player: Player,
   filter: UnitPickFilter,
   title: string,
-  count: number = 1
+  count: number = 1,
+  option: UnitPickOption = {}
 ): Promise<[Unit, ...Unit[]]>
 ```
 
@@ -424,6 +434,7 @@ static async pickUnit(
 - `filter` - 選択を絞り込むフィルター または フィルタキーワード
 - `title` - UI に表示するメッセージ
 - `count` - 選択するユニット数（デフォルト: 1）
+- `option.excludeLeaving` - 離脱が決まっているユニットを候補から除く（デフォルト: `true`）
 
 **使用例:**
 
@@ -560,6 +571,37 @@ static isBreakByEffect(stack: Stack): boolean
 onBreak: async (stack: StackWithCard<Unit>) => {
   // 効果による破壊でない場合は発動しない
   if (!EffectHelper.isBreakByEffect(stack)) return;
+
+  await System.show(stack, 'カード名', '効果発動');
+  // 実装
+}
+```
+
+#### `EffectHelper.presence()`
+
+スタックの `source` / `target` となったユニットが、解決時点でどういう状態にあるかを返します。
+
+スタック生成時点の `generation` と比べるため、一度フィールドを離れて再びフィールドに出たユニットは、同じ Unit オブジェクトであっても `'gone'` と判定されます（例: 自身の効果で破壊 → 破壊に反応するカードで特殊召喚）。
+
+```typescript
+static presence(stack: Stack, target: Card | Player | undefined): Presence | undefined
+
+type Presence = 'present' | 'leaving' | 'gone';
+```
+
+| 戻り値 | 意味 |
+| --- | --- |
+| `'present'` | スタック生成時と同一個体のままフィールドに存在し、離脱予定もない |
+| `'leaving'` | 同一個体のままフィールドに存在するが、フィールドを離れることが確定している |
+| `'gone'` | フィールドを離れた |
+| `undefined` | `target` が Unit でない、またはスタックの `source` / `target` のいずれでもない |
+
+**使用例:**
+
+```typescript
+onDrive: async (stack: StackWithCard<Unit>) => {
+  // 召喚されたユニットが解決時点でも場に残っている場合のみ発動する
+  if (EffectHelper.presence(stack, stack.target) !== 'present') return;
 
   await System.show(stack, 'カード名', '効果発動');
   // 実装

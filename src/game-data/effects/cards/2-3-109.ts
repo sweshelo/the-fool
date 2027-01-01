@@ -27,7 +27,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         owner.hand,
-        '消滅させるカードを選択'
+        '消滅させるカードを選択してください'
       );
       Effect.delete(stack, self, card);
       EffectTemplate.reinforcements(stack, stack.processing.owner, { type: ['trigger'] });

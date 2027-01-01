@@ -1,6 +1,11 @@
 import type { Core } from '../index';
+import type { ChoicesPayload, DisplayEffectPayload, Message } from '@/submodule/suit/types';
 
-type EffectResponseCallback = Function;
+type EffectResponseCallback = (choice?: string[]) => void;
+export interface PendingEffect {
+  handler: EffectResponseCallback;
+  request?: Message<ChoicesPayload | DisplayEffectPayload>;
+}
 
 /**
  * 効果応答のハンドラを設定する
@@ -12,9 +17,10 @@ type EffectResponseCallback = Function;
 export function setEffectDisplayHandler(
   core: Core,
   promptId: string,
-  handler: EffectResponseCallback
+  handler: EffectResponseCallback,
+  request?: PendingEffect['request']
 ): void {
-  core.effectResponses.set(promptId, handler);
+  core.effectResponses.set(promptId, { handler, request });
 }
 
 /**
@@ -29,10 +35,10 @@ export function handleEffectResponse(
   promptId: string,
   response: string[] | undefined
 ): void {
-  const handler = core.effectResponses.get(promptId);
-  if (handler) {
-    handler(response);
+  const pending = core.effectResponses.get(promptId);
+  if (pending) {
     core.effectResponses.delete(promptId);
+    pending.handler(response);
   } else {
     console.warn(`[Core ${core.id}] No handler found for prompt ${promptId}`);
   }
@@ -45,10 +51,10 @@ export function handleEffectResponse(
  * @param promptId プロンプトID
  */
 export function handleContinue(core: Core, promptId: string): void {
-  const handler = core.effectResponses.get(promptId);
-  if (handler) {
-    handler();
+  const pending = core.effectResponses.get(promptId);
+  if (pending && pending.request?.payload.type !== 'Choices') {
     core.effectResponses.delete(promptId);
+    pending.handler();
   } else {
     console.warn(`[Core ${core.id}] No handler found for prompt ${promptId}`);
   }

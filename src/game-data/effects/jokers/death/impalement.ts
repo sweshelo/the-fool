@@ -4,7 +4,7 @@ import { Effect } from '../../engine/effect';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     return EffectHelper.isUnitSelectable(core, 'opponents', player);
   },
 
@@ -18,7 +18,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      'ダメージを与えるユニットを選択'
+      'ダメージを与えるユニットを選択してください'
     );
 
     // 10000ダメージを与える

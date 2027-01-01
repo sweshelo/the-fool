@@ -4,6 +4,7 @@ import type { Core } from '@/package/core';
 import { System } from './system';
 import { EffectHelper } from './helper';
 import { Effect } from './effect';
+import { PermanentEffect } from './permanent';
 import { Card, Unit } from '@/package/core/class/card';
 import type { StackWithCard } from '../schema/types';
 import { Delta } from '@/package/core/class/delta';
@@ -17,15 +18,44 @@ interface ReinforcementMatcher {
 }
 
 export class EffectTemplate {
+  /** ダメージブレイク：相手の行動済ユニット1体にダメージを与える。 */
+  static async damageBreak(stack: StackWithCard<Unit>, amount: number): Promise<void> {
+    const self = stack.processing;
+    const filter = (unit: Unit) =>
+      unit.owner.id === self.owner.opponent.id && !unit.active && !unit.leaving;
+    if (!EffectHelper.isUnitSelectable(stack.core, filter, self.owner)) return;
+
+    await System.show(stack, 'ダメージブレイク', `行動済ユニットに${amount}ダメージ`);
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      self.owner,
+      filter,
+      '行動済ユニットを選択してください'
+    );
+    Effect.damage(stack, self, target, amount);
+  }
+
+  /** ウェイト：相手のユニット1体の行動権を消費する。 */
+  static async wait(stack: StackWithCard<Unit>): Promise<void> {
+    const self = stack.processing;
+    if (!EffectHelper.isUnitSelectable(stack.core, 'opponents', self.owner)) return;
+
+    await System.show(stack, 'ウェイト', '行動権を消費');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      self.owner,
+      'opponents',
+      '行動権を消費するユニットを選択してください'
+    );
+    Effect.activate(stack, self, target, false);
+  }
+
   static draw(player: Player, core: Core): Card | void {
     const { action } = player.draw() ?? {};
 
-    if (action) {
+    if (action?.source instanceof Card) {
       core.room.soundEffect('draw');
-      // oxlint-disable-next-line no-unsafe-type-assertion
-      return action.source as Card;
-    } else {
-      return;
+      return action.source;
     }
   }
 
@@ -92,6 +122,19 @@ export class EffectTemplate {
     }
 
     return undefined;
+  }
+
+  /** サポーター：指定種族の味方のBPを継続的に上げる。fieldEffect から呼び出す。 */
+  static supporter(stack: StackWithCard<Unit>, species: Species, bp: number): void {
+    const self = stack.processing;
+    PermanentEffect.mount(self, {
+      targets: ['owns'],
+      effectCode: `サポーター／${species}`,
+      condition: unit => unit.catalog.species?.includes(species),
+      effect: (unit, source) => {
+        if (unit instanceof Unit) Effect.modifyBP(stack, self, unit, bp, { source });
+      },
+    });
   }
 
   /**

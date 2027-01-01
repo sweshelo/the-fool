@@ -28,7 +28,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       deck,
-      '手札に加えるカードを選択'
+      '手札に加えるカードを選択してください'
     );
     if (!selectedCard) {
       return;

@@ -26,7 +26,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '【貫通】を与えるユニットを選択'
+          '【貫通】を与えるユニットを選択してください'
         );
 
         // 【貫通】を付与

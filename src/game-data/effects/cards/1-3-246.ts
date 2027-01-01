@@ -1,19 +1,20 @@
-import { Effect, System } from '..';
+import { Unit } from '@/package/core/class/card';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
   checkAttack: (stack: StackWithCard) => {
     return (
       stack.processing.owner.id !== stack.source.id &&
-      !!stack.processing.owner.opponent.field.find(unit => unit.id === stack.target?.id)
+      EffectHelper.presence(stack, stack.target) === 'present'
     );
   },
 
   // 実際の効果本体
   // 関数名に self は付かない
   onAttack: async (stack: StackWithCard): Promise<void> => {
-    const target = stack.processing.owner.opponent.field.find(unit => unit.id === stack.target?.id);
-    if (!target) throw new Error('1-3-246: 対象のユニットが見つからない');
+    const target = stack.target;
+    if (!(target instanceof Unit)) throw new Error('1-3-246: 対象のユニットが見つからない');
 
     switch (stack.processing.lv) {
       case 1: {

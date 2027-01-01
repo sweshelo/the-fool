@@ -35,7 +35,8 @@ export const effects: CardEffects = {
     if (hasFieldSpace) {
       // コスト3以下の機械ユニットを検索
       const filter = (unit: Unit) =>
-        unit instanceof Unit &&
+        unit.owner.id === owner.id &&
+        !unit.leaving &&
         unit.catalog.cost <= 3 &&
         (unit.catalog.species?.includes('機械') ?? false);
 
@@ -47,7 +48,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '【複製】する【機械】ユニットを選択'
+          '【複製】する【機械】ユニットを選択してください'
         );
 
         await Effect.clone(stack, stack.processing, choice, stack.processing.owner);

@@ -16,7 +16,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'レベルを上げるユニットを選択'
+        'レベルを上げるユニットを選択してください'
       );
       Effect.clock(stack, stack.processing, target, 1);
     }

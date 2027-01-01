@@ -29,8 +29,8 @@ export class Intercept extends Card implements ICard {
     return card;
   }
 
-  reset(): void {
-    super.reset();
+  reset(forceReset: boolean = false): void {
+    super.reset(forceReset);
     this.revealed = false;
     this.remain = this.#originalRemain;
   }

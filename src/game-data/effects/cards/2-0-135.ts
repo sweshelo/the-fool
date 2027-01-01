@@ -1,4 +1,4 @@
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 
@@ -16,7 +16,7 @@ export const effects: CardEffects = {
     // 【神獣】ユニットがフィールドに出た時は、存在チェックを行う
     if (
       stack.target.catalog.species?.includes('神獣') &&
-      !stack.target.owner.field.some(unit => unit.id === stack.target?.id)
+      EffectHelper.presence(stack, stack.target) !== 'present'
     ) {
       return false;
     }

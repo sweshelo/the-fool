@@ -6,7 +6,7 @@ import { Effect } from '../../engine/effect';
 import { EffectTemplate } from '../../engine/templates';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     // Check if player has at least 2 cards in hand
     return player.hand.length >= 2;
   },
@@ -21,7 +21,7 @@ export const effects: CardEffects = {
       stack,
       player,
       player.hand,
-      '捨てるカードを2枚選んでください',
+      '捨てるカードを2枚選択してください',
       2
     );
 

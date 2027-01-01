@@ -38,7 +38,7 @@ export const effects: CardEffects = {
           title: '八咫鏡',
           description: 'ユニットを消滅',
           effect: () => Effect.delete(stack, stack.processing, source),
-          condition: source.owner.field.some(unit => unit.id === source.id),
+          condition: EffectHelper.presence(stack, source) === 'present',
         },
         {
           title: '八咫鏡',
@@ -71,7 +71,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             'owns',
-            '消滅させる自分のユニットを選択'
+            '消滅させる自分のユニットを選択してください'
           );
           deleteTargets.push(ownTarget);
         }
@@ -82,7 +82,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             'opponents',
-            '消滅させる相手のユニットを選択'
+            '消滅させる相手のユニットを選択してください'
           );
           deleteTargets.push(opponentTarget);
         }

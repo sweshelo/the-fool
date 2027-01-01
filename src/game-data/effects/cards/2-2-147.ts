@@ -23,7 +23,12 @@ export const effects: CardEffects = {
       '味方を破壊\n捨札からインターセプトを回収\n紫ゲージ+1'
     );
 
-    const [target] = await EffectHelper.pickUnit(stack, owner, 'owns', '破壊するユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      owner,
+      'owns',
+      '破壊するユニットを選択してください'
+    );
     Effect.break(stack, self, target);
 
     const intercepts = owner.trash.filter(card => card.catalog.type === 'intercept');
@@ -32,7 +37,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         intercepts,
-        '手札に加えるインターセプトカードを選択'
+        '手札に加えるインターセプトカードを選択してください'
       );
       Effect.move(stack, self, card, 'hand');
     }

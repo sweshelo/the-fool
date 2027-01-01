@@ -56,7 +56,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '消滅させるユニットを選んでください',
+        '消滅させるユニットを選択してください',
         1
       );
       Effect.delete(stack, stack.processing, target);

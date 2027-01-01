@@ -34,7 +34,12 @@ export const effects: CardEffects = {
     if (target) await Effect.summon(stack, self, target);
 
     if (owner.hand.length === 0) return;
-    const [card] = await EffectHelper.selectCard(stack, owner, owner.hand, '捨てるカードを選択');
+    const [card] = await EffectHelper.selectCard(
+      stack,
+      owner,
+      owner.hand,
+      '捨てるカードを選択してください'
+    );
     Effect.break(stack, self, card);
   },
 };

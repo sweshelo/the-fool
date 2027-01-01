@@ -12,7 +12,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '【強制防御】を与えるユニットを選択'
+        '【強制防御】を与えるユニットを選択してください'
       );
 
       if (target) {

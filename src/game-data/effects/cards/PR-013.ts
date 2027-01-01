@@ -15,7 +15,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'ダメージを与えるユニットを選択して下さい',
+        'ダメージを与えるユニットを選択してください',
         1
       );
       Effect.damage(stack, stack.processing, target, 4000, 'effect', '魔校マニフェスト');

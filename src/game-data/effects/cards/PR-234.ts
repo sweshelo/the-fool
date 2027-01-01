@@ -37,7 +37,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             'opponents',
-            'ダメージを与えるユニットを選択'
+            'ダメージを与えるユニットを選択してください'
           );
           // 2000ダメージを与える
           Effect.damage(stack, stack.processing, target, 2000);

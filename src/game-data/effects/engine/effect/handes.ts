@@ -12,8 +12,8 @@ export function effectHandes(stack: Stack, source: Card, target: Card): void {
       // 手札から削除するだけ（どこにも追加しない）
       owner.hand = owner.hand.filter(c => c.id !== target.id);
     } else {
-      target.lv = 1;
       owner.hand = owner.hand.filter(c => c.id !== target.id);
+      target.reset(true);
       owner.trash.push(target);
     }
 

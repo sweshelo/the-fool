@@ -40,7 +40,7 @@ export const effects: CardEffects = {
       stack.target.catalog.cost < 2 ||
       stack.target.owner.id !== stack.processing.owner.id ||
       stack.target.id === stack.processing.id ||
-      !stack.processing.owner.field.find(unit => unit.id == stack.target?.id)
+      EffectHelper.presence(stack, stack.target) !== 'present'
     )
       return;
 
@@ -56,7 +56,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      'ダメージを与えるユニットを選択して下さい'
+      'ダメージを与えるユニットを選択してください'
     );
 
     const [damageA, damageB] = [stack.target.currentBP, damageUnit.currentBP];

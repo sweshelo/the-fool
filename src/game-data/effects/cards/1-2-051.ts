@@ -28,7 +28,7 @@ export const effects: CardEffects = {
       stack,
       self.owner,
       filter,
-      '基本BP+5000するユニットを選んでください'
+      '基本BP+5000するユニットを選択してください'
     );
 
     if (!buffTarget) return;
@@ -71,7 +71,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         opponentFilter,
-        '基本BP-1000するユニットを選んでください'
+        '基本BP-1000するユニットを選択してください'
       );
 
       if (debuffTarget) {
@@ -85,7 +85,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         ownFilter,
-        '基本BP+1000するユニットを選んでください'
+        '基本BP+1000するユニットを選択してください'
       );
 
       if (buffTarget) {

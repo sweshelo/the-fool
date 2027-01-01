@@ -25,7 +25,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           stack.processing.owner.hand,
-          '消滅させる手札を選択'
+          '消滅させる手札を選択してください'
         );
 
         // 選択したカードを消滅させる

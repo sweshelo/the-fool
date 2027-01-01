@@ -40,7 +40,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         handUnits,
-        '捨てるユニットカードを選択'
+        '捨てるユニットカードを選択してください'
       );
 
       // Discard it

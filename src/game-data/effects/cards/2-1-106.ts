@@ -1,4 +1,4 @@
-import { Effect, EffectTemplate, System } from '..';
+import { Effect, EffectHelper, EffectTemplate, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 import { Unit } from '@/package/core/class/card';
 
@@ -23,7 +23,8 @@ export const effects: CardEffects = {
     if (
       stack.target?.id !== stack.processing.id &&
       stack.target instanceof Unit &&
-      stack.processing.owner.field.find(unit => unit.id === stack.target?.id) &&
+      stack.target.owner.id === stack.processing.owner.id &&
+      EffectHelper.presence(stack, stack.target) === 'present' &&
       stack.target.catalog.species?.includes('巨人')
     ) {
       await System.show(

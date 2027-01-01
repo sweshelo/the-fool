@@ -15,7 +15,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          'レベルを上げるユニットを選択'
+          'レベルを上げるユニットを選択してください'
         );
         Effect.clock(stack, stack.processing, target, 1);
       }
@@ -34,7 +34,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        '【沈黙】を付与するユニットを選択'
+        '【沈黙】を付与するユニットを選択してください'
       );
       Effect.keyword(stack, stack.processing, target, '沈黙');
     }

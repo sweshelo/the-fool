@@ -3,7 +3,7 @@ import { System } from '../../engine/system';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     // フィールドに5体以上のユニットがあり、手札が7枚以上あるか確認
     return player.field.length >= 5 && player.hand.length >= 7;
   },

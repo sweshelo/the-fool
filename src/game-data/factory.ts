@@ -2,6 +2,7 @@ import type { Core } from '@/package/core';
 import type { Catalog, ICard } from '../submodule/suit/types/game/card';
 import type { Stack } from '@/package/core/class/stack';
 import { getCardEffect } from './effects';
+import type { CardEffects } from './effects/schema/types';
 import type {
   EventCheckHandlers,
   EventOnHandlers,
@@ -27,12 +28,13 @@ type AllSuffixHandlers = Partial<
 export interface CatalogWithHandler
   extends
     Catalog,
-    Omit<Partial<EventCheckHandlers<CheckMethod>>, 'checkJoker'>,
+    Partial<EventCheckHandlers<CheckMethod>>,
     Partial<EventOnHandlers<HandlerFunction>>,
     AllSuffixHandlers {
   fieldEffect?: (stack: Stack) => void;
+  isBootable?: CardEffects['isBootable'];
   handEffect?: (core: Core, card: ICard) => void;
-  checkJoker?: (player: import('@/package/core/class/Player').Player, core: Core) => boolean;
+  canUseJoker?: CardEffects['canUseJoker'];
   [key: string]: unknown;
 }
 

@@ -17,7 +17,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '【複製】し消滅させるユニットを選択',
+        '【複製】し消滅させるユニットを選択してください',
         1
       );
       await Effect.clone(stack, stack.processing, target, stack.processing.owner);
@@ -36,7 +36,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         stack.processing.owner.hand,
-        '捨てるカードを選択して下さい',
+        '捨てるカードを選択してください',
         1
       );
       Effect.break(stack, stack.processing, target);

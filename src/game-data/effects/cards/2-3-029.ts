@@ -1,11 +1,15 @@
 import { Unit } from '@/package/core/class/card';
-import { Effect, System } from '..';
+import { Effect, EffectHelper, System } from '..';
 import type { CardEffects, StackWithCard } from '../schema/types';
 
 export const effects: CardEffects = {
   // カードが発動可能であるかを調べ、発動条件を満たしていれば true を、そうでなければ false を返す。
   checkPlayerAttack: (stack: StackWithCard) => {
-    return stack.source instanceof Unit && stack.processing.owner.id === stack.source.owner.id;
+    return (
+      stack.source instanceof Unit &&
+      stack.processing.owner.id === stack.source.owner.id &&
+      EffectHelper.presence(stack, stack.source) === 'present'
+    );
   },
 
   // 実際の効果本体

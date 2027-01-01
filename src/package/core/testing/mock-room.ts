@@ -71,8 +71,10 @@ export function createMockRoom(getCore: () => Core, autoResponder: AutoResponder
   // oxlint-disable-next-line typescript-eslint/no-unsafe-type-assertion -- Room は循環参照があるためモックが必要
   const mockRoom = {
     id: 'test-room',
+    logger: { logAction: mock(() => {}) },
     sync: mock(() => {}),
     soundEffect: mock(() => {}),
+    visualEffect: mock(() => {}),
     broadcastToAll: mock((message: Message) => {
       handleMessage(message);
     }),
@@ -80,6 +82,7 @@ export function createMockRoom(getCore: () => Core, autoResponder: AutoResponder
       handleMessage(message);
     }),
     rule: {
+      joker: { gauge: 0, single: false, inHand: false },
       player: { max: { hand: 7, trigger: 4, field: 5, life: 8 } },
       system: {
         cp: { ceil: 12, increase: 1, init: 2, carryover: false, max: 7 },

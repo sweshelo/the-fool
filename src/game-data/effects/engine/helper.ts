@@ -2,6 +2,7 @@ import type { Card, Evolve, Unit } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Core } from '@/package/core';
 import type { Stack } from '@/package/core/class/stack';
+import type { StackWithCard } from '../schema/types';
 import {
   helperExceptSelf,
   helperRandom,
@@ -18,13 +19,17 @@ import {
   helperIsEvolve,
   helperCombine,
   helperCombo,
+  helperBattleUnits,
+  helperPresence,
   type UnitPickFilter,
+  type UnitPickOption,
   type Choice,
   type ComboCheckCondition,
+  type Presence,
 } from './helper/index';
 import type { Effect } from './helper/combine';
 
-export type { UnitPickFilter, Choice };
+export type { UnitPickFilter, UnitPickOption, Choice, Presence };
 
 export class EffectHelper {
   /**
@@ -174,6 +179,7 @@ export class EffectHelper {
    * @param filter - フィルタ条件（'owns' | 'opponents' | 'all' またはカスタム関数）
    * @param selector - 選択するプレイヤー
    * @param count - 必要な選択数（デフォルト: 1）
+   * @param option.excludeLeaving - 離脱が決まっているユニットを候補から除く（デフォルト: true）
    * @returns 選択可能であれば true
    *
    * @example
@@ -186,9 +192,10 @@ export class EffectHelper {
     core: Core,
     filter: UnitPickFilter,
     selector: Player,
-    count: number = 1
+    count: number = 1,
+    option: UnitPickOption = {}
   ): boolean {
-    return helperIsUnitSelectable(core, filter, selector, count);
+    return helperIsUnitSelectable(core, filter, selector, count, option);
   }
 
   /**
@@ -201,6 +208,7 @@ export class EffectHelper {
    * @param filter - 'owns'（自分のみ）、'opponents'（敵のみ）、'all'（全て）、またはカスタムフィルター関数
    * @param title - UIに表示するメッセージ
    * @param count - 選択するユニット数（デフォルト: 1）
+   * @param option.excludeLeaving - 離脱が決まっているユニットを候補から除く（デフォルト: true）
    * @returns 最低1つのUnitを含む Unit[] が得られる Promise
    *
    * @example
@@ -215,9 +223,10 @@ export class EffectHelper {
     player: Player,
     filter: UnitPickFilter,
     title: string,
-    count: number = 1
+    count: number = 1,
+    option: UnitPickOption = {}
   ): Promise<[Unit, ...Unit[]]> {
-    return helperPickUnit(stack, player, filter, title, count);
+    return helperPickUnit(stack, player, filter, title, count, option);
   }
 
   /**
@@ -319,5 +328,32 @@ export class EffectHelper {
    */
   static combo(core: Core, self: Unit, condition: ComboCheckCondition) {
     return helperCombo(core, self, condition);
+  }
+
+  /** 戦闘中の両者を効果の所有者から見た own と opponent で返す。片方でも離脱中なら対象外。 */
+  static battleUnits(stack: StackWithCard): { own: Unit; opponent: Unit } | undefined {
+    return helperBattleUnits(stack);
+  }
+
+  /**
+   * Stack の source / target となったユニットが、解決時点でどういう状態にあるかを返す
+   *
+   * Stack 生成時点の generation と比較するため、一度フィールドを離れて再びフィールドに出たユニットは
+   * 同一の Unit オブジェクトであっても 'gone' と判定される
+   *
+   * @param stack - 判定の基準となるスタック
+   * @param target - 判定対象。stack.source または stack.target と同じユニットを指定する
+   * @returns
+   * - 'present': Stack 生成時と同一個体のままフィールドに存在し、離脱予定もない
+   * - 'leaving': Stack 生成時と同一個体のままフィールドに存在するが、フィールドを離れることが確定している
+   * - 'gone':    フィールドを離れた
+   * - undefined: target が Unit でない、または stack の source / target のいずれでもない
+   *
+   * @example
+   * // 召喚されたユニットが解決時点でも場に残っている場合のみ効果を発動する
+   * if (EffectHelper.presence(stack, stack.target) !== 'present') return;
+   */
+  static presence(stack: Stack, target: Card | Player | undefined): Presence | undefined {
+    return helperPresence(stack, target);
   }
 }

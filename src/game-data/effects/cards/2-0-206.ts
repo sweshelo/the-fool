@@ -21,7 +21,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '手札に戻すユニットを選択して下さい',
+          '手札に戻すユニットを選択してください',
           1
         );
         if (target) {

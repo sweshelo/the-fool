@@ -35,7 +35,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           stack.processing.owner.hand,
-          '作成するカードを選択して下さい',
+          '作成するカードを選択してください',
           1
         );
 

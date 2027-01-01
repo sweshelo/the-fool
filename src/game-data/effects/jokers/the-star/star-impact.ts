@@ -3,7 +3,7 @@ import { Effect } from '../../engine/effect';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     const opponent = player.opponent;
     // トリガーゾーンにカードが存在するか確認
     return opponent.trigger.length > 0;

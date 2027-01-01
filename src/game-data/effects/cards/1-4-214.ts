@@ -12,7 +12,7 @@ const ability = async (stack: StackWithCard): Promise<void> => {
       stack,
       stack.processing.owner,
       filter,
-      '行動権を消費するユニットを選択'
+      '行動権を消費するユニットを選択してください'
     );
 
     Effect.activate(stack, stack.processing, target, false);

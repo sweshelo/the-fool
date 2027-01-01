@@ -16,7 +16,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       beastFilter,
-      '破壊する【獣】を選択'
+      '破壊する【獣】を選択してください'
     );
     Effect.break(stack, stack.processing, target);
     EffectTemplate.draw(stack.processing.owner, stack.core);

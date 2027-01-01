@@ -46,7 +46,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '破壊するユニットを選択して下さい'
+        '破壊するユニットを選択してください'
       );
 
       await Effect.summon(stack, stack.processing, summonTarget);

@@ -30,18 +30,11 @@ export const effects: CardEffects = {
     );
 
     const candidates = getCandidates(stack);
-    const count = Math.min(
-      4,
-      candidates.length,
-      stack.core.room.rule.player.max.field - owner.field.length
-    );
-    const targets = await EffectHelper.selectCard(
-      stack,
-      owner,
+    const targets = EffectHelper.random(
       candidates,
-      '【特殊召喚】するユニットを選択',
-      count
+      Math.min(4, candidates.length, stack.core.room.rule.player.max.field - owner.field.length)
     );
+
     for (const target of targets) {
       const summoned = await Effect.summon(stack, self, target);
       if (summoned) Effect.death(stack, self, summoned, 1);

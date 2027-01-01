@@ -25,7 +25,7 @@ const effect = async (stack: StackWithCard<Unit>) => {
         stack,
         stack.processing.owner,
         'owns',
-        '消滅させる自分のユニットを選択'
+        '消滅させる自分のユニットを選択してください'
       );
     }
 
@@ -34,7 +34,7 @@ const effect = async (stack: StackWithCard<Unit>) => {
         stack,
         stack.processing.owner,
         'opponents',
-        '消滅させる相手のユニットを選択'
+        '消滅させる相手のユニットを選択してください'
       );
     }
 
@@ -58,14 +58,20 @@ export const effects: CardEffects = {
   // ■エリミネイト・ポイント
   // このユニットが消滅した時
   onDeleteSelf: async (stack: StackWithCard): Promise<void> => {
-    if (EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner)) {
+    if (
+      EffectHelper.isUnitSelectable(stack.core, 'opponents', stack.processing.owner, 1, {
+        excludeLeaving: false,
+      })
+    ) {
       await System.show(stack, 'エリミネイト・ポイント', 'ユニットを消滅');
 
       const [target] = await EffectHelper.pickUnit(
         stack,
         stack.processing.owner,
         'opponents',
-        '消滅させる相手のユニットを選択'
+        '消滅させる相手のユニットを選択してください',
+        1,
+        { excludeLeaving: false }
       );
 
       Effect.delete(stack, stack.processing, target);

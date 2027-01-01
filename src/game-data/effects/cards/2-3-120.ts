@@ -29,7 +29,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'all',
-          'レベルを変更するユニットを選択'
+          'レベルを変更するユニットを選択してください'
         );
         Effect.clock(stack, stack.processing, target, 1);
         break;
@@ -41,7 +41,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           'all',
-          'レベルを変更するユニットを選択'
+          'レベルを変更するユニットを選択してください'
         );
         Effect.clock(stack, stack.processing, target, -1);
         break;

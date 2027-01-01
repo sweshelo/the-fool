@@ -5,7 +5,7 @@ import type { CardEffects, StackWithCard } from '../../schema/types';
 import { Unit } from '@/package/core/class/card';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     // デッキにコスト7以下のユニットが存在するか確認
     return player.deck.some(card => card.catalog.type === 'unit' && card.catalog.cost <= 7);
   },
@@ -27,7 +27,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       candidates,
-      '【特殊召喚】するユニットを選択'
+      '【特殊召喚】するユニットを選択してください'
     );
 
     // 【特殊召喚】する

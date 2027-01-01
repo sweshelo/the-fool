@@ -60,7 +60,7 @@ export function effectDamage(
 
   target.delta.push(
     new Delta(
-      { type: 'damage', value: damage },
+      { type: 'damage', value: damage, cause: type },
       {
         event: 'turnEnd',
         count: 1,
