@@ -5,7 +5,7 @@ import { Effect, EffectHelper, System } from '../..';
 // ■リトル・ミクスチャー
 // あなたのトリガーゾーンにあるカードを1枚選ぶ。それをあなたの手札に戻す。そうした場合、あなたのデッキからトリガーカードをランダムで2枚まであなたのトリガーゾーンにセットする。
 export const effects: CardEffects = {
-  checkJoker: (owner, core) =>
+  canUseJoker: (owner, core) =>
     owner.trigger.length > 0 && owner.hand.length < core.room.rule.player.max.hand,
   onJokerSelf: async (stack: StackWithCard) => {
     const self = stack.processing;

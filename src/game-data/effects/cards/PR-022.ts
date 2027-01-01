@@ -33,7 +33,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         filter,
-        'コスト2以下のユニットを選択'
+        'コスト2以下のユニットを選択してください'
       );
 
       // 行動権を消費する

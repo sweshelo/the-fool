@@ -30,7 +30,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           'owns',
-          '【沈黙】を与えるユニットを選択して下さい'
+          '【沈黙】を与えるユニットを選択してください'
         );
 
         // 対戦相手のユニットを選択
@@ -38,7 +38,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           'opponents',
-          '【沈黙】を与えるユニットを選択して下さい'
+          '【沈黙】を与えるユニットを選択してください'
         );
 
         // 選んだユニットに【沈黙】を与える
@@ -68,7 +68,7 @@ export const effects: CardEffects = {
             stack,
             stack.processing.owner,
             filter,
-            '破壊するユニットを選択して下さい'
+            '破壊するユニットを選択してください'
           );
 
           // 選んだユニットを破壊

@@ -5,7 +5,7 @@ import { Effect, EffectHelper, System } from '../..';
 // ■ツイン・ゴブレット
 // 対戦相手のレベル2以上のユニットを1体選ぶ。それのレベルを1にする。あなたのユニットを1体選ぶ。それのレベルをこの効果で下げたレベルの数だけ上げる。
 export const effects: CardEffects = {
-  checkJoker: (owner, core) =>
+  canUseJoker: (owner, core) =>
     EffectHelper.isUnitSelectable(core, unit => unit.owner !== owner && unit.lv >= 2, owner) &&
     EffectHelper.isUnitSelectable(core, unit => unit.owner === owner && unit.lv < 3, owner),
   onJokerSelf: async (stack: StackWithCard) => {

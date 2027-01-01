@@ -15,7 +15,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          'レベルを上げるユニットを選択'
+          'レベルを上げるユニットを選択してください'
         );
         Effect.clock(stack, stack.processing, target, 1);
       }
@@ -55,7 +55,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      '【強制防御】を与えるユニットを選択'
+      '【強制防御】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '強制防御', { event: 'turnEnd', count: 1 });
   },

@@ -15,7 +15,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'owns',
-      '【スピードムーブ】と【防御禁止】を与えるユニットを選択'
+      '【スピードムーブ】と【防御禁止】を与えるユニットを選択してください'
     );
 
     // スピードムーブを与える
@@ -63,7 +63,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         insectFilter,
-        '破壊する【昆虫】ユニットを選択'
+        '破壊する【昆虫】ユニットを選択してください'
       );
 
       // 選択されたユニットのBPを記録

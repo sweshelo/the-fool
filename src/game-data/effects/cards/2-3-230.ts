@@ -21,7 +21,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         intercepts,
-        '対象のカードを選んで下さい',
+        '対象のカードを選択してください',
         1
       );
       Effect.move(stack, stack.processing, target, 'trigger');
@@ -44,7 +44,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        '破壊するユニットを選択して下さい',
+        '破壊するユニットを選択してください',
         1
       );
       if (target) Effect.break(stack, stack.processing, target, 'effect');

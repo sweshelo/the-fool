@@ -19,7 +19,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      '行動権を消費するユニットを選択して下さい'
+      '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, stack.processing, target, false);
     await Effect.modifyPurple(stack, stack.processing, stack.processing.owner, -1);

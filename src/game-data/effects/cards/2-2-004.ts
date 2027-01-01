@@ -37,7 +37,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         stack.processing.owner.deck,
-        'トリガーゾーンにセットするカードを選んで下さい',
+        'トリガーゾーンにセットするカードを選択してください',
         1
       );
       if (card) {

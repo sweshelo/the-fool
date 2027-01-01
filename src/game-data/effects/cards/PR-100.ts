@@ -12,7 +12,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        'レベルを3にするユニットを選択'
+        'レベルを3にするユニットを選択してください'
       );
 
       if (target) {

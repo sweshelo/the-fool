@@ -4,6 +4,7 @@ import type { Core } from '@/package/core';
 import { System } from './system';
 import { EffectHelper } from './helper';
 import { Effect } from './effect';
+import { PermanentEffect } from './permanent';
 import { Card, Unit } from '@/package/core/class/card';
 import type { StackWithCard } from '../schema/types';
 import { Delta } from '@/package/core/class/delta';
@@ -25,7 +26,12 @@ export class EffectTemplate {
     if (!EffectHelper.isUnitSelectable(stack.core, filter, self.owner)) return;
 
     await System.show(stack, 'ダメージブレイク', `行動済ユニットに${amount}ダメージ`);
-    const [target] = await EffectHelper.pickUnit(stack, self.owner, filter, '行動済ユニットを選択');
+    const [target] = await EffectHelper.pickUnit(
+      stack,
+      self.owner,
+      filter,
+      '行動済ユニットを選択してください'
+    );
     Effect.damage(stack, self, target, amount);
   }
 
@@ -39,7 +45,7 @@ export class EffectTemplate {
       stack,
       self.owner,
       'opponents',
-      '行動権を消費するユニットを選択'
+      '行動権を消費するユニットを選択してください'
     );
     Effect.activate(stack, self, target, false);
   }
@@ -116,6 +122,19 @@ export class EffectTemplate {
     }
 
     return undefined;
+  }
+
+  /** サポーター：指定種族の味方のBPを継続的に上げる。fieldEffect から呼び出す。 */
+  static supporter(stack: StackWithCard<Unit>, species: Species, bp: number): void {
+    const self = stack.processing;
+    PermanentEffect.mount(self, {
+      targets: ['owns'],
+      effectCode: `サポーター／${species}`,
+      condition: unit => unit.catalog.species?.includes(species),
+      effect: (unit, source) => {
+        if (unit instanceof Unit) Effect.modifyBP(stack, self, unit, bp, { source });
+      },
+    });
   }
 
   /**

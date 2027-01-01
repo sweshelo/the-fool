@@ -5,7 +5,7 @@ import type { CardEffects, StackWithCard } from '../../schema/types';
 import type { Unit } from '@/package/core/class/card';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     return EffectHelper.isUnitSelectable(core, (unit: Unit) => unit.owner.id === player.id, player);
   },
 
@@ -20,7 +20,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '「ブロックされない」効果を与えるユニットを選択'
+      '「ブロックされない」効果を与えるユニットを選択してください'
     );
 
     // 「ブロックされない」効果を与える

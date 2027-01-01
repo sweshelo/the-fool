@@ -36,7 +36,7 @@ export const effects: CardEffects = {
       // 相手のコスト2以下のユニットを取得
       const filter = (unit: Unit) => unit.owner.id === opponent.id && unit.catalog.cost <= 2;
 
-      if (EffectHelper.isUnitSelectable(stack.core, filter, owner)) {
+      if (EffectHelper.isUnitSelectable(stack.core, filter, owner, 1, { excludeLeaving: false })) {
         await System.show(stack, '銀翼転身', 'ユニットを【複製】する');
 
         // ユニットを1体選択
@@ -44,7 +44,9 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          '【複製】するユニットを選択'
+          '【複製】するユニットを選択してください',
+          1,
+          { excludeLeaving: false }
         );
 
         // 選択したユニットを複製

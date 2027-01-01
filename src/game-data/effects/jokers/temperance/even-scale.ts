@@ -5,7 +5,7 @@ import { Effect, EffectHelper, System } from '../..';
 // ■イーブン・スケール
 // 対戦相手のユニットがあなたのユニットより多い場合、対戦相手のユニットを［お互いのユニット数の差］体まで選ぶ。それらを消滅させる。
 export const effects: CardEffects = {
-  checkJoker: (owner, core) =>
+  canUseJoker: (owner, core) =>
     owner.opponent.field.length > owner.field.length &&
     EffectHelper.isUnitSelectable(core, 'opponents', owner),
   onJokerSelf: async (stack: StackWithCard) => {

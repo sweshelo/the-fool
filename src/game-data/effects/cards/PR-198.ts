@@ -41,7 +41,7 @@ export const effects: CardEffects = {
         stack,
         owner,
         'opponents',
-        'デスカウンターを与えるユニットを選択'
+        'デスカウンターを与えるユニットを選択してください'
       );
 
       // デスカウンター[1]を与える

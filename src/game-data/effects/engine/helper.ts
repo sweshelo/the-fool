@@ -1,8 +1,8 @@
-import type { StackWithCard } from '../schema/types';
 import type { Card, Evolve, Unit } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Core } from '@/package/core';
 import type { Stack } from '@/package/core/class/stack';
+import type { StackWithCard } from '../schema/types';
 import {
   helperExceptSelf,
   helperRandom,
@@ -19,25 +19,22 @@ import {
   helperIsEvolve,
   helperCombine,
   helperCombo,
-  helperBattlePair,
   helperReturningToHand,
+  helperBattleUnits,
   helperPresence,
   type UnitPickFilter,
+  type UnitPickOption,
   type Choice,
   type ComboCheckCondition,
   type Presence,
 } from './helper/index';
 import type { Effect } from './helper/combine';
 
-export type { UnitPickFilter, Choice, Presence };
+export type { UnitPickFilter, UnitPickOption, Choice, Presence };
 
 export class EffectHelper {
   static returningToHand(unit: Unit) {
     return helperReturningToHand(unit);
-  }
-
-  static battlePair(stack: StackWithCard) {
-    return helperBattlePair(stack);
   }
 
   static shuffleDeck(player: Player) {
@@ -191,6 +188,7 @@ export class EffectHelper {
    * @param filter - フィルタ条件（'owns' | 'opponents' | 'all' またはカスタム関数）
    * @param selector - 選択するプレイヤー
    * @param count - 必要な選択数（デフォルト: 1）
+   * @param option.excludeLeaving - 離脱が決まっているユニットを候補から除く（デフォルト: true）
    * @returns 選択可能であれば true
    *
    * @example
@@ -203,9 +201,10 @@ export class EffectHelper {
     core: Core,
     filter: UnitPickFilter,
     selector: Player,
-    count: number = 1
+    count: number = 1,
+    option: UnitPickOption = {}
   ): boolean {
-    return helperIsUnitSelectable(core, filter, selector, count);
+    return helperIsUnitSelectable(core, filter, selector, count, option);
   }
 
   /**
@@ -218,6 +217,7 @@ export class EffectHelper {
    * @param filter - 'owns'（自分のみ）、'opponents'（敵のみ）、'all'（全て）、またはカスタムフィルター関数
    * @param title - UIに表示するメッセージ
    * @param count - 選択するユニット数（デフォルト: 1）
+   * @param option.excludeLeaving - 離脱が決まっているユニットを候補から除く（デフォルト: true）
    * @returns 最低1つのUnitを含む Unit[] が得られる Promise
    *
    * @example
@@ -232,9 +232,10 @@ export class EffectHelper {
     player: Player,
     filter: UnitPickFilter,
     title: string,
-    count: number = 1
+    count: number = 1,
+    option: UnitPickOption = {}
   ): Promise<[Unit, ...Unit[]]> {
-    return helperPickUnit(stack, player, filter, title, count);
+    return helperPickUnit(stack, player, filter, title, count, option);
   }
 
   /**
@@ -336,6 +337,11 @@ export class EffectHelper {
    */
   static combo(core: Core, self: Unit, condition: ComboCheckCondition) {
     return helperCombo(core, self, condition);
+  }
+
+  /** 戦闘中の両者を効果の所有者から見た own と opponent で返す。片方でも離脱中なら対象外。 */
+  static battleUnits(stack: StackWithCard): { own: Unit; opponent: Unit } | undefined {
+    return helperBattleUnits(stack);
   }
 
   /**

@@ -20,7 +20,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         targetsFilter,
-        '基本BPを下げるユニットを選択'
+        '基本BPを下げるユニットを選択してください'
       );
 
       Effect.modifyBP(stack, stack.processing, target, -5000, { isBaseBP: true });

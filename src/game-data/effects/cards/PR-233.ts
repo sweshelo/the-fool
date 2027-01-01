@@ -35,7 +35,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         unitsInTrash,
-        '特殊召喚するユニットを選択',
+        '特殊召喚するユニットを選択してください',
         1
       );
 

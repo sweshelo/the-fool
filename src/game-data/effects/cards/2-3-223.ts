@@ -102,7 +102,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       unit => unit.owner.id === owner.id && (unit.catalog.species?.includes('獣') ?? false),
-      '【獣】ユニットを選択'
+      '【獣】ユニットを選択してください'
     );
 
     //【スピードムーブ】を付与

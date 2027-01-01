@@ -1,4 +1,3 @@
-import type { StackWithCard } from '../../schema/types';
 import { Unit, type Card } from '@/package/core/class/card';
 import type { Player } from '@/package/core/class/Player';
 import type { Stack } from '@/package/core/class/stack';
@@ -38,17 +37,4 @@ export function helperReturningToHand(unit: Unit) {
     !unit.catalog.species?.includes('ウィルス') &&
     unit.owner.hand.length < unit.owner.core.room.rule.player.max.hand
   );
-}
-
-export function helperBattlePair(stack: StackWithCard) {
-  const { source, target } = stack;
-  if (
-    !(source instanceof Unit && target instanceof Unit) ||
-    helperPresence(stack, source) !== 'present' ||
-    helperPresence(stack, target) !== 'present'
-  )
-    return;
-  return source.owner === stack.processing.owner
-    ? { ally: source, enemy: target }
-    : { ally: target, enemy: source };
 }

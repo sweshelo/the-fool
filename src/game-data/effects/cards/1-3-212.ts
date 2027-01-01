@@ -75,7 +75,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             filter,
-            '破壊するユニットを選択'
+            '破壊するユニットを選択してください'
           );
 
           // 相手の手札が1枚以上ある場合、1枚選んで捨てる
@@ -84,7 +84,7 @@ export const effects: CardEffects = {
               stack,
               opponent,
               opponent.hand,
-              '捨てるカードを選択',
+              '捨てるカードを選択してください',
               1
             );
 

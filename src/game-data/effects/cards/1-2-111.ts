@@ -17,7 +17,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          '行動権を消費するユニットを選択'
+          '行動権を消費するユニットを選択してください'
         );
 
         Effect.activate(stack, stack.processing, target, false);
@@ -43,7 +43,7 @@ export const effects: CardEffects = {
             stack,
             stack.processing.owner,
             remainingFilter,
-            '消滅させるユニットを選択'
+            '消滅させるユニットを選択してください'
           );
           selectedTargets.push(target);
         }

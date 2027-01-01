@@ -22,7 +22,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       getSelfUnderCost3Filter(stack.processing),
-      '【複製】するユニットを選択'
+      '【複製】するユニットを選択してください'
     );
     await Effect.clone(stack, stack.processing, target, stack.processing.owner);
   },

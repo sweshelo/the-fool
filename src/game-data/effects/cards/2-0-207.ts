@@ -24,7 +24,12 @@ export const effects: CardEffects = {
 
     if (EffectHelper.isUnitSelectable(stack.core, filter, stack.processing.owner)) {
       await System.show(stack, 'シュトゥルムファウスト', '行動済ユニットに4000ダメージ');
-      const [target] = await EffectHelper.pickUnit(stack, owner, filter, '行動済ユニットを選択');
+      const [target] = await EffectHelper.pickUnit(
+        stack,
+        owner,
+        filter,
+        '行動済ユニットを選択してください'
+      );
 
       if (target) {
         Effect.damage(stack, stack.processing, target, 4000);

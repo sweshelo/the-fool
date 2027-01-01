@@ -17,7 +17,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      '行動権を回復するユニットを選んでください'
+      '行動権を回復するユニットを選択してください'
     );
     if (!target) return;
 

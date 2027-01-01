@@ -11,8 +11,7 @@ export const effects: CardEffects = {
 
     // 自分のフィールドにユニットが2体以上いるか確認（自身を除く）
     const ownUnitsFilter = (unit: Unit) => unit.owner.id === owner.id && unit.id !== self.id;
-    const ownUnits = owner.field.filter(ownUnitsFilter);
-    if (ownUnits.length < 2) return;
+    if (!EffectHelper.isUnitSelectable(stack.core, ownUnitsFilter, owner, 2)) return;
 
     await System.show(stack, '闇黒への招待', '味方ユニットを2体破壊\n紫ゲージ+5');
 
@@ -21,7 +20,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       ownUnitsFilter,
-      '破壊するユニットを2体選択',
+      '破壊するユニットを2体選択してください',
       2
     );
 

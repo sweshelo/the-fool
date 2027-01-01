@@ -5,7 +5,7 @@ import type { CardEffects, StackWithCard } from '../../schema/types';
 import type { Unit } from '@/package/core/class/card';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     // 行動済みのユニットが存在するか確認
     return EffectHelper.isUnitSelectable(
       core,
@@ -27,7 +27,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '行動権を回復するユニットを選択'
+      '行動権を回復するユニットを選択してください'
     );
 
     // 行動権を回復する

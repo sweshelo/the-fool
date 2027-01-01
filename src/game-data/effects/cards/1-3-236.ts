@@ -71,7 +71,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       randomCards,
-      '手札に加えるカードを選択'
+      '手札に加えるカードを選択してください'
     );
 
     // 選んだカードを手札に加える

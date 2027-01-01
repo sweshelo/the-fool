@@ -24,7 +24,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       filter,
-      'BPを+3000するユニットを選択'
+      'BPを+3000するユニットを選択してください'
     );
 
     // BPを+3000（ターン終了時まで）
@@ -57,7 +57,7 @@ export const effects: CardEffects = {
           stack,
           stack.processing.owner,
           filter,
-          'BP+3000するユニットを選択'
+          'BP+3000するユニットを選択してください'
         );
 
         // BPを+3000（ターン終了時まで）

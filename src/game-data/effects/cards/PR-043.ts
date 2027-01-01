@@ -19,7 +19,7 @@ export const effects: CardEffects = {
           stack,
           owner,
           filter,
-          'レベル2以上のユニットを選ぶ'
+          'レベル2以上のユニットを選択してください'
         );
         // それを破壊する
         target.forEach(async unit => {

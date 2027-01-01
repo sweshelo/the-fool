@@ -20,7 +20,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         filter,
-        'BP+3000するユニットを選択'
+        'BP+3000するユニットを選択してください'
       );
       Effect.modifyBP(stack, stack.processing, target, 3000, { event: 'turnEnd', count: 1 });
     }

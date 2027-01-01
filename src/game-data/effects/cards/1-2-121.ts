@@ -22,7 +22,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       ninjaFilter,
-      'レベルを+1する【忍者】ユニットを選択'
+      'レベルを+1する【忍者】ユニットを選択してください'
     );
 
     // レベルを+1する

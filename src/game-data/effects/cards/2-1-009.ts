@@ -45,7 +45,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         targetsFilter,
-        `行動権を消費するユニットを選択して下さい`,
+        `行動権を消費するユニットを選択してください`,
         stack.processing.lv >= 2 ? 2 : 1
       );
 

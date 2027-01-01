@@ -4,7 +4,7 @@ import { EffectHelper } from '../../engine/helper';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     const opponent = player.opponent;
     return opponent.field.length > 0;
   },

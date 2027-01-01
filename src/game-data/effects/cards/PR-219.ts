@@ -25,7 +25,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        'デスカウンターを与えるユニットを選択して下さい'
+        'デスカウンターを与えるユニットを選択してください'
       );
       Effect.death(stack, stack.processing, target, 1);
     } else {

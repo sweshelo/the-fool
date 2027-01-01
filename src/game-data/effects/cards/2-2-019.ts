@@ -15,7 +15,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      'BPを同じにするユニットを選択して下さい'
+      'BPを同じにするユニットを選択してください'
     );
     Effect.modifyBP(stack, stack.processing, target, stack.processing.bp - target.bp, {
       isBaseBP: true,

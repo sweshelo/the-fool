@@ -16,7 +16,7 @@ const ability = async (stack: StackWithCard): Promise<void> => {
       stack,
       stack.processing.owner,
       targetsFilter,
-      'ダメージを与えるユニットを選択'
+      'ダメージを与えるユニットを選択してください'
     );
 
     Effect.damage(stack, stack.processing, target, 3000, 'effect');

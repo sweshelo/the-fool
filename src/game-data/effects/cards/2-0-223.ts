@@ -31,7 +31,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       unitCards,
-      '捨てるユニットカードを選択'
+      '捨てるユニットカードを選択してください'
     );
 
     const discardedCost = selectedCard.catalog.cost;

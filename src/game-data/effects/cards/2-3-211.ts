@@ -56,7 +56,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       'opponents',
-      '行動権を消費し5000ダメージを与えるユニットを選んでください',
+      '行動権を消費し5000ダメージを与えるユニットを選択してください',
       1
     );
     if (!target) return;

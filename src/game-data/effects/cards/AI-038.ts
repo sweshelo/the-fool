@@ -6,15 +6,15 @@ import { Effect, EffectHelper, System } from '..';
 // あなたのユニットが戦闘した時、それの基本BPを+1000する。それのコストが2以下の場合、代わりに基本BPを+2000する。
 export const effects: CardEffects = {
   checkBattle: (stack: StackWithCard) => {
-    return !!EffectHelper.battlePair(stack);
+    return !!EffectHelper.battleUnits(stack);
   },
   onBattle: async (stack: StackWithCard) => {
     const self = stack.processing;
-    const pair = EffectHelper.battlePair(stack);
+    const pair = EffectHelper.battleUnits(stack);
     if (!pair) return;
-    const { ally } = pair;
-    const value = ally.catalog.cost <= 2 ? 2000 : 1000;
+    const { own } = pair;
+    const value = own.catalog.cost <= 2 ? 2000 : 1000;
     await System.show(stack, '葉っぱの勲章', '基本BP+' + value);
-    Effect.modifyBP(stack, self, ally, value, { isBaseBP: true });
+    Effect.modifyBP(stack, self, own, value, { isBaseBP: true });
   },
 };

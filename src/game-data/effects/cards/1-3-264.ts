@@ -14,7 +14,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         stack.processing.owner.deck,
-        '捨てるカードを選んで下さい',
+        '捨てるカードを選択してください',
         3
       )
     ).forEach(card => Effect.break(stack, stack.processing, card));

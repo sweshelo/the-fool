@@ -20,7 +20,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         deletedCards,
-        '手札に加える消滅カードを選択'
+        '手札に加える消滅カードを選択してください'
       );
 
       // 選択したカードを手札に加える

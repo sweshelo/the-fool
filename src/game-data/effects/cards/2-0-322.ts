@@ -14,7 +14,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       filter,
-      '【秩序の盾】を付与するユニットを選択'
+      '【秩序の盾】を付与するユニットを選択してください'
     );
     Effect.keyword(stack, self, target, '秩序の盾');
   },

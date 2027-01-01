@@ -40,7 +40,7 @@ export const effects: CardEffects = {
             stack,
             owner,
             filter,
-            '手札に戻すユニットを選択'
+            '手札に戻すユニットを選択してください'
           );
           Effect.bounce(stack, self, target);
         },

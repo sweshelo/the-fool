@@ -14,7 +14,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       stack.processing.owner.deck,
-      '捨てるカードを選択して下さい'
+      '捨てるカードを選択してください'
     );
     Effect.break(stack, stack.processing, target);
   },
@@ -28,7 +28,7 @@ export const effects: CardEffects = {
       stack,
       stack.processing.owner,
       stack.processing.owner.trash,
-      '手札に加えるカードを選択して下さい'
+      '手札に加えるカードを選択してください'
     );
     Effect.move(stack, stack.processing, target, 'hand');
   },

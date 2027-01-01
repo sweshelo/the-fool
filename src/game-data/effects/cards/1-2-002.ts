@@ -20,7 +20,7 @@ const mainEffect = async (stack: StackWithCard<Unit>, exceptSelf: boolean = fals
       stack,
       stack.processing.owner,
       'opponents',
-      'ダメージを与えるユニットを選択'
+      'ダメージを与えるユニットを選択してください'
     );
 
     // 2000ダメージを与える

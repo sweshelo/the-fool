@@ -4,7 +4,7 @@ import type { CardEffects, StackWithCard } from '../../schema/types';
 import type { Unit } from '@/package/core/class/card';
 
 export const effects: CardEffects = {
-  checkJoker: (player, _core) => {
+  canUseJoker: (player, _core) => {
     const opponent = player.opponent;
     // レベル2以上のユニットが存在するか確認
     return opponent.field.some((unit: Unit) => unit.lv >= 2);

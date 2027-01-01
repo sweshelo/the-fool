@@ -19,7 +19,7 @@ export const effects: CardEffects = {
       stack,
       owner,
       'opponents',
-      '【狂戦士】を与えるユニットを選択'
+      '【狂戦士】を与えるユニットを選択してください'
     );
     Effect.keyword(stack, stack.processing, target, '狂戦士');
   },

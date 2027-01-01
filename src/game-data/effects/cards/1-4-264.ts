@@ -10,7 +10,7 @@ const effect = async (stack: StackWithCard) => {
     stack,
     stack.processing.owner.opponent,
     stack.processing.owner.opponent.hand,
-    '捨てるカードを選んで下さい'
+    '捨てるカードを選択してください'
   );
   Effect.break(stack, stack.processing, target);
 };

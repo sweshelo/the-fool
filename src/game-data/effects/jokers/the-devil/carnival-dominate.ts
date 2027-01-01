@@ -5,7 +5,7 @@ import { EffectTemplate } from '../../engine/templates';
 import type { CardEffects, StackWithCard } from '../../schema/types';
 
 export const effects: CardEffects = {
-  checkJoker: (player, core) => {
+  canUseJoker: (player, core) => {
     return (
       player.hand.length < core.room.rule.player.max.hand || player.opponent.trigger.length > 0
     );

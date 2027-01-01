@@ -17,7 +17,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         stack.processing.owner.hand,
-        '捨てるカードを選んで下さい'
+        '捨てるカードを選択してください'
       );
       Effect.break(stack, stack.processing, target);
       EffectTemplate.draw(stack.processing.owner, stack.core);
@@ -36,7 +36,7 @@ export const effects: CardEffects = {
         stack,
         stack.processing.owner,
         'opponents',
-        'ダメージを与えるユニットを選択して下さい'
+        'ダメージを与えるユニットを選択してください'
       );
       Effect.damage(stack, stack.processing, target, 10000);
       Effect.modifyLife(stack, stack.processing, stack.processing.owner, -1);

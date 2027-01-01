@@ -7,7 +7,7 @@ import { Effect, EffectHelper, System } from '..';
 export const effects: CardEffects = {
   checkBattle: (stack: StackWithCard) => {
     return (
-      !!EffectHelper.battlePair(stack) &&
+      !!EffectHelper.battleUnits(stack) &&
       EffectHelper.isUnitSelectable(
         stack.core,
         unit => unit === stack.source || unit === stack.target,

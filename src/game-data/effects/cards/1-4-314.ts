@@ -17,12 +17,18 @@ export const effects: CardEffects = {
 
     const filter = (unit: Unit) => unit.owner.id !== stack.processing.owner.id;
 
-    if (EffectHelper.isUnitSelectable(stack.core, filter, stack.processing.owner)) {
+    if (
+      EffectHelper.isUnitSelectable(stack.core, filter, stack.processing.owner, 1, {
+        excludeLeaving: false,
+      })
+    ) {
       const [target] = await EffectHelper.pickUnit(
         stack,
         stack.processing.owner,
         filter,
-        '消滅させるユニットを選択'
+        '消滅させるユニットを選択してください',
+        1,
+        { excludeLeaving: false }
       );
 
       Effect.delete(stack, stack.processing, target);

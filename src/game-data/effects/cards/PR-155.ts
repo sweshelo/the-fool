@@ -14,7 +14,7 @@ const replaceMagick = async (stack: StackWithCard) => {
       stack,
       stack.processing.owner,
       stack.processing.owner.hand,
-      '捨てるカードを選んで下さい'
+      '捨てるカードを選択してください'
     );
     Effect.break(stack, stack.processing, target);
     EffectTemplate.draw(stack.processing.owner, stack.core);
